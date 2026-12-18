@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Metodologias de ensino-aprendizagem: guia interativo de escolha</title>
+<style>
+:root{--bg:#f6f5f1;--card:#fff;--ink:#1d1d1b;--mut:#625f58;--line:#dedbd2;--acc:#0b5ed7;--accbg:#e6eefc;--ok:#1a7f4b;--warn:#a85b00;--radius:14px}
+@media (prefers-color-scheme:dark){:root{--bg:#161614;--card:#211f1c;--ink:#f1efe8;--mut:#aaa69b;--line:#3a372f;--acc:#7aa7ff;--accbg:#1c2740;--ok:#5fd18d;--warn:#f0b35a}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{padding:28px 20px 8px;max-width:1100px;margin:0 auto}
+h1{margin:0 0 6px;font-size:1.7rem;line-height:1.2}
+header p{margin:0;color:var(--mut);max-width:70ch}
+main{max-width:1100px;margin:0 auto;padding:12px 20px 90px}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:16px 0}
+input[type=search]{flex:1 1 240px;padding:11px 14px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font:inherit}
+button,.chip{font:inherit;cursor:pointer}
+.btn{padding:10px 16px;border-radius:10px;border:1px solid var(--acc);background:var(--acc);color:#fff;font-weight:600}
+@media (prefers-color-scheme:dark){.btn{color:#0d1424}}
+.btn.ghost{background:transparent;color:var(--acc)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px}
+.chip{padding:7px 13px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:.9rem}
+.chip[aria-pressed=true],.chip.on{background:var(--accbg);border-color:var(--acc);color:var(--acc);font-weight:600}
+button:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;margin-top:10px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px;display:flex;flex-direction:column;gap:8px}
+.card h3{margin:0;font-size:1.05rem}
+.card .cat{font-size:.75rem;text-transform:uppercase;letter-spacing:.05em;color:var(--mut)}
+.card p{margin:0;color:var(--mut);font-size:.92rem;flex:1}
+.card .row{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.cmp{font-size:.85rem;color:var(--mut);display:flex;gap:6px;align-items:center}
+.dots{letter-spacing:2px;color:var(--acc)}
+.link{background:none;border:none;color:var(--acc);font-weight:600;padding:4px 0}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px;margin:14px 0}
+.panel h2{margin:0 0 4px;font-size:1.15rem}
+.q{margin:14px 0 4px;font-weight:600}
+.res{display:grid;gap:10px;margin-top:14px}
+.hit{border:1px solid var(--line);border-radius:12px;padding:12px;display:flex;gap:12px;align-items:center;justify-content:space-between;background:var(--bg)}
+.pct{font-weight:700;color:var(--ok);white-space:nowrap}
+dialog{border:none;border-radius:16px;padding:0;max-width:760px;width:calc(100% - 24px);background:var(--card);color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.35)}
+dialog::backdrop{background:rgba(0,0,0,.55)}
+.dh{display:flex;justify-content:space-between;gap:12px;padding:18px 20px 8px;position:sticky;top:0;background:var(--card);border-bottom:1px solid var(--line)}
+.dh h2{margin:0;font-size:1.3rem}
+.db{padding:6px 20px 20px;max-height:72vh;overflow:auto}
+.db h4{margin:18px 0 4px;font-size:.8rem;text-transform:uppercase;letter-spacing:.06em;color:var(--mut)}
+.db ul{margin:0;padding-left:20px}
+.db li{margin:3px 0}
+.use h4{color:var(--ok)}.avoid h4{color:var(--warn)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:0 24px}
+@media(max-width:620px){.two{grid-template-columns:1fr}}
+.steps{display:flex;flex-wrap:wrap;gap:6px;padding:0;list-style:none}
+.steps li{background:var(--accbg);color:var(--acc);padding:4px 10px;border-radius:99px;font-size:.86rem;margin:0}
+table{width:100%;border-collapse:collapse;font-size:.9rem}
+th,td{border:1px solid var(--line);padding:8px;text-align:left;vertical-align:top}
+th{background:var(--bg)}
+.tray{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);padding:10px 20px;display:none;gap:12px;align-items:center;justify-content:center;flex-wrap:wrap}
+.tray.show{display:flex}
+.note{font-size:.85rem;color:var(--mut);margin-top:30px}
+.empty{color:var(--mut);padding:30px;text-align:center}
+.x{background:none;border:none;font-size:1.6rem;line-height:1;color:var(--mut)}
+textarea{width:100%;min-height:120px;margin-top:8px;font:inherit;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);padding:8px}
+.refs{padding-left:18px}.refs li{margin:6px 0;overflow-wrap:anywhere}.sch{font-size:.8rem;white-space:nowrap}.biblio{margin-top:10px}</style>
+</head>
+<body>
+<header>
+  <h1>Metodologias de ensino-aprendizagem: o que são e quando usar cada uma</h1>
+  <p>Catálogo interativo para docentes do ensino superior. Pesquise, filtre por família, compare até três metodologias ou use o guia de perguntas para escolher o método adequado aos resultados de aprendizagem, à turma e ao contexto, incluindo o ensino a distância, síncrono e assíncrono. Para conduzir projetos e investigação, consulte o <a href="../projeto-investigacao/index.html" target="_blank" rel="noopener">guia de metodologias de projeto e de investigação</a>.</p>
+</header>
+<main>
+  <div class="bar">
+    <input type="search" id="q" placeholder="Pesquisar (ex.: turma grande, feedback, projeto, online…)" aria-label="Pesquisar metodologias">
+    <button class="btn" id="openWiz">Qual escolher para a minha aula?</button>
+  </div>
+  <div class="chips" id="cats" role="group" aria-label="Filtrar por família"></div>
+
+  <section class="panel" id="wiz" hidden aria-labelledby="wizT">
+    <div class="row" style="display:flex;justify-content:space-between;align-items:start">
+      <div><h2 id="wizT">Guia de escolha do método de ensino</h2><div style="color:var(--mut);font-size:.9rem">A recomendação é uma orientação de partida, não uma regra. Leia sempre a ficha da metodologia antes de decidir.</div></div>
+      <button class="x" id="closeWiz" aria-label="Fechar guia">×</button>
+    </div>
+    <div id="wizQs"></div>
+    <div class="res" id="wizRes" aria-live="polite"></div>
+  </section>
+
+  <div class="biblio"><button class="btn ghost" id="bib">Bibliografia completa (APA 7)</button></div>
+  <div class="grid" id="grid"></div>
+  <p class="note">Conteúdo de síntese pedagógica. As referências indicam obras fundadoras e revisões de referência; confirme edição, páginas e DOI na fonte antes de citar em trabalhos formais.</p>
+</main>
+
+<div class="tray" id="tray"><span id="trayTxt"></span><button class="btn" id="goCmp">Comparar</button><button class="btn ghost" id="clrCmp">Limpar</button></div>
+
+<dialog id="dlg" aria-labelledby="dT"><div class="dh"><h2 id="dT"></h2><button class="x" id="dX" aria-label="Fechar">×</button></div><div class="db" id="dB"></div></dialog>
+
+<script>
+var CATS={pla:"Planeamento do ensino",exp:"Expositivas e instrução direta",ati:"Aprendizagem ativa em aula",col:"Colaborativas",pro:"Problemas, projetos e casos",viv:"Experienciais e em contexto real",ead:"Ensino a distância e online",dig:"Digitais e híbridas",ava:"Avaliação para a aprendizagem"};
+var O={mem:"Conhecer e compreender conceitos",apl:"Aplicar e praticar procedimentos",ana:"Analisar e resolver problemas",cri:"Criar, projetar e investigar",soc:"Desenvolver colaboração, comunicação e atitudes"};
+var T={peq:"Pequena (até 25 estudantes)",med:"Média (26 a 60)",gra:"Grande (mais de 60)"};
+var MO={pres:"Presencial",hib:"Híbrida (presencial e online)",onl:"Totalmente online (a distância)"};
+var RI={sinc:"Síncrona (em tempo real: videoconferência, chat)",assinc:"Assíncrona (cada um no seu tempo: plataforma, vídeos, fóruns)",mista:"Combinada (momentos síncronos e assíncronos)"};
+var D={aula:"Uma aula ou parte dela",sem:"Algumas semanas",semestre:"Todo o semestre"};
+var AU={baixa:"Precisam de orientação próxima (primeiros anos)",alta:"Já trabalham com autonomia"};
+var TE={lim:"Limitado (ligação fraca, poucos equipamentos)",boa:"Bom (ligação e dispositivos disponíveis)"};
+var NIV={pla:"Enquadramento de planeamento",ava:"Estratégia de avaliação"};
+var NIV_ID={"tps":"Técnica de aula (minutos)","jigsaw":"Técnica de aula","debate":"Técnica de aula","micro":"Formato de conteúdo","gamificacao":"Estratégia de envolvimento","mobile":"Meio de acesso e de interação","ead":"Enquadramento de modalidade","design-online":"Enquadramento de planeamento","coi":"Modelo de desenho e de qualidade","etividades":"Modelo de atividades online","hyflex":"Modelo de organização do curso"};
+function m(id,n,cat,also,tag,res,fases,usar,evitar,fortes,limites,art,ex,obj,tur,mod,dur,aut,tec,cx){return {id:id,n:n,cat:cat,also:also,tag:tag,res:res,fases:fases,usar:usar,evitar:evitar,fortes:fortes,limites:limites,art:art,ex:ex,obj:obj,tur:tur,mod:mod,dur:dur,aut:aut,tec:tec,cx:cx}}
+var P=["pres"],PH=["pres","hib"],ALL=["pres","hib","onl"],HO=["hib","onl"],LB=["lim","boa"],B=["boa"],AB=["baixa","alta"];
+var M=[
+m("alinhamento","Alinhamento construtivo","pla",["ava"],"Alinhar resultados de aprendizagem, atividades e avaliação.",
+ "Princípio de planeamento (Biggs) segundo o qual as atividades de ensino e as tarefas de avaliação devem exigir exatamente o que os resultados de aprendizagem declaram.",
+ ["Definir resultados de aprendizagem","Escolher atividades que os exercitam","Desenhar avaliação que os evidencia","Rever a coerência"],
+ ["Planear ou rever uma unidade curricular","Preparar fichas de UC e processos de acreditação"],["Como substituto de um método de ensino: é um enquadramento","Aplicado só no papel, sem mudar atividades e avaliação"],
+ ["Coerência entre o que se ensina e o que se avalia","Torna as expectativas claras para o estudante"],["Pode tornar-se burocrático","Exige verbos de aprendizagem bem escolhidos"],
+ ["Matriz resultados × atividades × avaliação","Ficha de unidade curricular"],"Rever a ficha de uma UC de Gestão de Projetos para que o projeto final avalie os resultados declarados.",
+ [],[],[],[],[],[],1),
+m("bloom","Taxonomia de Bloom revista","pla",[],"Classificar objetivos por nível cognitivo, de recordar a criar.",
+ "Taxonomia revista por Anderson e Krathwohl, que cruza processos cognitivos (recordar, compreender, aplicar, analisar, avaliar, criar) com tipos de conhecimento, para formular objetivos e escolher atividades e avaliação.",
+ ["Identificar o nível cognitivo pretendido","Escolher o verbo de ação","Associar atividade e avaliação ao nível"],
+ ["Escrever resultados de aprendizagem","Verificar se a avaliação vai além da memorização"],["Como hierarquia rígida que obriga a percorrer todos os níveis","Para objetivos afetivos ou psicomotores, que têm taxonomias próprias"],
+ ["Linguagem comum entre docentes","Ajuda a subir o nível de exigência"],["Simplifica a aprendizagem real","Os níveis sobrepõem-se na prática"],
+ ["Tabela de verbos por nível","Matriz de objetivos"],"Reescrever objetivos de 'conhecer metodologias' para 'selecionar e justificar uma metodologia para um caso'.",
+ [],[],[],[],[],[],1),
+m("udl","Desenho Universal para a Aprendizagem (DUA)","pla",["dig"],"Planear desde o início para a diversidade dos estudantes.",
+ "Enquadramento do CAST que propõe múltiplos meios de envolvimento, de representação da informação e de ação e expressão, para reduzir barreiras à aprendizagem sem baixar a exigência.",
+ ["Identificar barreiras no plano da aula","Oferecer vários meios de representação","Oferecer várias formas de participar e de demonstrar","Rever com os estudantes"],
+ ["Turmas heterogéneas","Estudantes com necessidades específicas ou trabalhadores-estudantes"],["Como lista de adaptações individuais feitas a posteriori","Quando leva a baixar os resultados de aprendizagem"],
+ ["Inclusão sem estigmatizar","Beneficia toda a turma"],["Mais preparação inicial","Difícil de avaliar o efeito"],
+ ["Materiais em vários formatos","Opções de entrega dos trabalhos"],"Disponibilizar a matéria em texto, vídeo legendado e esquema, e aceitar relatório escrito ou apresentação gravada.",
+ [],[],[],[],[],[],2),
+m("expositiva","Aula expositiva dialogada","exp",[],"Exposição do docente com perguntas e momentos de interação.",
+ "Apresentação estruturada de conteúdos pelo docente, intercalada com perguntas, exemplos e pequenas pausas de atividade para manter a atenção e verificar a compreensão.",
+ ["Ativar conhecimentos prévios","Expor em blocos curtos","Perguntar e exemplificar","Sintetizar"],
+ ["Introduzir um tema novo ou dar uma visão de conjunto","Turmas grandes e pouco tempo"],["Desenvolver competências práticas ou de resolução de problemas","Blocos longos sem qualquer interação"],
+ ["Eficiente para transmitir e organizar informação","Fácil de preparar e de escalar"],["Estudante passivo se não houver diálogo","Retenção baixa sem prática posterior"],
+ ["Diapositivos","Perguntas de verificação","Síntese final"],"Aula de introdução às famílias de metodologias de projeto, com perguntas à turma a cada 15 minutos.",
+ ["mem"],["peq","med","gra"],ALL,["aula"],AB,LB,1),
+m("instrucao-direta","Instrução direta (explícita)","exp",[],"Ensinar passo a passo: modelar, praticar com apoio, praticar sozinho.",
+ "Ensino explícito e sequenciado, sintetizado nos princípios de Rosenshine: revisão, passos pequenos, modelação, prática guiada com verificação e prática independente.",
+ ["Rever o que já se sabe","Modelar o procedimento","Prática guiada com feedback","Prática independente","Revisão espaçada"],
+ ["Procedimentos e bases que têm de ficar seguros","Estudantes principiantes no tema"],["Problemas abertos sem resposta única","Estudantes avançados, que precisam de menos orientação"],
+ ["Forte evidência para principiantes","Reduz a sobrecarga cognitiva"],["Pouca autonomia do estudante","Pode limitar a criatividade"],
+ ["Exemplos resolvidos","Exercícios graduados","Fichas de verificação"],"Ensinar a construir um cronograma de Gantt: o docente faz um, a turma faz outro com apoio, cada um faz o seu.",
+ ["mem","apl"],["peq","med","gra"],ALL,["aula","sem"],["baixa"],LB,1),
+m("peer-instruction","Instrução entre pares (Peer Instruction)","ati",["col"],"Perguntas conceptuais, voto individual, discussão a pares e novo voto.",
+ "Método de Eric Mazur: o docente coloca uma pergunta conceptual, os estudantes respondem individualmente, discutem com o colega do lado e voltam a responder, antes da explicação.",
+ ["Breve exposição","Pergunta conceptual","Voto individual","Discussão a pares","Novo voto e explicação"],
+ ["Conceitos difíceis e ideias erradas frequentes","Turmas grandes em anfiteatro"],["Conteúdo puramente factual","Sem boas perguntas conceptuais preparadas"],
+ ["Envolve toda a turma","Mostra ao docente o que a turma percebeu"],["Exige banco de boas perguntas","Reduz o conteúdo exposto por aula"],
+ ["Perguntas conceptuais","Cartões de voto ou aplicação de votação"],"Perguntar qual a metodologia adequada a um caso, votar com cartões coloridos e discutir a pares.",
+ ["mem","ana"],["med","gra"],PH,["aula"],AB,LB,2),
+m("tps","Pensar-Par-Partilhar (Think-Pair-Share)","ati",["col"],"Pensar sozinho, discutir a pares e partilhar com a turma.",
+ "Técnica curta de Frank Lyman em três tempos: reflexão individual sobre uma pergunta, troca com um colega e partilha de algumas respostas em plenário.",
+ ["Pergunta","Pensar individualmente","Discutir a pares","Partilhar com a turma"],
+ ["Quebrar a exposição e ativar a turma","Dar voz a estudantes mais reservados"],["Perguntas de resposta óbvia","Como única estratégia da aula"],
+ ["Não exige recursos","Funciona com qualquer dimensão de turma"],["Superficial se a pergunta for fraca","Partilha final pode alongar-se"],
+ ["Pergunta aberta","Tempo marcado"],"A meio da aula: 'quando é que não usaria Scrum?' Dois minutos a sós, três a pares, três respostas em voz alta.",
+ ["mem","ana","soc"],["peq","med","gra"],ALL,["aula"],AB,LB,1),
+m("invertida","Sala de aula invertida (Flipped Classroom)","ati",["dig"],"Conteúdo antes da aula; a aula serve para aplicar e discutir.",
+ "Os estudantes estudam o conteúdo antes (vídeo, leitura) e o tempo de aula é usado em exercícios, problemas e discussão com apoio do docente.",
+ ["Preparar materiais prévios","Estudo autónomo antes da aula","Verificar a preparação","Atividades de aplicação em aula","Síntese"],
+ ["Unidades com muita prática e pouco tempo de contacto","Estudantes com acesso aos materiais fora da aula"],["Estudantes sem acesso a internet ou sem hábito de estudo prévio","Sem atividades de aula bem desenhadas"],
+ ["Mais tempo de aula para aprender a fazer","Respeita ritmos diferentes"],["Depende da preparação dos estudantes","Muito trabalho inicial do docente"],
+ ["Vídeos ou leituras curtas","Questionário de verificação","Fichas de aplicação"],"Os estudantes veem um vídeo sobre o Marco Lógico em casa e constroem a matriz de um projeto na aula.",
+ ["apl","ana"],["peq","med"],PH,["sem","semestre"],["alta"],B,2),
+m("debate","Debate e discussão orientada","ati",["col"],"Discutir posições fundamentadas sobre uma questão controversa.",
+ "Discussão estruturada em que os estudantes preparam, defendem e contrapõem argumentos, com moderação do docente e síntese final.",
+ ["Escolher a questão","Preparar argumentos e fontes","Debater com regras","Sintetizar e refletir"],
+ ["Temas com várias posições defensáveis","Desenvolver argumentação e pensamento crítico"],["Conteúdos factuais sem controvérsia","Turmas muito grandes sem divisão em grupos"],
+ ["Treina argumentação e escuta","Envolve emocionalmente"],["Poucos podem dominar a conversa","Difícil de avaliar individualmente"],
+ ["Questão de debate","Regras e tempos","Grelha de observação"],"Debate: 'as metodologias ágeis servem para projetos financiados?'",
+ ["ana","soc"],["peq","med"],ALL,["aula"],["alta"],LB,1),
+m("inquiry","Aprendizagem por investigação (Inquiry-Based Learning)","ati",["pro"],"Aprender formulando perguntas e investigando as respostas.",
+ "Os estudantes percorrem um ciclo de investigação (orientação, formulação de perguntas, investigação, conclusão e discussão), com mais ou menos orientação do docente.",
+ ["Orientação","Formular perguntas ou hipóteses","Investigar","Concluir","Discutir e comunicar"],
+ ["Ligar ensino e investigação","Desenvolver competências científicas"],["Estudantes sem bases mínimas no tema","Sem apoio estruturado nas primeiras experiências"],
+ ["Desenvolve curiosidade e método","Aproxima os estudantes da investigação"],["Demorada","Resultados desiguais sem orientação"],
+ ["Pergunta de partida","Guia de investigação","Relatório ou póster"],"Cada grupo formula uma pergunta sobre o envolvimento estudantil e recolhe dados simples para responder.",
+ ["ana","cri"],["peq","med"],ALL,["sem","semestre"],["alta"],LB,3),
+m("cooperativa","Aprendizagem cooperativa","col",[],"Pequenos grupos estruturados com interdependência e responsabilidade individual.",
+ "Trabalho em grupos pequenos organizado segundo os cinco elementos de Johnson e Johnson: interdependência positiva, responsabilidade individual, interação, competências sociais e avaliação do grupo.",
+ ["Formar grupos heterogéneos","Definir tarefa e papéis","Trabalho com interdependência","Avaliar individualmente e em grupo","Refletir sobre o funcionamento"],
+ ["Tarefas que beneficiam de vários contributos","Desenvolver competências sociais"],["Tarefas que cada um faz melhor sozinho","Sem responsabilização individual"],
+ ["Evidência sólida de ganhos de aprendizagem","Desenvolve competências interpessoais"],["Risco de 'boleia' de alguns elementos","Exige tempo para organizar os grupos"],
+ ["Papéis de grupo","Ficha da tarefa","Autoavaliação do grupo"],"Grupos de quatro analisam um projeto real, cada elemento com um papel (gestor, relator, crítico, cronometrista).",
+ ["apl","ana","soc"],["peq","med"],ALL,["aula","sem"],AB,LB,2),
+m("jigsaw","Jigsaw (quebra-cabeças)","col",[],"Cada estudante torna-se especialista numa parte e ensina-a ao seu grupo.",
+ "Técnica de Aronson: o conteúdo é dividido em partes; grupos de especialistas estudam cada parte e depois regressam aos grupos de base para a ensinar aos colegas.",
+ ["Dividir o conteúdo","Grupos de especialistas","Regresso ao grupo de base","Ensinar aos colegas","Verificação individual"],
+ ["Conteúdo divisível em partes independentes","Promover a interdependência"],["Conteúdo sequencial, em que cada parte depende da anterior","Assiduidade irregular"],
+ ["Todos têm um papel indispensável","Aprender ensinando"],["Depende da qualidade de cada 'especialista'","Logística de grupos"],
+ ["Textos por parte","Guia do especialista","Questionário final"],"Quatro famílias de metodologias: cada especialista estuda uma e explica-a ao grupo de base.",
+ ["mem","soc"],["peq","med"],PH,["aula"],AB,LB,2),
+m("tbl","Aprendizagem baseada em equipas (TBL)","col",["ati"],"Equipas fixas, garantia de preparação e exercícios de aplicação.",
+ "Estratégia de Michaelsen: estudo prévio, teste individual e de equipa (garantia de preparação) e exercícios de aplicação em que todas as equipas resolvem o mesmo problema e reportam em simultâneo.",
+ ["Estudo prévio","Teste individual","Teste em equipa e feedback","Exercícios de aplicação","Avaliação pelos pares"],
+ ["Turmas médias e grandes com um só docente","Unidades em que importa aplicar conceitos"],["Equipas instáveis ou assiduidade fraca","Sem tempo para preparar bons exercícios de aplicação"],
+ ["Responsabiliza a preparação","Escala bem para turmas grandes"],["Estrutura exigente de montar","Resistência inicial dos estudantes"],
+ ["Testes de preparação","Problemas de aplicação","Avaliação entre pares"],"Equipas fixas respondem a um teste sobre PM² e depois decidem a estrutura de governação de um caso.",
+ ["apl","ana","soc"],["med","gra"],PH,["semestre"],AB,LB,3),
+m("tutoria-pares","Tutoria entre pares","col",[],"Estudantes apoiam a aprendizagem de outros estudantes.",
+ "Estudantes mais avançados, ou colegas do mesmo ano em papéis alternados, apoiam outros de forma estruturada, com formação e acompanhamento do docente.",
+ ["Selecionar e preparar tutores","Emparelhar","Sessões estruturadas","Acompanhar e avaliar"],
+ ["Unidades com elevado insucesso","Integração de estudantes do 1.º ano"],["Sem preparação dos tutores","Como substituto do apoio docente"],
+ ["Beneficia tutor e tutorando","Baixo custo"],["Qualidade variável","Exige coordenação"],
+ ["Guia do tutor","Registo de sessões"],"Estudantes do 3.º ano apoiam os do 1.º em sessões semanais de resolução de exercícios.",
+ ["apl","soc"],["peq","med","gra"],ALL,["semestre"],["baixa"],LB,2),
+m("pbl-problemas","Aprendizagem baseada em problemas (PBL)","pro",["col"],"Um problema real e mal estruturado é o ponto de partida da aprendizagem.",
+ "Em pequenos grupos com um tutor, os estudantes analisam um problema, identificam o que precisam de aprender, estudam de forma autónoma e voltam para o resolver (Barrows).",
+ ["Apresentar o problema","Identificar o que se sabe e o que falta","Estudo autónomo","Aplicar ao problema","Refletir"],
+ ["Integrar conhecimentos de várias áreas","Formar para a prática profissional"],["Estudantes sem bases para investigar sozinhos","Turmas grandes sem tutores suficientes"],
+ ["Desenvolve raciocínio e autonomia","Aprendizagem com significado"],["Cobertura de conteúdos menor","Exige tutores preparados"],
+ ["Cenário do problema","Guia do tutor","Rubrica de processo"],"Uma associação quer digitalizar o registo de pescadores: o que é preciso saber para propor uma solução?",
+ ["ana","cri","soc"],["peq","med"],ALL,["sem","semestre"],["alta"],LB,3),
+m("pjbl","Aprendizagem baseada em projetos (PjBL)","pro",["col"],"Aprender desenvolvendo um projeto com um produto final real.",
+ "Os estudantes trabalham durante um período alargado para responder a uma questão orientadora e criar um produto ou artefacto apresentado publicamente. Liga diretamente ao guia de metodologias de projeto.",
+ ["Questão orientadora","Planeamento","Investigação e desenvolvimento","Produto e apresentação pública","Reflexão"],
+ ["Unidades de projeto e de fim de curso","Ligar a teoria a um produto real"],["Conteúdos que exigem treino procedimental rápido e individual","Pouco tempo ou sem acompanhamento regular"],
+ ["Motivação e sentido","Integra várias competências"],["Avaliação individual difícil","Carga de trabalho elevada"],
+ ["Guião do projeto","Marcos intermédios","Rubrica de produto e de processo"],"Grupos desenvolvem um protótipo de aplicação para um parceiro local e apresentam-no numa mostra pública.",
+ ["cri","ana","soc"],["peq","med"],ALL,["semestre"],["alta"],LB,3),
+m("caso","Método do caso","pro",["ati"],"Analisar e decidir sobre uma situação real descrita num caso.",
+ "Os estudantes preparam um caso que descreve uma situação real com um dilema de decisão e discutem-no em aula, conduzidos por perguntas do docente.",
+ ["Leitura individual","Discussão em pequeno grupo","Discussão em plenário","Síntese e lições"],
+ ["Formar para a tomada de decisão","Gestão, direito, saúde, educação"],["Sem casos adequados ao contexto dos estudantes","Estudantes que não preparam o caso"],
+ ["Aproxima da realidade profissional","Treina análise e decisão"],["Escrever bons casos é trabalhoso","Depende da condução do docente"],
+ ["Caso escrito","Perguntas de preparação","Nota pedagógica"],"Caso de um projeto financiado que derrapou no prazo: o que faria como gestor?",
+ ["ana","soc"],["peq","med","gra"],ALL,["aula","sem"],AB,LB,2),
+m("desafios","Aprendizagem baseada em desafios (CBL)","pro",["viv"],"Responder a um desafio real e amplo com parceiros externos.",
+ "Os estudantes partem de uma ideia abrangente, formulam um desafio concreto, investigam e implementam uma solução com parceiros da comunidade ou de empresas.",
+ ["Envolver (ideia e desafio)","Investigar","Agir (solução e implementação)","Partilhar e refletir"],
+ ["Ligação à comunidade e a problemas reais","Projetos interdisciplinares"],["Sem parceiros externos disponíveis","Calendário curto e rígido"],
+ ["Impacto real e motivação","Interdisciplinaridade"],["Resultados incertos","Coordenação com parceiros exigente"],
+ ["Desafio formulado","Plano de investigação","Solução e vídeo de reflexão"],"Desafio com a câmara municipal: reduzir o desperdício de água num bairro.",
+ ["cri","soc"],["peq","med"],PH,["semestre"],["alta"],LB,3),
+m("experiencial","Aprendizagem experiencial (ciclo de Kolb)","viv",[],"Aprender pela experiência, refletindo e conceptualizando.",
+ "Modelo de Kolb em quatro momentos: experiência concreta, observação reflexiva, conceptualização abstrata e experimentação ativa.",
+ ["Experiência concreta","Observação reflexiva","Conceptualização","Experimentação ativa"],
+ ["Dar sentido a atividades práticas, visitas e estágios","Estruturar a reflexão após uma experiência"],["Como justificação para 'estilos de aprendizagem' fixos","Experiências sem momento de reflexão"],
+ ["Liga prática e teoria","Estrutura simples de aplicar"],["Reflexão superficial se não for orientada","Difícil de avaliar"],
+ ["Atividade prática","Diário reflexivo","Discussão de síntese"],"Após uma simulação de reunião de projeto, os estudantes refletem, ligam à teoria e planeiam a próxima.",
+ ["apl","soc"],["peq","med"],ALL,["aula","sem"],AB,LB,2),
+m("servico","Aprendizagem-serviço (Service-Learning)","viv",["pro"],"Aprender prestando um serviço útil à comunidade.",
+ "Os estudantes aplicam o que aprendem num serviço organizado que responde a uma necessidade da comunidade e refletem sobre a experiência, ligando-a aos objetivos da unidade curricular.",
+ ["Identificar a necessidade com o parceiro","Planear","Prestar o serviço","Refletir","Celebrar e avaliar"],
+ ["Extensão universitária e responsabilidade social","Desenvolver cidadania e competências profissionais"],["Sem parceiro comunitário comprometido","Quando o serviço não se liga aos objetivos de aprendizagem"],
+ ["Benefício mútuo para estudantes e comunidade","Forte desenvolvimento pessoal"],["Logística e questões éticas","Tempo fora da sala de aula"],
+ ["Acordo com o parceiro","Diário reflexivo","Relatório de impacto"],"Estudantes de multimédia criam materiais de comunicação para uma associação local.",
+ ["apl","soc","cri"],["peq","med"],P,["semestre"],["alta"],LB,3),
+m("simulacao","Simulação e dramatização (role-play)","viv",["ati"],"Praticar em situações simuladas, com papéis atribuídos.",
+ "Os estudantes assumem papéis numa situação que imita a realidade, tomam decisões e analisam depois o que aconteceu num momento de balanço (debriefing).",
+ ["Preparar o cenário e os papéis","Simular","Balanço orientado","Ligar à teoria"],
+ ["Treinar competências de comunicação e decisão sem risco real","Situações difíceis de viver em estágio"],["Sem tempo para o balanço final","Estudantes muito inibidos, sem preparação"],
+ ["Prática segura","Memorável"],["Preparação trabalhosa","Alguns estudantes resistem a representar"],
+ ["Cenário","Fichas de papel","Guião de balanço"],"Simular a reunião com o financiador em que a equipa tem de justificar um atraso.",
+ ["apl","soc"],["peq","med"],PH,["aula"],AB,LB,2),
+m("laboratorio","Ensino prático e laboratorial","viv",[],"Aprender fazendo, em laboratório, oficina ou estúdio.",
+ "Atividades práticas em que os estudantes manipulam equipamentos, materiais ou software, desde exercícios guiados até investigações abertas.",
+ ["Preparação e segurança","Execução prática","Registo de resultados","Análise e relatório"],
+ ["Competências técnicas e experimentais","Ligar a teoria à prática"],["Roteiros tipo 'receita' sem questionamento","Sem equipamento suficiente para a turma"],
+ ["Desenvolve competências práticas","Motivador"],["Custo e limite de vagas","Pode ficar pela execução mecânica"],
+ ["Protocolo","Caderno de laboratório","Relatório"],"Aula de estúdio em que cada estudante produz e edita um pequeno vídeo.",
+ ["apl","ana"],["peq"],P,["aula","semestre"],AB,B,2),
+m("blended","Ensino híbrido (Blended Learning)","dig",[],"Combinar de forma planeada momentos presenciais e online.",
+ "Integração pensada de atividades presenciais e online, em que cada modalidade faz o que faz melhor. O modelo da Comunidade de Inquirição ajuda a equilibrar presença social, cognitiva e de ensino.",
+ ["Decidir o que é presencial e o que é online","Desenhar atividades e interação","Acompanhar no ambiente virtual","Avaliar e ajustar"],
+ ["Trabalhadores-estudantes e turmas dispersas","Aproveitar o tempo presencial para interação"],["Apenas duplicar a aula num vídeo","Estudantes sem acesso fiável à plataforma"],
+ ["Flexibilidade","Dados de acompanhamento na plataforma"],["Exige redesenho do curso","Risco de sobrecarga de trabalho"],
+ ["Plano de modalidades","Atividades na plataforma","Fóruns moderados"],"Teoria e questionários no Moodle; aulas presenciais dedicadas a trabalho de projeto.",
+ ["mem","apl","ana"],["peq","med","gra"],["hib"],["semestre"],["alta"],B,2),
+m("gamificacao","Gamificação","dig",["ati"],"Usar elementos de jogo (pontos, níveis, desafios) em atividades de aprendizagem.",
+ "Aplicação de elementos de design de jogos em contextos que não são jogos, para aumentar o envolvimento. Os elementos devem servir os objetivos de aprendizagem e não apenas a recompensa.",
+ ["Definir comportamentos a incentivar","Escolher elementos de jogo","Integrar na unidade","Monitorizar e ajustar"],
+ ["Aumentar a participação e a prática regular","Atividades repetitivas que precisam de motivação"],["Como substituto de um bom desenho pedagógico","Quando gera competição que desmotiva os mais fracos"],
+ ["Aumenta o envolvimento a curto prazo","Feedback imediato"],["Efeito pode esbater-se","Risco de foco na recompensa"],
+ ["Sistema de pontos e níveis","Desafios","Tabela de progresso"],"Questionários semanais com pontos e níveis, e desafios opcionais para quem quer ir mais longe.",
+ ["mem","apl"],["peq","med","gra"],ALL,["sem","semestre"],AB,B,2),
+m("jogos","Aprendizagem baseada em jogos","dig",["viv"],"Aprender jogando um jogo com objetivos pedagógicos.",
+ "Uso de jogos (digitais, de tabuleiro ou de simulação) concebidos ou escolhidos para que jogar exija os conhecimentos e competências a desenvolver.",
+ ["Escolher ou criar o jogo","Jogar","Balanço","Ligar aos conceitos"],
+ ["Sistemas complexos e tomada de decisão","Motivar para temas áridos"],["Sem jogo adequado aos objetivos","Sem balanço final"],
+ ["Envolvimento elevado","Aprender com o erro sem risco"],["Custo de desenvolvimento","Tempo de aula"],
+ ["Jogo","Regras","Guião de balanço"],"Jogo de tabuleiro em que as equipas gerem um projeto com imprevistos sorteados.",
+ ["apl","ana","soc"],["peq","med"],ALL,["aula"],AB,LB,2),
+m("micro","Microaprendizagem (Microlearning)","dig",[],"Unidades muito curtas, focadas num só objetivo.",
+ "Conteúdos e atividades de poucos minutos, centrados num único objetivo, pensados para consumo em telemóvel e para revisão espaçada.",
+ ["Fragmentar o conteúdo","Produzir unidades curtas","Distribuir no tempo","Verificar com mini-questionários"],
+ ["Revisão e reforço","Estudantes com pouco tempo e acesso por telemóvel"],["Temas que exigem raciocínio longo e integrado","Como única forma de ensino"],
+ ["Acessível e flexível","Bom para revisão espaçada"],["Fragmenta o conhecimento","Não desenvolve competências complexas"],
+ ["Vídeos de 3 a 5 minutos","Cartões","Mini-questionários"],"Série de vídeos curtos, um por metodologia, com uma pergunta no fim de cada.",
+ ["mem"],["peq","med","gra"],HO,["sem","semestre"],AB,B,1),
+m("mobile","Aprendizagem móvel (m-learning)","dig",[],"Aprender em qualquer lugar com o telemóvel.",
+ "Uso de dispositivos móveis para aceder a conteúdos, comunicar e realizar atividades dentro e fora da sala de aula, tirando partido da mobilidade e do contexto.",
+ ["Verificar o acesso dos estudantes","Escolher atividades adequadas ao telemóvel","Garantir funcionamento com pouca rede","Acompanhar"],
+ ["Contextos em que o telemóvel é o principal dispositivo","Atividades de campo e fora da sala"],["Tarefas longas de escrita ou de programação","Sem alternativa para quem não tem dispositivo ou dados"],
+ ["Alcance elevado","Aprendizagem no contexto"],["Ecrã pequeno e distrações","Custo dos dados móveis"],
+ ["Conteúdos leves e descarregáveis","Grupo de mensagens","Questionários móveis"],"Materiais em PDF leve e questionários que funcionam offline, com dúvidas num grupo de mensagens.",
+ ["mem","apl"],["peq","med","gra"],HO,["sem","semestre"],AB,["lim","boa"],1),
+m("formativa","Avaliação formativa e feedback","ava",[],"Avaliar durante o processo para orientar a aprendizagem.",
+ "Recolha frequente de evidências do que os estudantes sabem, seguida de feedback que diz onde estão, para onde vão e como lá chegar (Black e Wiliam; Hattie e Timperley).",
+ ["Clarificar critérios","Recolher evidências","Dar feedback útil","Ajustar o ensino e o estudo"],
+ ["Em qualquer unidade curricular","Reduzir o insucesso antes do exame"],["Feedback tardio ou só com nota","Quando tudo conta para nota e deixa de ser formativo"],
+ ["Um dos efeitos mais fortes na aprendizagem","Informa o docente"],["Exige tempo do docente","Estudantes podem ignorar o feedback"],
+ ["Questionários rápidos","Rubricas","Comentários orientados"],"Entrega intermédia do projeto com comentários por critério, sem nota.",
+ ["mem","apl","ana","cri"],["peq","med","gra"],ALL,["aula","sem","semestre"],AB,LB,1),
+m("portefolio","Portefólio de aprendizagem","ava",[],"Coleção organizada de trabalhos com reflexão do estudante.",
+ "O estudante seleciona evidências do seu trabalho ao longo do tempo e reflete sobre o que aprendeu e como evoluiu.",
+ ["Definir finalidade e critérios","Recolher evidências","Selecionar e refletir","Apresentar e avaliar"],
+ ["Avaliar processo e evolução","Áreas criativas e de projeto"],["Turmas muito grandes sem apoio na correção","Sem orientação sobre a reflexão"],
+ ["Valoriza o percurso","Desenvolve autorregulação"],["Correção demorada","Reflexão superficial sem orientação"],
+ ["Estrutura do portefólio","Rubrica","Texto reflexivo"],"Portefólio digital com as entregas do semestre e uma reflexão final sobre a evolução.",
+ ["cri","ana"],["peq","med"],ALL,["semestre"],["alta"],LB,2),
+m("pares-aval","Avaliação por pares","ava",["col"],"Os estudantes avaliam o trabalho dos colegas com critérios definidos.",
+ "Os estudantes apreciam o trabalho de colegas com base em critérios ou rubricas, dando feedback e, por vezes, uma classificação, com moderação do docente.",
+ ["Definir critérios","Treinar com exemplos","Avaliar o trabalho dos colegas","Rever com base no feedback"],
+ ["Trabalhos de grupo e projetos","Turmas grandes em que o feedback do docente não chega"],["Sem critérios claros nem treino","Clima de turma competitivo ou de desconfiança"],
+ ["Mais feedback e mais rápido","Avaliar ajuda a aprender"],["Fiabilidade variável","Resistência dos estudantes"],
+ ["Rubrica","Formulário de avaliação","Exemplos comentados"],"Cada grupo avalia o protótipo de outro grupo com a rubrica antes da entrega final.",
+ ["ana","soc","cri"],["peq","med","gra"],ALL,["aula","sem"],AB,LB,2),
+m("dominio","Aprendizagem para o domínio (Mastery Learning)","ava",["exp"],"Só avançar quando o essencial está dominado.",
+ "Proposta de Bloom: o conteúdo é dividido em unidades, cada uma com avaliação formativa; quem não atinge o critério recebe apoio e nova oportunidade antes de avançar.",
+ ["Dividir em unidades","Ensinar","Avaliação formativa","Apoio corretivo ou enriquecimento","Nova avaliação"],
+ ["Conteúdos cumulativos (matemática, programação, línguas)","Reduzir lacunas de base"],["Calendário rígido sem margem para recuperação","Objetivos abertos e criativos"],
+ ["Reduz o insucesso acumulado","Critérios claros"],["Gestão de ritmos diferentes","Mais avaliações para preparar"],
+ ["Testes por unidade","Materiais corretivos","Registo de progresso"],"Em programação, cada módulo tem um teste que pode ser repetido após exercícios de recuperação.",
+ ["mem","apl"],["peq","med"],ALL,["semestre"],["baixa"],LB,2),
+m("ead","Ensino a distância e e-learning (enquadramento)","ead",["pla"],"Escolher o modelo de distância: síncrono, assíncrono ou combinado.",
+ "Enquadramento para planear cursos em que docente e estudantes estão separados no espaço e, por vezes, no tempo. Distingue o ensino síncrono (em tempo real), o assíncrono (cada um no seu tempo) e o combinado, e separa o curso online planeado do ensino remoto de emergência. A distância transacional (Moore) e os três tipos de interação (estudante-conteúdo, estudante-docente, estudante-estudante) orientam as decisões.",
+ ["Caracterizar estudantes, acesso à rede e tempo disponível","Decidir o equilíbrio entre momentos síncronos e assíncronos","Planear os três tipos de interação","Escolher plataforma e formatos leves","Acompanhar a participação e ajustar"],
+ ["Criar ou converter uma unidade curricular para formato a distância","Públicos dispersos, trabalhadores-estudantes ou com deslocações difíceis"],["Copiar a aula presencial para videoconferência sem a redesenhar","Planear só para quem tem boa ligação"],
+ ["Flexibilidade de tempo e de lugar","Chega a quem não pode frequentar presencialmente"],["Exige desenho e apoio mais cuidados","Risco de isolamento e de abandono"],
+ ["Plano de interação (conteúdo, docente, colegas)","Calendário de momentos síncronos e de prazos assíncronos","Guia do estudante online"],"Unidade curricular de Gestão de Projetos com vídeos e atividades na plataforma, um encontro síncrono curto de duas em duas semanas e fóruns com prazos semanais.",
+ [],[],[],[],[],[],2),
+m("assincrono","Aprendizagem online assíncrona","ead",[],"Cada estudante avança no seu tempo, com prazos, fóruns e feedback escrito.",
+ "Curso em plataforma em que conteúdos, atividades e discussão não exigem presença simultânea. Dá flexibilidade e resiste a ligações fracas, desde que haja estrutura, prazos intermédios e presença regular do docente.",
+ ["Organizar o curso em módulos semanais","Publicar conteúdos leves com instruções claras","Propor atividades com prazos intermédios","Moderar fóruns e dar feedback regular","Acompanhar quem se atrasa"],
+ ["Estudantes com horários variáveis ou em fusos diferentes","Contextos com ligação limitada, com conteúdos leves e descarregáveis"],["Sem acompanhamento do docente, porque o abandono aumenta","Temas que exigem debate imediato ou demonstração em tempo real"],
+ ["Flexibilidade e tempo de reflexão antes de participar","Resiste a falhas de ligação"],["Menos sentido de comunidade","Respostas lentas podem desmotivar"],
+ ["Módulos semanais na plataforma","Vídeos curtos e textos em formato leve","Fóruns com perguntas orientadoras","Calendário de prazos"],"Em cada semana, um vídeo de 8 minutos, uma leitura, um exercício com prazo à quarta-feira e uma pergunta de fórum com resposta aos colegas até domingo.",
+ ["mem","apl","ana"],["peq","med","gra"],HO,["sem","semestre"],["alta"],LB,2),
+m("sincrono","Aula online síncrona (videoconferência)","ead",[],"Encontro em tempo real, curto e interativo, em vez de uma aula longa transmitida.",
+ "Sessão por videoconferência com presença simultânea. Funciona melhor em tempos curtos, com perguntas, salas de grupos e atividades, em vez de exposição contínua, e complementa o trabalho assíncrono.",
+ ["Definir objetivo e duração curta da sessão","Enviar os materiais antes","Alternar exposição breve, perguntas e trabalho em salas de grupos","Registar e partilhar a síntese ou a gravação","Dar seguimento no fórum"],
+ ["Esclarecer dúvidas, discutir e decidir em grupo","Criar sentido de turma e acompanhamento próximo"],["Quando a maioria dos estudantes tem ligação instável","Aula expositiva longa só com o docente a falar"],
+ ["Interação imediata","Sentido de presença e de comunidade"],["Exige boa ligação e horário comum","Cansaço de ecrã"],
+ ["Plataforma de videoconferência","Salas de grupos","Sondagens e quadro partilhado","Gravação, de preferência com legendas"],"Sessão de 45 minutos de duas em duas semanas: 10 de síntese, 20 em salas de grupos sobre um caso e 15 de partilha e dúvidas.",
+ ["mem","ana","soc"],["peq","med"],HO,["aula","sem","semestre"],AB,B,2),
+m("etividades","E-atividades (modelo de cinco etapas)","ead",[],"Pequenas tarefas online com estímulo, participação e resposta, por etapas.",
+ "Modelo de Gilly Salmon para dinamizar cursos online. Cada e-atividade tem um estímulo, uma tarefa de participação e uma resposta do moderador. As cinco etapas vão do acesso e da motivação à construção de conhecimento e ao desenvolvimento autónomo, com o moderador a ajustar o apoio.",
+ ["Acesso e motivação","Socialização online","Troca de informação","Construção de conhecimento","Desenvolvimento autónomo"],
+ ["Cursos online com fóruns pouco participados","Estudantes novos em ambientes online"],["Tarefas sem estímulo claro nem resposta do docente","Participação só para cumprir"],
+ ["Aumenta a participação com uma estrutura simples","Funciona com ligação fraca, por ser assíncrono"],["Exige moderação regular","Pode tornar-se repetitivo"],
+ ["Ficha de e-atividade (estímulo, tarefa, resposta)","Calendário","Guia de moderação"],"Atividade de fórum em que cada estudante apresenta o seu tema e comenta o de dois colegas, com síntese do docente no fim da semana.",
+ ["apl","ana","soc"],["peq","med"],HO,["sem","semestre"],AB,LB,2),
+m("coi","Comunidade de Inquirição online (CoI)","ead",["pla"],"Equilibrar presença social, cognitiva e de ensino em cursos online.",
+ "Modelo de Garrison, Anderson e Archer para aprendizagem online profunda, assente em três presenças: de ensino (desenho, facilitação e orientação), social (relações e confiança) e cognitiva (construção de sentido pela discussão e reflexão). Serve para desenhar e avaliar a qualidade de cursos online e híbridos.",
+ ["Desenhar a presença de ensino (estrutura e orientação)","Promover a presença social (apresentações, clima de confiança)","Estimular a presença cognitiva com questões de inquirição","Facilitar a discussão e a síntese","Avaliar com o inquérito CoI ou com a análise das interações"],
+ ["Planear ou avaliar cursos online e híbridos, sobretudo de pós-graduação","Cursos baseados em discussão e investigação"],["Turmas muito grandes sem apoio de monitores","Como lista de verificação mecânica sem mudar o desenho"],
+ ["Enquadramento teórico sólido e muito usado","Dá critérios de qualidade e instrumento de avaliação"],["Exige tempo de moderação","Mais adequado a cursos reflexivos do que a treino de procedimentos"],
+ ["Plano das três presenças","Questões de inquirição","Inquérito CoI"],"Mestrado online em que cada módulo tem uma questão de inquirição, um fórum moderado e uma síntese do docente.",
+ ["ana","cri","soc"],["peq","med"],HO,["sem","semestre"],["alta"],LB,3),
+m("colab-online","Trabalho colaborativo online em grupo","ead",["col"],"Equipas a trabalhar à distância, com papéis, ferramentas e acompanhamento.",
+ "Trabalho de grupo em que a colaboração decorre online, de forma síncrona ou assíncrona. Precisa de papéis, normas de equipa, ferramentas partilhadas e pontos de controlo, porque os problemas de coordenação são mais visíveis à distância.",
+ ["Formar grupos e definir papéis","Acordar normas de comunicação e ferramentas","Dividir a tarefa em marcos com datas","Acompanhar com pontos de controlo","Avaliar produto e processo, com contributo individual"],
+ ["Projetos e casos em cursos online ou híbridos","Desenvolver competências de trabalho em equipa remoto"],["Sem acompanhamento do docente, porque os grupos desfazem-se","Quando só alguns têm ligação fiável"],
+ ["Aprendizagem entre pares","Prepara para o trabalho remoto"],["Coordenação difícil e carga desigual","Conflitos podem passar despercebidos"],
+ ["Contrato de equipa","Documento e quadro partilhados","Registo de reuniões","Rubrica de avaliação do grupo"],"Grupos de quatro elaboram um plano de projeto num documento partilhado, com reunião semanal e uma entrega intermédia comentada pelo docente.",
+ ["ana","cri","soc"],["peq","med"],HO,["sem","semestre"],["alta"],B,2),
+m("hyflex","Ensino HyFlex (flexível e híbrido)","ead",["dig"],"Cada estudante escolhe: presencial, online em tempo real ou assíncrono.",
+ "Modelo de curso em que os estudantes escolhem, de aula para aula, participar presencialmente, online em tempo real ou de forma assíncrona, com equivalência de resultados. Assenta em quatro princípios: escolha do estudante, equivalência, reutilização de materiais e acessibilidade.",
+ ["Definir resultados iguais para todas as vias","Preparar atividades equivalentes para cada via","Criar materiais reutilizáveis e acessíveis","Gerir a sala e a plataforma em simultâneo","Avaliar e ajustar a carga do docente"],
+ ["Públicos muito heterogéneos em horário e localização","Instituições com salas equipadas e apoio técnico"],["Sem equipamento, apoio técnico ou tempo do docente","Atividades que dependem de presença física"],
+ ["Flexibilidade máxima","Continuidade quando alguém não pode vir"],["Muito exigente para o docente","Qualidade desigual entre as vias"],
+ ["Sala com câmara e microfone","Plataforma com materiais para as três vias","Plano de equivalência das atividades"],"Aula de duas horas dada na sala e transmitida; quem não vem vê a gravação e responde a um questionário e a uma pergunta de fórum equivalentes.",
+ ["mem","apl","ana"],["peq","med"],["hib"],["sem","semestre"],["alta"],B,3),
+m("design-online","Desenho de curso online (ADDIE e padrões de qualidade)","ead",["pla"],"Planear o curso online por fases, alinhado com os resultados e acessível.",
+ "Aplicação do modelo ADDIE (análise, desenho, desenvolvimento, implementação e avaliação) ao curso online, com critérios de qualidade como alinhamento entre resultados, atividades e avaliação, interação, acessibilidade e clareza da navegação.",
+ ["Analisar público, acesso e contexto","Desenhar resultados, atividades, avaliação e interação","Desenvolver materiais leves e acessíveis","Implementar com apoio e comunicação clara","Avaliar com dados e feedback dos estudantes e rever"],
+ ["Criar ou reformular uma unidade curricular a distância","Preparar um curso para revisão de qualidade ou acreditação"],["Seguir as fases em sequência rígida sem iterar","Gastar o tempo em vídeos antes de alinhar os objetivos"],
+ ["Processo claro e repetível","Melhora a coerência e a acessibilidade"],["Pode ser moroso","Pede apoio de design instrucional"],
+ ["Matriz de alinhamento","Mapa do curso por semanas","Lista de verificação de acessibilidade","Guia do estudante"],"Reformular uma UC de Multimédia para online: matriz resultados, atividades e avaliação, mapa semanal e teste com dois estudantes antes de abrir.",
+ [],[],[],[],[],[],2),
+m("avaliacao-online","Avaliação online (formativa, autêntica e com integridade)","ava",["ead"],"Avaliar à distância com tarefas autênticas, feedback e integridade académica.",
+ "Práticas para avaliar online: questionários formativos com feedback, trabalhos autênticos e projetos, portefólios e conversas orais breves por videoconferência, com medidas de integridade (tarefas pessoais, várias entregas, defesa oral breve). Evita depender só de provas fechadas, difíceis de supervisionar.",
+ ["Alinhar a avaliação com os resultados","Preferir tarefas autênticas com várias entregas","Dar feedback regular e rápido","Prever a integridade (oral breve, versões intermédias)","Garantir acessibilidade e alternativas para falhas de ligação"],
+ ["Cursos online ou híbridos","Reduzir a fraude sem recorrer a vigilância intrusiva"],["Provas longas e fechadas com ligação instável","Vigilância intrusiva que levanta problemas de privacidade"],
+ ["Feedback mais frequente","Tarefas mais difíceis de copiar"],["Mais trabalho de correção","Exige critérios claros"],
+ ["Rubricas","Questionários com feedback automático","Plano alternativo para falhas técnicas"],"Projeto em três entregas com comentário em cada uma e uma conversa de 10 minutos por videoconferência para confirmar a autoria.",
+ ["apl","ana","cri"],["peq","med","gra"],HO,["sem","semestre"],AB,LB,2)
+];
+var S3=["sinc","assinc","mista"];
+var RIT={expositiva:S3,"instrucao-direta":S3,"peer-instruction":["sinc","mista"],tps:["sinc","mista"],debate:S3,inquiry:S3,cooperativa:S3,"tutoria-pares":S3,"pbl-problemas":S3,pjbl:S3,caso:S3,experiencial:S3,gamificacao:S3,jogos:["sinc","mista"],micro:["assinc","mista"],mobile:["assinc","mista"],blended:S3,formativa:S3,portefolio:["assinc","mista"],"pares-aval":S3,dominio:["assinc","mista"],
+ assincrono:["assinc","mista"],sincrono:["sinc","mista"],etividades:["assinc","mista"],coi:S3,"colab-online":S3,hyflex:S3,"avaliacao-online":S3};
+M.forEach(function(x){x.rit=RIT[x.id]||[]});
+var REFS={
+"alinhamento":["Biggs, J., & Tang, C. (2011). <i>Teaching for quality learning at university</i> (4th ed.). Open University Press."],
+"bloom":["Anderson, L. W., & Krathwohl, D. R. (Eds.). (2001). <i>A taxonomy for learning, teaching, and assessing: A revision of Bloom's taxonomy of educational objectives</i>. Longman."],
+"udl":["CAST. (2018). <i>Universal Design for Learning guidelines version 2.2</i>. http://udlguidelines.cast.org","Meyer, A., Rose, D. H., & Gordon, D. (2014). <i>Universal design for learning: Theory and practice</i>. CAST Professional Publishing."],
+"expositiva":["Bligh, D. A. (2000). <i>What's the use of lectures?</i> Jossey-Bass."],
+"instrucao-direta":["Rosenshine, B. (2012). Principles of instruction: Research-based strategies that all teachers should know. <i>American Educator, 36</i>(1), 12–19, 39."],
+"peer-instruction":["Mazur, E. (1997). <i>Peer instruction: A user's manual</i>. Prentice Hall.","Crouch, C. H., & Mazur, E. (2001). Peer instruction: Ten years of experience and results. <i>American Journal of Physics, 69</i>(9), 970–977. https://doi.org/10.1119/1.1374249"],
+"tps":["Lyman, F. (1981). The responsive classroom discussion: The inclusion of all students. In A. S. Anderson (Ed.), <i>Mainstreaming digest</i> (pp. 109–113). University of Maryland."],
+"invertida":["Bergmann, J., & Sams, A. (2012). <i>Flip your classroom: Reach every student in every class every day</i>. ISTE.","Lage, M. J., Platt, G. J., & Treglia, M. (2000). Inverting the classroom: A gateway to creating an inclusive learning environment. <i>The Journal of Economic Education, 31</i>(1), 30–43. https://doi.org/10.1080/00220480009596759"],
+"debate":["Brookfield, S. D., & Preskill, S. (2005). <i>Discussion as a way of teaching: Tools and techniques for democratic classrooms</i> (2nd ed.). Jossey-Bass."],
+"inquiry":["Pedaste, M., Mäeots, M., Siiman, L. A., de Jong, T., van Riesen, S. A. N., Kamp, E. T., Manoli, C. C., Zacharia, Z. C., & Tsourlidaki, E. (2015). Phases of inquiry-based learning: Definitions and the inquiry cycle. <i>Educational Research Review, 14</i>, 47–61. https://doi.org/10.1016/j.edurev.2015.02.003"],
+"cooperativa":["Johnson, D. W., Johnson, R. T., & Smith, K. A. (2014). Cooperative learning: Improving university instruction by basing practice on validated theory. <i>Journal on Excellence in College Teaching, 25</i>(3–4), 85–118."],
+"jigsaw":["Aronson, E., Blaney, N., Stephan, C., Sikes, J., & Snapp, M. (1978). <i>The jigsaw classroom</i>. Sage."],
+"tbl":["Michaelsen, L. K., Knight, A. B., & Fink, L. D. (Eds.). (2004). <i>Team-based learning: A transformative use of small groups in college teaching</i>. Stylus."],
+"tutoria-pares":["Topping, K. J. (1996). The effectiveness of peer tutoring in further and higher education: A typology and review of the literature. <i>Higher Education, 32</i>(3), 321–345. https://doi.org/10.1007/BF00138870"],
+"pbl-problemas":["Barrows, H. S., & Tamblyn, R. M. (1980). <i>Problem-based learning: An approach to medical education</i>. Springer.","Hmelo-Silver, C. E. (2004). Problem-based learning: What and how do students learn? <i>Educational Psychology Review, 16</i>(3), 235–266. https://doi.org/10.1023/B:EDPR.0000034022.16470.f3"],
+"pjbl":["Blumenfeld, P. C., Soloway, E., Marx, R. W., Krajcik, J. S., Guzdial, M., & Palincsar, A. (1991). Motivating project-based learning: Sustaining the doing, supporting the learning. <i>Educational Psychologist, 26</i>(3–4), 369–398. https://doi.org/10.1080/00461520.1991.9653139","Thomas, J. W. (2000). <i>A review of research on project-based learning</i>. The Autodesk Foundation."],
+"caso":["Christensen, C. R., & Hansen, A. J. (1987). <i>Teaching and the case method</i>. Harvard Business School.","Herreid, C. F. (Ed.). (2007). <i>Start with a story: The case study method of teaching college science</i>. NSTA Press."],
+"desafios":["Nichols, M., & Cator, K. (2008). <i>Challenge based learning white paper</i>. Apple.","Gallagher, S. E., & Savage, T. (2023). Challenge-based learning in higher education: An exploratory literature review. <i>Teaching in Higher Education, 28</i>(6), 1135–1157. https://doi.org/10.1080/13562517.2020.1863354"],
+"experiencial":["Kolb, D. A. (1984). <i>Experiential learning: Experience as the source of learning and development</i>. Prentice Hall."],
+"servico":["Bringle, R. G., & Hatcher, J. A. (1996). Implementing service learning in higher education. <i>The Journal of Higher Education, 67</i>(2), 221–239. https://doi.org/10.1080/00221546.1996.11780257"],
+"simulacao":["Rao, D., & Stupans, I. (2012). Exploring the potential of role play in higher education: Development of a typology and teacher guidelines. <i>Innovations in Education and Teaching International, 49</i>(4), 427–436. https://doi.org/10.1080/14703297.2012.728879"],
+"laboratorio":["Hofstein, A., & Lunetta, V. N. (2004). The laboratory in science education: Foundations for the twenty-first century. <i>Science Education, 88</i>(1), 28–54. https://doi.org/10.1002/sce.10106"],
+"blended":["Garrison, D. R., & Kanuka, H. (2004). Blended learning: Uncovering its transformative potential in higher education. <i>The Internet and Higher Education, 7</i>(2), 95–105. https://doi.org/10.1016/j.iheduc.2004.02.001","Garrison, D. R., Anderson, T., & Archer, W. (2000). Critical inquiry in a text-based environment: Computer conferencing in higher education. <i>The Internet and Higher Education, 2</i>(2–3), 87–105. https://doi.org/10.1016/S1096-7516(00)00016-6"],
+"gamificacao":["Deterding, S., Dixon, D., Khaled, R., & Nacke, L. (2011). From game design elements to gamefulness: Defining \"gamification\". In <i>Proceedings of the 15th International Academic MindTrek Conference</i> (pp. 9–15). ACM. https://doi.org/10.1145/2181037.2181040"],
+"jogos":["Gee, J. P. (2003). <i>What video games have to teach us about learning and literacy</i>. Palgrave Macmillan.","Prensky, M. (2001). <i>Digital game-based learning</i>. McGraw-Hill."],
+"micro":["Hug, T. (Ed.). (2007). <i>Didactics of microlearning: Concepts, discourses and examples</i>. Waxmann."],
+"mobile":["Traxler, J. (2007). Defining, discussing and evaluating mobile learning: The moving finger writes and having writ…. <i>The International Review of Research in Open and Distributed Learning, 8</i>(2). https://doi.org/10.19173/irrodl.v8i2.346"],
+"formativa":["Black, P., & Wiliam, D. (1998). Assessment and classroom learning. <i>Assessment in Education: Principles, Policy & Practice, 5</i>(1), 7–74. https://doi.org/10.1080/0969595980050102","Hattie, J., & Timperley, H. (2007). The power of feedback. <i>Review of Educational Research, 77</i>(1), 81–112. https://doi.org/10.3102/003465430298487"],
+"portefolio":["Zubizarreta, J. (2009). <i>The learning portfolio: Reflective practice for improving student learning</i> (2nd ed.). Jossey-Bass."],
+"pares-aval":["Topping, K. (1998). Peer assessment between students in colleges and universities. <i>Review of Educational Research, 68</i>(3), 249–276. https://doi.org/10.3102/00346543068003249"],
+"dominio":["Bloom, B. S. (1968). Learning for mastery. <i>Evaluation Comment, 1</i>(2), 1–12."],
+"ead":["Moore, M. G. (1993). Theory of transactional distance. In D. Keegan (Ed.), <i>Theoretical principles of distance education</i> (pp. 22–38). Routledge.","Moore, M. G., & Kearsley, G. (2012). <i>Distance education: A systems view of online learning</i> (3rd ed.). Wadsworth.","Hodges, C., Moore, S., Lockee, B., Trust, T., & Bond, A. (2020). The difference between emergency remote teaching and online learning. <i>EDUCAUSE Review</i>. https://er.educause.edu/articles/2020/3/the-difference-between-emergency-remote-teaching-and-online-learning","Anderson, T., & Dron, J. (2011). Three generations of distance education pedagogy. <i>The International Review of Research in Open and Distributed Learning, 12</i>(3), 80–97. https://doi.org/10.19173/irrodl.v12i3.890"],
+"assincrono":["Hrastinski, S. (2008). Asynchronous and synchronous e-learning. <i>EDUCAUSE Quarterly, 31</i>(4), 51–55.","Anderson, T. (Ed.). (2008). <i>The theory and practice of online learning</i> (2nd ed.). Athabasca University Press."],
+"sincrono":["Hrastinski, S. (2008). Asynchronous and synchronous e-learning. <i>EDUCAUSE Quarterly, 31</i>(4), 51–55.","Mayer, R. E. (2009). <i>Multimedia learning</i> (2nd ed.). Cambridge University Press."],
+"etividades":["Salmon, G. (2013). <i>E-tivities: The key to active online learning</i> (2nd ed.). Routledge.","Salmon, G. (2011). <i>E-moderating: The key to teaching and learning online</i> (3rd ed.). Routledge."],
+"coi":["Garrison, D. R., Anderson, T., & Archer, W. (2000). Critical inquiry in a text-based environment: Computer conferencing in higher education. <i>The Internet and Higher Education, 2</i>(2–3), 87–105. https://doi.org/10.1016/S1096-7516(00)00016-6","Arbaugh, J. B., Cleveland-Innes, M., Diaz, S. R., Garrison, D. R., Ice, P., Richardson, J. C., & Swan, K. P. (2008). Developing a community of inquiry instrument: Testing a measure of the Community of Inquiry framework using a multi-institutional sample. <i>The Internet and Higher Education, 11</i>(3–4), 133–136. https://doi.org/10.1016/j.iheduc.2008.06.003"],
+"colab-online":["Palloff, R. M., & Pratt, K. (2007). <i>Building online learning communities: Effective strategies for the virtual classroom</i> (2nd ed.). Jossey-Bass.","Harasim, L. (2012). <i>Learning theory and online technologies</i>. Routledge."],
+"hyflex":["Beatty, B. J. (2019). <i>Hybrid-flexible course design: Implementing student-directed hybrid classes</i>. EdTech Books. https://edtechbooks.org/hyflex"],
+"design-online":["Branch, R. M. (2009). <i>Instructional design: The ADDIE approach</i>. Springer.","Anderson, T. (Ed.). (2008). <i>The theory and practice of online learning</i> (2nd ed.). Athabasca University Press."],
+"avaliacao-online":["Gikandi, J. W., Morrow, D., & Davis, N. E. (2011). Online formative assessment in higher education: A review of the literature. <i>Computers & Education, 57</i>(4), 2333–2351. https://doi.org/10.1016/j.compedu.2011.06.004"]
+};
+var GERAL=["Freeman, S., Eddy, S. L., McDonough, M., Smith, M. K., Okoroafor, N., Jordt, H., & Wenderoth, M. P. (2014). Active learning increases student performance in science, engineering, and mathematics. <i>Proceedings of the National Academy of Sciences, 111</i>(23), 8410–8415. https://doi.org/10.1073/pnas.1319030111","Bonwell, C. C., & Eison, J. A. (1991). <i>Active learning: Creating excitement in the classroom</i> (ASHE-ERIC Higher Education Report No. 1). George Washington University."];
+var state={cat:"all",q:"",sel:[]};
+var $=function(i){return document.getElementById(i)};
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function dots(n){var s="";for(var i=1;i<=3;i++)s+=i<=n?"●":"○";return s}
+function byId(id){for(var i=0;i<M.length;i++)if(M[i].id===id)return M[i];return null}
+function plain(s){return s.replace(/<[^>]+>/g,"")}
+function refLinks(r){var p=plain(r),q=encodeURIComponent(p.replace(/https?:\/\/\S+/,"").slice(0,160));
+  return '<li>'+r.replace(/(https?:\/\/[^\s<]+)/,function(u){return '<a href="'+u+'" target="_blank" rel="noopener">'+u+'</a>'})+' <a class="sch" href="https://scholar.google.com/scholar?q='+q+'" target="_blank" rel="noopener">[Scholar]</a></li>'}
+function cats(m){return [m.cat].concat(m.also||[])}
+function catNames(m){return cats(m).map(function(c){return CATS[c]}).join(" · ")}
+function nivel(m){return NIV_ID[m.id]||NIV[m.cat]||"Método de ensino"}
+function li(a){return a.map(function(x){return "<li>"+esc(x)+"</li>"}).join("")}
+function copy(txt,msg,ta){function fb(){var t=$(ta);t.hidden=false;t.value=txt;t.select();$(msg).textContent="Selecione e copie o texto abaixo."}
+  try{navigator.clipboard.writeText(txt).then(function(){$(msg).textContent="Copiado."},fb)}catch(e){fb()}}
+function renderCats(){
+  var h='<button class="chip" aria-pressed="'+(state.cat==="all")+'" data-c="all">Todas ('+M.length+')</button>';
+  Object.keys(CATS).forEach(function(k){var n=M.filter(function(m){return cats(m).indexOf(k)>-1}).length;
+    h+='<button class="chip" aria-pressed="'+(state.cat===k)+'" data-c="'+k+'">'+CATS[k]+' ('+n+')</button>'});
+  $("cats").innerHTML=h;
+}
+function renderGrid(){
+  var q=state.q.toLowerCase();
+  var list=M.filter(function(m){
+    if(state.cat!=="all"&&cats(m).indexOf(state.cat)<0)return false;
+    if(!q)return true;
+    return (m.n+" "+m.tag+" "+m.res+" "+m.usar.join(" ")+" "+m.art.join(" ")+" "+m.ex+" "+catNames(m)+" "+plain(REFS[m.id].join(" "))).toLowerCase().indexOf(q)>-1;
+  });
+  if(!list.length){$("grid").innerHTML='<div class="empty">Nenhuma metodologia encontrada. Experimente outro termo.</div>';return}
+  $("grid").innerHTML=list.map(function(m){var on=state.sel.indexOf(m.id)>-1;
+    return '<article class="card"><span class="cat">'+catNames(m)+'</span><h3>'+esc(m.n)+'</h3><p>'+esc(m.tag)+'</p><p style="font-size:.78rem;color:var(--mut);margin:0">'+nivel(m)+'</p>'+
+    '<div class="row"><span class="cmp" title="Exigência de preparação">Preparação <span class="dots" aria-label="'+m.cx+' de 3">'+dots(m.cx)+'</span></span>'+
+    '<label class="cmp"><input type="checkbox" data-cmp="'+m.id+'"'+(on?" checked":"")+'> comparar</label></div>'+
+    '<button class="link" data-open="'+m.id+'">Ver ficha e quando usar →</button></article>'}).join("");
+}
+function lab(a,o){return a.map(function(k){return o[k]}).join("; ")}
+function openM(id,silent){
+  var m=byId(id);if(!m)return;
+  $("dT").textContent=m.n;
+  $("dB").innerHTML='<div class="cat" style="color:var(--mut);font-size:.8rem;margin-top:8px">'+catNames(m)+'</div><div style="font-size:.8rem;margin-top:4px"><strong>Nível:</strong> '+nivel(m)+'</div><p>'+esc(m.res)+'</p>'+
+  '<h4>Passos</h4><ul class="steps">'+li(m.fases)+'</ul>'+
+  '<div class="two"><div class="use"><h4>Quando usar</h4><ul>'+li(m.usar)+'</ul></div><div class="avoid"><h4>Quando evitar</h4><ul>'+li(m.evitar)+'</ul></div></div>'+
+  '<div class="two"><div><h4>Pontos fortes</h4><ul>'+li(m.fortes)+'</ul></div><div><h4>Limitações</h4><ul>'+li(m.limites)+'</ul></div></div>'+
+  '<h4>Recursos e instrumentos</h4><ul>'+li(m.art)+'</ul>'+
+  '<h4>Exemplo de aplicação</h4><p>'+esc(m.ex)+'</p>'+
+  (m.obj.length?'<h4>Onde se aplica melhor</h4><p>Objetivos: '+lab(m.obj,O)+'.<br>Turma: '+lab(m.tur,T)+'.<br>Modalidade: '+lab(m.mod,MO)+'.<br>Duração: '+lab(m.dur,D)+'.'+(m.rit.length&&(m.mod.indexOf("hib")>-1||m.mod.indexOf("onl")>-1)?'<br>Interação online: '+(m.rit.length===3?'síncrona, assíncrona ou combinada':lab(m.rit,RI))+'.':'')+'</p>':'')+
+  '<h4>Referências (APA 7) para aprofundar</h4><ul class="refs">'+REFS[m.id].map(refLinks).join("")+'</ul><p style="font-size:.8rem;color:var(--mut)">Obras fundadoras e sínteses de referência. Confirme edição, páginas e DOI na fonte antes de citar em trabalho formal.</p>'+
+  '<div style="margin-top:16px"><button class="btn ghost" id="cp">Copiar resumo</button> <button class="btn ghost" id="cr">Copiar referências</button> <span id="cpm" style="color:var(--mut);font-size:.85rem"></span><textarea id="cpt" hidden readonly></textarea></div>';
+  var rtxt=REFS[m.id].map(plain).join("\n");
+  var txt=m.n+" ("+catNames(m)+")\n"+m.res+"\nPassos: "+m.fases.join(" > ")+"\nUsar quando: "+m.usar.join("; ")+"\nEvitar quando: "+m.evitar.join("; ")+"\nReferências:\n"+rtxt;
+  $("cp").onclick=function(){copy(txt,"cpm","cpt")};$("cr").onclick=function(){copy(rtxt,"cpm","cpt")};
+  if(!$("dlg").open)$("dlg").showModal();
+  if(!silent)try{location.hash=id}catch(e){}
+}
+function closeD(){if($("dlg").open)$("dlg").close();try{history.replaceState(null,"",location.pathname+location.search)}catch(e){}}
+function openBib(){
+  var seen={},all=[];Object.keys(REFS).forEach(function(k){REFS[k].forEach(function(r){var p=plain(r);if(!seen[p]){seen[p]=1;all.push(r)}})});
+  GERAL.forEach(function(r){all.push(r)});
+  all.sort(function(a,b){return plain(a).localeCompare(plain(b),"pt")});
+  var txt=all.map(plain).join("\n\n");
+  $("dT").textContent="Bibliografia completa ("+all.length+" referências)";
+  $("dB").innerHTML='<p style="color:var(--mut)">Ordem alfabética. Use a ligação [Scholar] para procurar cada obra e expandir o estudo.</p><ul class="refs">'+all.map(refLinks).join("")+'</ul><div style="margin-top:16px"><button class="btn ghost" id="cb">Copiar bibliografia</button> <span id="cbm" style="color:var(--mut);font-size:.85rem"></span><textarea id="cbt" hidden readonly></textarea></div>';
+  $("cb").onclick=function(){copy(txt,"cbm","cbt")};
+  if(!$("dlg").open)$("dlg").showModal();
+}
+function renderTray(){var n=state.sel.length;$("tray").classList.toggle("show",n>0);
+  $("trayTxt").textContent=n+" selecionada(s) para comparar"+(n<2?" (escolha pelo menos 2)":"");$("goCmp").disabled=n<2}
+function compare(){
+  var ms=state.sel.map(byId);
+  var rows=[["Família",catNames],["Nível",nivel],["Em resumo",function(m){return m.tag}],["Passos",function(m){return m.fases.join(" > ")}],
+   ["Quando usar",function(m){return "<ul>"+li(m.usar)+"</ul>"}],["Quando evitar",function(m){return "<ul>"+li(m.evitar)+"</ul>"}],
+   ["Turma",function(m){return lab(m.tur,T)||"Qualquer"}],["Modalidade",function(m){return lab(m.mod,MO)||"Qualquer"}],["Interação online",function(m){return m.rit.length?(m.rit.length===3?"Síncrona, assíncrona ou combinada":lab(m.rit,RI)):"Não aplicável"}],["Preparação",function(m){return dots(m.cx)}]];
+  $("dT").textContent="Comparação";
+  var h='<div style="overflow:auto"><table><thead><tr><th></th>'+ms.map(function(m){return "<th>"+esc(m.n)+"</th>"}).join("")+"</tr></thead><tbody>";
+  rows.forEach(function(r){h+="<tr><th>"+r[0]+"</th>"+ms.map(function(m){var v=r[1](m);return "<td>"+(v.indexOf("<ul>")===0?v:esc(v))+"</td>"}).join("")+"</tr>"});
+  $("dB").innerHTML=h+"</tbody></table></div>";if(!$("dlg").open)$("dlg").showModal();
+}
+var ANS={},wizTxt="";
+var Q=[["obj","O que quer que os estudantes consigam fazer?",O,4,"É a pergunta decisiva: o método deve exercitar o nível de aprendizagem que vai avaliar (alinhamento construtivo)."],
+["tur","Qual é a dimensão da turma?",T,2,"Alguns métodos precisam de grupos pequenos e de acompanhamento próximo."],
+["mod","Qual é a modalidade?",MO,2,"Nem todos os métodos funcionam bem à distância. Se escolher híbrida ou online, surge uma pergunta sobre o tipo de interação."],
+["dur","Quanto tempo vai dedicar?",D,2,"Uma técnica de aula é diferente de uma estratégia para o semestre."],
+["aut","Que autonomia têm os estudantes?",AU,2,"Principiantes aprendem melhor com mais orientação; estudantes autónomos beneficiam de métodos abertos."],
+["tec","Que acesso a tecnologia existe?",TE,1,"Evita escolher métodos que dependem de ligação ou de equipamentos que não existem."],
+["rit","Como decorre a interação online?",RI,2,"Síncrona exige horário comum e boa ligação; assíncrona dá flexibilidade e resiste melhor a ligações fracas; a combinada junta encontros curtos em tempo real com trabalho no ritmo de cada um."]];
+var LBL={obj:"objetivo",tur:"turma",mod:"modalidade",dur:"duração",aut:"autonomia",tec:"tecnologia",rit:"interação online"};
+function renderWiz(){
+  var showRit=ANS.mod==="hib"||ANS.mod==="onl";if(!showRit)ANS.rit=null;
+  var QQ=Q.filter(function(q){return q[0]!=="rit"||showRit});
+  var h='<div style="color:var(--mut);font-size:.85rem;margin-top:10px">Comece pelos resultados de aprendizagem. Pode deixar perguntas em branco se não souber.</div>';
+  QQ.forEach(function(q,i){h+='<div class="q">'+(i+1)+'. '+q[1]+'</div><div style="color:var(--mut);font-size:.8rem;margin-bottom:4px">'+q[4]+'</div><div class="chips" role="group">';
+    Object.keys(q[2]).forEach(function(k){h+='<button class="chip" data-q="'+q[0]+'" data-v="'+k+'" aria-pressed="'+(ANS[q[0]]===k)+'">'+q[2][k]+'</button>'});h+="</div>"});
+  h+='<button class="btn ghost" id="rst" style="margin-top:8px">Limpar respostas</button>';$("wizQs").innerHTML=h;
+  var act=QQ.filter(function(q){return ANS[q[0]]}),max=0;act.forEach(function(q){max+=q[3]});
+  if(!act.length){$("wizRes").innerHTML="";return}
+  var sc=M.filter(function(m){return m.obj.length}).map(function(m){var v=0,hit=[],miss=[];act.forEach(function(q){if(m[q[0]].indexOf(ANS[q[0]])>-1){v+=q[3];hit.push(LBL[q[0]])}else miss.push(LBL[q[0]])});return {m:m,p:Math.round(v/max*100),hit:hit,miss:miss}})
+   .sort(function(a,b){return b.p-a.p||a.m.cx-b.m.cx});
+  function best(f){for(var i=0;i<sc.length;i++)if(f(sc[i].m))return sc[i].m;return null}
+  var top=sc.filter(function(x){return x.m.cat!=="ava"}).slice(0,5);
+  var online=ANS.mod==="hib"||ANS.mod==="onl";
+  var pc=[["Planear",byId("alinhamento")]];
+  if(online)pc.push(["Desenhar o curso a distância",byId("design-online")]);
+  var FMT=["micro","mobile","gamificacao","jogos"];var ens=null;for(var j=0;j<top.length;j++)if(FMT.indexOf(top[j].m.id)<0){ens=top[j].m;break}
+  ens=ens||(top[0]&&top[0].m);pc.push(["Ensinar",ens]);
+  pc.push(["Ativar a turma",best(function(m){return (m.cat==="ati"||m.id==="etividades")&&(m.dur.indexOf("aula")>-1||m.id==="etividades")&&m!==ens&&(!ANS.mod||m.mod.indexOf(ANS.mod)>-1)})]);
+  pc.push(["Avaliar e dar feedback",best(function(m){return m.cat==="ava"&&(!ANS.mod||m.mod.indexOf(ANS.mod)>-1)})]);
+  pc=pc.filter(function(x){return x[1]});
+  $("wizRes").innerHTML="<strong>Melhores correspondências"+(act.length<QQ.length?" (responda a mais perguntas para refinar)":"")+":</strong>"+top.map(function(x){
+    return '<div class="hit"><div><strong>'+esc(x.m.n)+'</strong><div style="color:var(--mut);font-size:.88rem">'+esc(x.m.tag)+'</div><div style="font-size:.8rem;margin-top:2px">'+nivel(x.m)+(x.hit.length?' · Coincide em: '+x.hit.join(", "):'')+(x.miss.length?' · Não coincide em: '+x.miss.join(", "):'')+'</div><div style="font-size:.8rem;color:var(--warn)">Atenção, evitar quando: '+esc(x.m.evitar[0].charAt(0).toLowerCase()+x.m.evitar[0].slice(1))+'.</div></div><div style="text-align:right"><div class="pct">'+x.p+'%</div><button class="link" data-open="'+x.m.id+'">Ficha</button></div></div>'}).join("")+
+   '<div style="margin:12px 0;padding:10px 12px;border:1px solid var(--line);border-radius:10px"><strong>Percurso sugerido para a unidade curricular</strong><ol style="margin:6px 0 0;padding-left:20px">'+pc.map(function(x){return '<li>'+x[0]+': <button class="link" data-open="'+x[1].id+'">'+esc(x[1].n)+'</button></li>'}).join("")+'</ol></div>'+
+   '<div style="color:var(--mut);font-size:.85rem">Dica: combine métodos ao longo do semestre e garanta que a avaliação pede o mesmo que as atividades treinam. Métodos com a mesma pontuação são alternativas: compare as fichas.</div>'+
+   '<div style="margin-top:10px"><button class="btn ghost" id="cw">Copiar recomendação</button> <span id="cwm" style="color:var(--mut);font-size:.85rem"></span><textarea id="cwt" hidden readonly></textarea></div>';
+  wizTxt="Respostas:\n"+act.map(function(q){return "- "+q[1]+" "+q[2][ANS[q[0]]]}).join("\n")+"\n\nRecomendações:\n"+top.map(function(x){return "- "+x.m.n+" ("+x.p+"%): "+x.m.tag}).join("\n")+"\n\nPercurso sugerido:\n"+pc.map(function(x,i){return (i+1)+". "+x[0]+": "+x[1].n}).join("\n");
+}
+document.addEventListener("click",function(e){var t=e.target;
+  if(t.dataset.c){state.cat=t.dataset.c;renderCats();renderGrid()}
+  else if(t.dataset.open){openM(t.dataset.open)}
+  else if(t.dataset.q){ANS[t.dataset.q]=ANS[t.dataset.q]===t.dataset.v?null:t.dataset.v;renderWiz()}
+  else if(t.id==="rst"){ANS={};renderWiz()}
+  else if(t.id==="cw"){copy(wizTxt,"cwm","cwt")}});
+document.addEventListener("change",function(e){var id=e.target.dataset&&e.target.dataset.cmp;if(!id)return;var i=state.sel.indexOf(id);
+  if(e.target.checked){if(state.sel.length>=3){e.target.checked=false;return}state.sel.push(id)}else if(i>-1)state.sel.splice(i,1);renderTray()});
+$("q").addEventListener("input",function(e){state.q=e.target.value;renderGrid()});
+$("openWiz").onclick=function(){$("wiz").hidden=false;renderWiz();$("wiz").scrollIntoView({behavior:"smooth"})};
+$("closeWiz").onclick=function(){$("wiz").hidden=true};
+$("dX").onclick=closeD;$("bib").onclick=openBib;
+$("dlg").addEventListener("click",function(e){if(e.target===$("dlg"))closeD()});
+$("dlg").addEventListener("cancel",function(){try{history.replaceState(null,"",location.pathname+location.search)}catch(e){}});
+$("goCmp").onclick=compare;$("clrCmp").onclick=function(){state.sel=[];renderTray();renderGrid()};
+function route(){var h=(location.hash||"").replace("#","");if(h&&byId(h))openM(h,true)}
+window.addEventListener("hashchange",route);
+renderCats();renderGrid();renderTray();route();
+</script>
+</body>
+</html>
