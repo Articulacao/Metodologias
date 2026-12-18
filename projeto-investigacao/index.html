@@ -1,0 +1,1551 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Metodologias de Projeto: guia interativo de escolha</title>
+<style>
+:root{--bg:#f6f5f1;--card:#fff;--ink:#1d1d1b;--mut:#625f58;--line:#dedbd2;--acc:#0b5ed7;--accbg:#e6eefc;--ok:#1a7f4b;--warn:#a85b00;--radius:14px}
+@media (prefers-color-scheme:dark){:root{--bg:#161614;--card:#211f1c;--ink:#f1efe8;--mut:#aaa69b;--line:#3a372f;--acc:#7aa7ff;--accbg:#1c2740;--ok:#5fd18d;--warn:#f0b35a}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{padding:28px 20px 8px;max-width:1100px;margin:0 auto}
+h1{margin:0 0 6px;font-size:1.7rem;line-height:1.2}
+header p{margin:0;color:var(--mut);max-width:70ch}
+main{max-width:1100px;margin:0 auto;padding:12px 20px 90px}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:16px 0}
+input[type=search]{flex:1 1 240px;padding:11px 14px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font:inherit}
+button,.chip{font:inherit;cursor:pointer}
+.btn{padding:10px 16px;border-radius:10px;border:1px solid var(--acc);background:var(--acc);color:#fff;font-weight:600}
+@media (prefers-color-scheme:dark){.btn{color:#0d1424}}
+.btn.ghost{background:transparent;color:var(--acc)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px}
+.chip{padding:7px 13px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:.9rem}
+.chip[aria-pressed=true],.chip.on{background:var(--accbg);border-color:var(--acc);color:var(--acc);font-weight:600}
+button:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;margin-top:10px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px;display:flex;flex-direction:column;gap:8px}
+.card h3{margin:0;font-size:1.05rem}
+.card .cat{font-size:.75rem;text-transform:uppercase;letter-spacing:.05em;color:var(--mut)}
+.card p{margin:0;color:var(--mut);font-size:.92rem;flex:1}
+.card .row{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.cmp{font-size:.85rem;color:var(--mut);display:flex;gap:6px;align-items:center}
+.dots{letter-spacing:2px;color:var(--acc)}
+.link{background:none;border:none;color:var(--acc);font-weight:600;padding:4px 0}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px;margin:14px 0}
+.panel h2{margin:0 0 4px;font-size:1.15rem}
+.q{margin:14px 0 4px;font-weight:600}
+.res{display:grid;gap:10px;margin-top:14px}
+.hit{border:1px solid var(--line);border-radius:12px;padding:12px;display:flex;gap:12px;align-items:center;justify-content:space-between;background:var(--bg)}
+.pct{font-weight:700;color:var(--ok);white-space:nowrap}
+dialog{border:none;border-radius:16px;padding:0;max-width:760px;width:calc(100% - 24px);background:var(--card);color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.35)}
+dialog::backdrop{background:rgba(0,0,0,.55)}
+.dh{display:flex;justify-content:space-between;gap:12px;padding:18px 20px 8px;position:sticky;top:0;background:var(--card);border-bottom:1px solid var(--line)}
+.dh h2{margin:0;font-size:1.3rem}
+.db{padding:6px 20px 20px;max-height:72vh;overflow:auto}
+.db h4{margin:18px 0 4px;font-size:.8rem;text-transform:uppercase;letter-spacing:.06em;color:var(--mut)}
+.db ul{margin:0;padding-left:20px}
+.db li{margin:3px 0}
+.use h4{color:var(--ok)}.avoid h4{color:var(--warn)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:0 24px}
+@media(max-width:620px){.two{grid-template-columns:1fr}}
+.ph{border:1px solid var(--line);border-radius:10px;margin:6px 0;background:var(--card)}
+.ph summary{cursor:pointer;padding:9px 12px;font-weight:600;list-style:none;display:flex;gap:10px;align-items:center}
+.ph summary::-webkit-details-marker{display:none}
+.ph summary:before{content:"▸";color:var(--acc);transition:transform .15s}
+.ph[open] summary:before{transform:rotate(90deg)}
+.ph .no{background:var(--accbg);color:var(--acc);border-radius:99px;min-width:24px;height:24px;display:inline-flex;align-items:center;justify-content:center;font-size:.8rem}
+.ph .pb{padding:2px 14px 12px 46px;font-size:.92rem}
+.ph .pb div{margin:6px 0}
+.ph .pb b{display:block;font-size:.72rem;text-transform:uppercase;letter-spacing:.06em;color:var(--mut)}
+.phbar{display:flex;gap:8px;align-items:center;margin:2px 0 6px;font-size:.85rem;color:var(--mut)}
+.steps{display:flex;flex-wrap:wrap;gap:6px;padding:0;list-style:none}
+.steps li{background:var(--accbg);color:var(--acc);padding:4px 10px;border-radius:99px;font-size:.86rem;margin:0}
+table{width:100%;border-collapse:collapse;font-size:.9rem}
+th,td{border:1px solid var(--line);padding:8px;text-align:left;vertical-align:top}
+th{background:var(--bg)}
+.tray{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);padding:10px 20px;display:none;gap:12px;align-items:center;justify-content:center;flex-wrap:wrap}
+.tray.show{display:flex}
+.note{font-size:.85rem;color:var(--mut);margin-top:30px}
+.empty{color:var(--mut);padding:30px;text-align:center}
+.x{background:none;border:none;font-size:1.6rem;line-height:1;color:var(--mut)}
+textarea{width:100%;min-height:120px;margin-top:8px;font:inherit;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);padding:8px}
+.refs{padding-left:18px}.refs li{margin:6px 0;overflow-wrap:anywhere}.sch{font-size:.8rem;white-space:nowrap}.biblio{margin-top:10px}</style>
+</head>
+<body>
+<header>
+  <h1>Metodologias de projeto e de investigação: o que são e quando usar cada uma</h1>
+  <p>Catálogo interativo para docência, investigação e desenvolvimento de projetos. Pesquise, filtre por família, compare até três metodologias ou use o guia de perguntas (gestão de projeto ou método científico) para receber uma recomendação fundamentada. Para escolher métodos de aula, consulte o <a href="../ensino-aprendizagem/index.html" target="_blank" rel="noopener">guia de metodologias de ensino-aprendizagem</a>.</p>
+</header>
+<main>
+  <div class="bar">
+    <input type="search" id="q" placeholder="Pesquisar (ex.: sprint, risco, ensino, financiamento UE…)" aria-label="Pesquisar metodologias">
+    <button class="btn" id="openWiz">Qual escolher? (guia de perguntas)</button>
+  </div>
+  <div class="chips" id="cats" role="group" aria-label="Filtrar por família"></div>
+
+  <section class="panel" id="wiz" hidden aria-labelledby="wizT">
+    <div class="row" style="display:flex;justify-content:space-between;align-items:start">
+      <div><h2 id="wizT">Guia de escolha: projeto, método científico ou ideação</h2><div style="color:var(--mut);font-size:.9rem">A recomendação é uma orientação de partida, não uma regra. Leia sempre a ficha da metodologia antes de decidir.</div></div>
+      <button class="x" id="closeWiz" aria-label="Fechar guia">×</button>
+    </div>
+    <div id="wizQs"></div>
+    <div class="res" id="wizRes" aria-live="polite"></div>
+  </section>
+
+  <div class="biblio"><button class="btn ghost" id="bib">Bibliografia completa (APA 7)</button></div>
+  <div class="grid" id="grid"></div>
+  <p class="note">Conteúdo de síntese pedagógica. Datas e autorias são indicativas das origens mais citadas; consulte as fontes oficiais de cada metodologia (PMI, AXELOS, Scrum Guides, Design Council, Comissão Europeia, entre outras) antes de citar em trabalhos formais.</p>
+</main>
+
+<div class="tray" id="tray"><span id="trayTxt"></span><button class="btn" id="goCmp">Comparar</button><button class="btn ghost" id="clrCmp">Limpar</button></div>
+
+<dialog id="dlg" aria-labelledby="dT"><div class="dh"><h2 id="dT"></h2><button class="x" id="dX" aria-label="Fechar">×</button></div><div class="db" id="dB"></div></dialog>
+
+<script>
+var CATS={pre:"Preditivas / planeadas",agi:"Ágeis",des:"Design e descoberta",ide:"Geração de ideias",ite:"Iterativas e híbridas",mel:"Melhoria de processos",edu:"Educação e formação",cie:"Investigação científica",rev:"Revisões de literatura",imp:"Planeamento e avaliação de impacto"};
+var CTX={sw:"Software / produto digital",inv:"Investigação académica",edu:"Educação / formação",fin:"Projeto financiado / cooperação",prod:"Produto ou serviço novo",proc:"Melhoria de processos",ide:"Gerar ideias / desbloquear criatividade",inf:"Obra, infraestrutura ou evento"};
+var CL={clara:"Claros e estáveis",evolui:"Vão evoluir durante o projeto",descoberta:"Ainda estou a perceber o problema"};
+var ES={peq:"Pequena (1 a 5 pessoas)",med:"Média (6 a 15)",grande:"Grande (várias equipas)"};
+var EN={unica:"Uma entrega final",incremental:"Entregas parciais e contínuas"};
+var RI={baixo:"Baixo (equipa autónoma)",medio:"Médio (relatórios periódicos)",alto:"Alto (auditoria, financiador, contrato)"};
+
+var M=[
+{id:"cascata",n:"Cascata (Waterfall)",cat:"pre",tag:"Fases sequenciais: cada uma só começa quando a anterior termina.",
+ res:"Modelo linear em que requisitos, desenho, implementação, teste e entrega seguem por ordem. A formulação clássica é associada a Winston Royce (1970).",
+ fases:["Requisitos","Desenho","Implementação","Verificação","Manutenção"],
+ usar:["Requisitos completos e estáveis desde o início","Custo de alterar tarde é muito alto (obra, hardware)","Contrato fechado com prazo e âmbito fixos"],
+ evitar:["Requisitos incertos ou que vão mudar","Quando o utilizador precisa de ver resultados cedo"],
+ fortes:["Simples de explicar e planear","Documentação clara por fase","Fácil de contratar e auditar"],
+ limites:["Feedback tardio","Mudanças são caras","Risco concentrado no fim"],
+ art:["Documento de requisitos","Cronograma (Gantt)","Plano de testes"],
+ ex:"Construir um laboratório novo com projeto de arquitetura aprovado e orçamento fechado.",
+ ctx:["inf","fin","sw"],cl:["clara"],es:["peq","med","grande"],en:["unica"],ri:["alto","medio"],cx:1},
+{id:"v-model",n:"Modelo em V",cat:"pre",tag:"Cascata com testes ligados a cada fase de desenho.",
+ res:"Extensão da cascata em que cada fase de especificação tem uma fase de verificação correspondente, formando um V. Usado em sistemas críticos.",
+ fases:["Requisitos ↔ Teste de aceitação","Desenho de sistema ↔ Teste de sistema","Desenho detalhado ↔ Teste de integração","Código ↔ Teste unitário"],
+ usar:["Sistemas críticos de segurança (saúde, transportes, indústria)","Exigência de rastreabilidade entre requisito e teste"],
+ evitar:["Produtos exploratórios","Equipas pequenas sem exigência regulamentar"],
+ fortes:["Qualidade verificável","Rastreabilidade"],limites:["Rígido","Burocrático"],
+ art:["Matriz de rastreabilidade","Planos de teste por nível"],
+ ex:"Sistema de monitorização de equipamentos médicos com certificação.",
+ ctx:["sw","inf"],cl:["clara"],es:["med","grande"],en:["unica"],ri:["alto"],cx:2},
+{id:"pmbok",n:"PMBOK (PMI)",cat:"pre",tag:"Referencial de boas práticas em gestão de projetos, não uma receita única.",
+ res:"Guia do Project Management Institute. Até à 6.ª edição organizava-se por grupos de processos e áreas de conhecimento; a 7.ª (2021) passou a princípios e domínios de desempenho e reconhece abordagens preditivas, ágeis e híbridas.",
+ fases:["Iniciar","Planear","Executar","Monitorizar e controlar","Encerrar"],
+ usar:["Precisa de linguagem comum e estrutura (âmbito, tempo, custo, riscos, partes interessadas)","Formação e certificação em gestão de projetos"],
+ evitar:["Quando procura um método operacional passo a passo (é um referencial, não um método fechado)"],
+ fortes:["Vocabulário universal","Cobre âmbito, cronograma, custos, qualidade, riscos"],limites:["Genérico","Pode levar a excesso de documentação se aplicado à letra"],
+ art:["Termo de abertura","EAP/WBS","Registo de riscos","Plano de comunicação"],
+ ex:"Estruturar um projeto institucional com várias partes interessadas.",
+ ctx:["fin","inf","sw","proc"],cl:["clara","evolui"],es:["med","grande"],en:["unica","incremental"],ri:["medio","alto"],cx:2},
+{id:"prince2",n:"PRINCE2",cat:"pre",tag:"Gestão por etapas com governação e justificação de negócio contínuas.",
+ res:"Método estruturado, de origem no governo britânico, assente em sete princípios, temas e processos. Controla o projeto por etapas, com decisões da comissão diretiva em cada transição.",
+ fases:["Arranque","Direção","Iniciação","Controlo de etapa","Gestão de entregas","Fim de etapa","Encerramento"],
+ usar:["Organizações públicas ou grandes com governação formal","Necessidade de manter a justificação de negócio viva"],
+ evitar:["Equipas pequenas e informais","Projetos exploratórios de curta duração"],
+ fortes:["Papéis e responsabilidades claros","Controlo por exceção"],limites:["Carga documental","Necessita de adaptação (tailoring)"],
+ art:["Business case","Documento de iniciação do projeto","Registo de riscos e de qualidade"],
+ ex:"Programa institucional com comité diretivo e aprovações por etapa.",
+ ctx:["fin","inf","proc"],cl:["clara"],es:["med","grande"],en:["unica"],ri:["alto"],cx:3},
+{id:"pm2",n:"PM² (Comissão Europeia)",cat:"pre",also:["imp"],tag:"Metodologia de gestão de projetos da UE, simples e orientada a projetos financiados.",
+ res:"Desenvolvida pela Comissão Europeia, combina boas práticas de várias fontes e é adaptável a abordagens ágeis. Disponibiliza guias, modelos e papéis para projetos de instituições europeias.",
+ fases:["Iniciação","Planeamento","Execução","Encerramento (com monitorização e controlo transversal)"],
+ usar:["Projetos Erasmus+, Horizonte Europa e outros com financiamento da UE","Precisa de modelos prontos e linguagem reconhecida por financiadores europeus"],
+ evitar:["Projetos sem qualquer ligação ao contexto europeu e que não precisam de formalização"],
+ fortes:["Gratuita e com modelos","Alinhada com práticas de financiadores da UE"],limites:["Menos conhecida fora da Europa"],
+ art:["Project Charter","Plano de gestão do projeto","Relatórios de estado"],
+ ex:"Consórcio de cooperação para o ensino superior com parceiros europeus e africanos.",
+ ctx:["fin","inv","edu"],cl:["clara","evolui"],es:["peq","med","grande"],en:["unica","incremental"],ri:["alto","medio"],cx:2},
+{id:"cpm-pert",n:"CPM e PERT (caminho crítico)",cat:"pre",tag:"Técnicas de cronograma para saber o que não pode atrasar.",
+ res:"O Método do Caminho Crítico (CPM) identifica a sequência de tarefas que determina a duração mínima do projeto. O PERT acrescenta estimativas de três pontos (otimista, provável, pessimista) para lidar com incerteza. Surgiram nos anos 1950.",
+ fases:["Listar atividades","Definir dependências","Estimar durações","Calcular caminho crítico","Monitorizar folgas"],
+ usar:["Muitas tarefas interdependentes","Necessidade de saber onde há folga e onde não há"],
+ evitar:["Trabalho exploratório em que as tarefas nem são conhecidas à partida"],
+ fortes:["Prioriza o que é crítico","Ajuda a negociar prazos"],limites:["Exige boas estimativas","Torna-se desatualizado se não for revisto"],
+ art:["Diagrama de rede","Cronograma Gantt","Tabela de folgas"],
+ ex:"Calendário de organização de uma conferência internacional.",
+ ctx:["inf","fin","proc"],cl:["clara"],es:["med","grande"],en:["unica"],ri:["medio","alto"],cx:2},
+{id:"critical-chain",n:"Corrente Crítica (CCPM)",cat:"pre",tag:"Gestão de prazos com buffers partilhados e foco nos recursos.",
+ res:"Proposta por Eliyahu Goldratt (1997), a partir da Teoria das Restrições. Retira margens escondidas de cada tarefa e agrupa-as em buffers de projeto, considerando também a disponibilidade de recursos.",
+ fases:["Estimar tarefas sem margem","Resolver conflitos de recursos","Identificar corrente crítica","Colocar buffers","Gerir consumo de buffer"],
+ usar:["Atrasos crónicos por multitarefa ou escassez de recursos","Vários projetos a competir pela mesma equipa"],
+ evitar:["Equipas sem disciplina de reporte do estado das tarefas"],
+ fortes:["Reduz desperdício de margens","Visibilidade do risco de prazo"],limites:["Exige mudança cultural"],
+ art:["Rede com buffers","Gráfico de consumo de buffer"],
+ ex:"Equipa de produção de conteúdos com vários cursos em simultâneo.",
+ ctx:["proc","inf","prod"],cl:["clara","evolui"],es:["med","grande"],en:["unica"],ri:["medio"],cx:3},
+{id:"stage-gate",n:"Stage-Gate",cat:"pre",tag:"Funil de inovação com portões de decisão entre etapas.",
+ res:"Modelo de Robert Cooper para desenvolvimento de novos produtos. O projeto avança por etapas e, em cada portão, decide-se continuar, parar, reformular ou retomar.",
+ fases:["Descoberta","Âmbito","Business case","Desenvolvimento","Teste e validação","Lançamento"],
+ usar:["Carteira de ideias e recursos limitados: é preciso decidir onde investir","Inovação com investimento crescente por etapa"],
+ evitar:["Projetos pequenos em que os portões atrasariam o trabalho"],
+ fortes:["Mata cedo as ideias fracas","Decisões baseadas em critérios"],limites:["Pode tornar-se lento","Versões ágeis (Agile-Stage-Gate) atenuam isso"],
+ art:["Critérios de portão","Business case","Plano de lançamento"],
+ ex:"Triagem de ideias de projetos de uma incubadora.",
+ ctx:["prod","fin","inv"],cl:["clara","evolui"],es:["med","grande"],en:["unica"],ri:["alto","medio"],cx:2},
+{id:"marco-logico",n:"Marco Lógico (Logical Framework)",cat:"imp",also:["pre"],tag:"Matriz que liga objetivos, resultados, atividades e indicadores.",
+ res:"Abordagem criada nos anos 1960 e muito usada na cooperação internacional e em candidaturas. Organiza o projeto numa matriz: lógica de intervenção, indicadores, fontes de verificação e pressupostos.",
+ fases:["Análise de problemas (árvore)","Análise de objetivos","Seleção de estratégia","Matriz do marco lógico","Indicadores e riscos"],
+ usar:["Candidaturas a financiamento (UE, cooperação, agências)","Precisa de demonstrar causalidade e medir resultados"],
+ evitar:["Projetos puramente exploratórios, cuja lógica não é previsível"],
+ fortes:["Clareza de objetivos e indicadores","Exigido por muitos financiadores"],limites:["Pode ser rígido e simplificar a realidade"],
+ art:["Árvore de problemas","Matriz lógica","Plano de monitorização"],
+ ex:"Candidatura Erasmus+ CBHE com resultados, indicadores e riscos definidos.",
+ ctx:["fin","edu","inv"],cl:["clara"],es:["peq","med","grande"],en:["unica"],ri:["alto"],cx:2},
+{id:"teoria-mudanca",n:"Teoria da Mudança",cat:"imp",also:["cie"],tag:"Explica como e porquê uma intervenção produz o impacto esperado.",
+ res:"Descreve o caminho do problema ao impacto de longo prazo, explicitando pressupostos em cada passo. Complementa o marco lógico com uma narrativa causal.",
+ fases:["Definir impacto de longo prazo","Mapear retroativamente resultados","Explicitar pressupostos","Definir indicadores","Rever com evidência"],
+ usar:["Projetos sociais, educativos ou de inovação onde o impacto não é óbvio","Planeamento de avaliação de impacto"],
+ evitar:["Projetos técnicos de resultado imediato e verificável"],
+ fortes:["Torna visíveis os pressupostos","Boa base para avaliação"],limites:["Pode ficar abstrata sem dados"],
+ art:["Mapa de resultados","Lista de pressupostos"],
+ ex:"Plano de impacto de um programa de literacia digital.",
+ ctx:["fin","edu","inv"],cl:["clara","evolui","descoberta"],es:["peq","med","grande"],en:["unica","incremental"],ri:["medio","alto"],cx:2},
+
+{id:"scrum",n:"Scrum",cat:"agi",tag:"Ciclos curtos (sprints) com equipa autónoma e entregas revisáveis.",
+ res:"Framework ágil de Ken Schwaber e Jeff Sutherland. Trabalha em sprints (normalmente até um mês) com papéis (Product Owner, Scrum Master, Developers), eventos e artefactos definidos no Scrum Guide.",
+ fases:["Product Backlog","Planeamento do sprint","Execução (Daily)","Revisão do sprint","Retrospetiva"],
+ usar:["Requisitos que evoluem","Equipa pequena e multidisciplinar","Quer feedback frequente de utilizadores"],
+ evitar:["Âmbito e prazo contratualmente fixos e imutáveis","Falta de um Product Owner com decisão"],
+ fortes:["Adapta-se à mudança","Transparência","Melhoria contínua"],limites:["Exige disciplina e envolvimento do cliente","Difícil com equipas dispersas e sem compromisso"],
+ art:["Product Backlog","Sprint Backlog","Incremento","Definição de Pronto"],
+ ex:"Desenvolver uma plataforma digital para estudantes com versões a cada duas semanas.",
+ ctx:["sw","prod","edu"],cl:["evolui"],es:["peq","med"],en:["incremental"],ri:["baixo","medio"],cx:2},
+{id:"kanban",n:"Kanban",cat:"agi",also:["mel"],tag:"Fluxo contínuo visual com limite de trabalho em curso.",
+ res:"Origem no sistema de produção da Toyota; aplicado ao trabalho de conhecimento por David Anderson. Visualiza o fluxo num quadro, limita o trabalho em curso (WIP) e melhora gradualmente.",
+ fases:["Visualizar fluxo","Limitar WIP","Gerir fluxo","Tornar políticas explícitas","Melhorar continuamente"],
+ usar:["Trabalho contínuo e imprevisível (suporte, manutenção, conteúdos)","Quer melhorar sem mudar toda a estrutura"],
+ evitar:["Projetos que precisam de marcos e datas fixos sem acompanhamento de fluxo"],
+ fortes:["Simples de adotar","Mostra gargalos"],limites:["Sem ritmo definido pode faltar cadência"],
+ art:["Quadro Kanban","Métricas de fluxo (lead time, throughput)"],
+ ex:"Equipa de comunicação a gerir pedidos de conteúdos.",
+ ctx:["proc","sw","edu"],cl:["evolui","clara"],es:["peq","med"],en:["incremental"],ri:["baixo","medio"],cx:1},
+{id:"xp",n:"Extreme Programming (XP)",cat:"agi",tag:"Práticas técnicas ágeis: testes, integração contínua, programação em par.",
+ res:"Proposta por Kent Beck no final dos anos 1990. Centra-se na qualidade técnica e em ciclos muito curtos, com cliente presente.",
+ fases:["Planeamento por histórias","Iterações curtas","Desenvolvimento com testes","Releases pequenas","Refatoração contínua"],
+ usar:["Equipas de software com requisitos mutáveis e foco em qualidade de código"],
+ evitar:["Projetos não técnicos","Equipas sem apetência por práticas disciplinadas"],
+ fortes:["Alta qualidade técnica","Feedback rápido"],limites:["Exigente em disciplina","Cliente dedicado necessário"],
+ art:["Histórias de utilizador","Testes automáticos","Código partilhado"],
+ ex:"Desenvolvimento de uma aplicação com equipa de 4 programadores.",
+ ctx:["sw"],cl:["evolui"],es:["peq"],en:["incremental"],ri:["baixo"],cx:2},
+{id:"scrumban",n:"Scrumban",cat:"agi",tag:"Combina cadência do Scrum com fluxo e limites do Kanban.",
+ res:"Híbrido pragmático: mantém reuniões regulares e backlog, mas gere o trabalho em fluxo contínuo com limites de WIP, sem compromisso rígido de sprint.",
+ fases:["Backlog priorizado","Quadro com WIP","Planeamento sob demanda","Revisão e retrospetiva periódicas"],
+ usar:["Equipas que já usam Scrum e têm muitas interrupções","Mistura de projeto e trabalho de suporte"],
+ evitar:["Quando ainda não há prática de nenhum dos dois: comece por um"],
+ fortes:["Flexível","Menos cerimónia"],limites:["Risco de perder disciplina se mal definido"],
+ art:["Quadro Kanban","Backlog","Métricas de fluxo"],
+ ex:"Equipa técnica universitária com desenvolvimento e suporte em simultâneo.",
+ ctx:["sw","proc","edu"],cl:["evolui"],es:["peq","med"],en:["incremental"],ri:["baixo","medio"],cx:2},
+{id:"lean",n:"Lean (pensamento enxuto)",cat:"mel",also:["agi"],tag:"Criar valor eliminando desperdício.",
+ res:"Origem no sistema Toyota. Princípios: definir valor, mapear fluxo, criar fluxo contínuo, produção puxada e perfeição por melhoria contínua. Aplica-se a serviços e software (Lean Software).",
+ fases:["Definir valor","Mapear cadeia de valor","Criar fluxo","Puxar","Procurar perfeição"],
+ usar:["Processos com atrasos, retrabalho e esperas","Quer reduzir desperdício sem grande investimento"],
+ evitar:["Quando o problema principal é de incerteza do produto (use Lean Startup)"],
+ fortes:["Foco em valor","Melhoria incremental"],limites:["Pode ser aplicado só como corte de custos"],
+ art:["Mapa da cadeia de valor","Quadro de problemas (A3)"],
+ ex:"Reduzir o tempo de resposta a pedidos académicos nos serviços.",
+ ctx:["proc","sw","prod"],cl:["clara","evolui"],es:["peq","med","grande"],en:["incremental"],ri:["baixo","medio"],cx:2},
+{id:"safe",n:"SAFe (Scaled Agile Framework)",cat:"agi",tag:"Agilidade em escala para várias equipas alinhadas.",
+ res:"Framework de Dean Leffingwell para coordenar muitas equipas ágeis, com cadência comum (Program Increment), papéis e níveis de portefólio, programa e equipa.",
+ fases:["Planeamento do PI","Iterações das equipas","Demo de sistema","Inspeção e adaptação"],
+ usar:["Grandes organizações com dezenas de pessoas e dependências entre equipas"],
+ evitar:["Equipas pequenas: é pesado demais"],
+ fortes:["Alinhamento estratégico","Estrutura clara de escala"],limites:["Complexo","Criticado por ser prescritivo"],
+ art:["Roadmap","Backlog de programa","Objetivos do PI"],
+ ex:"Transformação digital de uma grande instituição com vários serviços.",
+ ctx:["sw","prod","proc"],cl:["evolui"],es:["grande"],en:["incremental"],ri:["medio","alto"],cx:3},
+{id:"devops",n:"DevOps",cat:"agi",also:["mel"],tag:"Cultura e práticas que unem desenvolvimento e operações.",
+ res:"Conjunto de práticas (integração e entrega contínuas, automação, monitorização) para entregar software com rapidez e fiabilidade. Complementa Scrum ou Kanban.",
+ fases:["Planear","Codificar","Construir e testar","Lançar","Operar e monitorizar"],
+ usar:["Produtos digitais em produção com atualizações frequentes"],
+ evitar:["Projetos sem componente de software em operação"],
+ fortes:["Entregas rápidas e estáveis","Menos erros de lançamento"],limites:["Exige automação e cultura de colaboração"],
+ art:["Pipeline CI/CD","Monitorização","Infraestrutura como código"],
+ ex:"Manter e evoluir uma plataforma web com lançamentos semanais.",
+ ctx:["sw"],cl:["evolui"],es:["peq","med","grande"],en:["incremental"],ri:["medio"],cx:3},
+
+{id:"design-thinking",n:"Design Thinking",cat:"des",also:["ide","edu"],tag:"Resolver problemas com empatia, experimentação e prototipagem.",
+ res:"Abordagem centrada nas pessoas, difundida pela IDEO e pela d.school de Stanford. Alterna entre perceber o utilizador, definir o problema, gerar ideias, prototipar e testar.",
+ fases:["Empatizar","Definir","Idear","Prototipar","Testar"],
+ usar:["Problema mal definido e utilizadores a compreender","Precisa de ideias novas e validação rápida"],
+ evitar:["Execução de algo já totalmente especificado","Quando não há acesso a utilizadores"],
+ fortes:["Foco no utilizador","Reduz risco de construir o errado"],limites:["Não gere sozinho prazos e custos","Pode ficar em workshops sem execução"],
+ art:["Mapa de empatia","Personas","Jornada do utilizador","Protótipos"],
+ ex:"Redesenhar a experiência digital de estudantes em contexto cabo-verdiano.",
+ ctx:["prod","sw","edu","inv"],cl:["descoberta","evolui"],es:["peq","med"],en:["incremental","unica"],ri:["baixo","medio"],cx:2},
+{id:"double-diamond",n:"Double Diamond",cat:"des",also:["ide"],tag:"Dois ciclos: descobrir e definir o problema, depois desenvolver e entregar a solução.",
+ res:"Modelo do British Design Council (2005). Alterna divergência e convergência: primeiro no problema, depois na solução.",
+ fases:["Descobrir","Definir","Desenvolver","Entregar"],
+ usar:["Quer garantir que resolve o problema certo antes de construir","Equipas de design, serviços públicos, inovação"],
+ evitar:["Problema já bem definido e urgente"],
+ fortes:["Estrutura simples e comunicável","Compatível com ágil"],limites:["Não prescreve técnicas nem gestão de projeto"],
+ art:["Síntese de investigação","Problem statement","Protótipos","Piloto"],
+ ex:"Reformular um serviço de apoio ao estudante.",
+ ctx:["prod","sw","edu","fin"],cl:["descoberta","evolui"],es:["peq","med","grande"],en:["unica","incremental"],ri:["baixo","medio"],cx:2},
+{id:"design-sprint",n:"Design Sprint",cat:"des",also:["ide"],tag:"Cinco dias para passar de um desafio a um protótipo testado.",
+ res:"Processo de Jake Knapp (Google Ventures). Em cinco dias, uma equipa mapeia, esboça, decide, prototipa e testa com utilizadores.",
+ fases:["Mapear","Esboçar","Decidir","Prototipar","Testar"],
+ usar:["Decisão crítica a validar depressa","Equipa pode ficar totalmente dedicada durante uma semana"],
+ evitar:["Problemas muito complexos ou sem acesso a utilizadores no dia 5"],
+ fortes:["Rápido e barato para validar","Alinha a equipa"],limites:["Resultado é um protótipo, não produto"],
+ art:["Mapa","Esboços","Storyboard","Protótipo"],
+ ex:"Validar o conceito de uma plataforma antes de a desenvolver.",
+ ctx:["prod","sw"],cl:["descoberta"],es:["peq"],en:["unica"],ri:["baixo"],cx:1},
+{id:"lean-startup",n:"Lean Startup",cat:"des",also:["ite"],tag:"Construir, medir e aprender com produtos mínimos viáveis.",
+ res:"Eric Ries (2011), inspirado em Steve Blank. Valida hipóteses de negócio com experiências rápidas e decide se persevera ou muda de rumo (pivot).",
+ fases:["Hipóteses","Construir MVP","Medir","Aprender","Persistir ou pivotar"],
+ usar:["Incerteza extrema sobre mercado e produto","Startup, serviço novo, produto digital"],
+ evitar:["Projeto com resultado e procura já conhecidos","Contextos regulados sem possibilidade de testes"],
+ fortes:["Reduz desperdício de construir o que ninguém quer","Decisões por evidência"],limites:["Exige métricas e disciplina de experimentação"],
+ art:["Business Model Canvas","MVP","Métricas de aprendizagem"],
+ ex:"Testar uma plataforma digital comercial com os primeiros utilizadores.",
+ ctx:["prod","sw"],cl:["descoberta"],es:["peq"],en:["incremental"],ri:["baixo"],cx:2},
+{id:"hcd",n:"Design Centrado no Humano (ISO 9241-210)",cat:"des",also:["imp"],tag:"Processo iterativo normalizado para sistemas interativos usáveis.",
+ res:"Norma ISO 9241-210 descreve atividades de design centrado no ser humano, iterando até se cumprirem os requisitos de utilização.",
+ fases:["Compreender contexto de uso","Especificar requisitos de utilizador","Produzir soluções de design","Avaliar com utilizadores"],
+ usar:["Sistemas interativos onde a usabilidade e a acessibilidade são críticas","Quando precisa de referência normativa"],
+ evitar:["Projetos sem componente de interação"],
+ fortes:["Reconhecido por norma","Foco em usabilidade"],limites:["Não gere sozinho o projeto"],
+ art:["Contexto de uso","Requisitos de utilizador","Testes de usabilidade"],
+ ex:"Interface de plataforma de apoio a estudantes e docentes.",
+ ctx:["sw","prod","edu"],cl:["evolui","descoberta"],es:["peq","med"],en:["incremental","unica"],ri:["medio","alto"],cx:2},
+{id:"dbr",n:"Design-Based Research (DBR)",cat:"cie",also:["imp","edu","des"],tag:"Investigação em ciclos que desenvolve soluções e teoria em contexto real.",
+ res:"Abordagem de investigação educacional que desenha, implementa e refina intervenções em contexto real, gerando conhecimento teórico e soluções utilizáveis (Brown, Collins e o Design-Based Research Collective).",
+ fases:["Análise do problema com participantes","Desenvolvimento da solução","Ciclos de teste e refinamento","Reflexão para princípios de design"],
+ usar:["Teses e projetos de investigação que criam um artefacto (plataforma, curso, modelo)","Educação e tecnologia em contexto real"],
+ evitar:["Estudos experimentais que exigem controlo rigoroso de variáveis"],
+ fortes:["Rigor e relevância prática","Gera artefacto e teoria"],limites:["Longo","Exige documentar bem cada ciclo"],
+ art:["Protótipos por ciclo","Dados de cada iteração","Princípios de design"],
+ ex:"Tese com plataforma de envolvimento estudantil testada em ciclos com estudantes.",
+ ctx:["inv","edu","sw"],cl:["evolui","descoberta"],es:["peq"],en:["incremental"],ri:["medio","alto"],cx:3},
+
+{id:"espiral",n:"Modelo em Espiral",cat:"ite",also:["pre"],tag:"Iterações guiadas pela análise de risco.",
+ res:"Proposto por Barry Boehm (1986). Cada volta da espiral define objetivos, analisa riscos, desenvolve e valida, e planeia a volta seguinte.",
+ fases:["Objetivos","Análise de risco","Desenvolvimento e teste","Planeamento da iteração seguinte"],
+ usar:["Projetos grandes, caros e com riscos técnicos elevados"],
+ evitar:["Projetos pequenos e de baixo risco"],
+ fortes:["Gestão de risco explícita","Permite protótipos"],limites:["Complexo de gerir","Exige especialistas em risco"],
+ art:["Registo de riscos","Protótipos","Revisões por ciclo"],
+ ex:"Desenvolvimento de um sistema novo com tecnologia ainda não testada.",
+ ctx:["sw","inf","prod"],cl:["evolui"],es:["med","grande"],en:["incremental"],ri:["alto","medio"],cx:3},
+{id:"prototipagem",n:"Prototipagem evolutiva",cat:"ite",also:["des"],tag:"Construir versões sucessivas e refiná-las com feedback.",
+ res:"Cria rapidamente um protótipo, mostra-o aos utilizadores e evolui até ser aceite. Pode ser descartável ou evolutivo.",
+ fases:["Requisitos iniciais","Protótipo","Avaliação","Refinar","Versão final"],
+ usar:["Utilizadores não sabem dizer o que querem até verem algo","Interfaces e conteúdos digitais"],
+ evitar:["Sistemas críticos que exigem especificação formal rigorosa"],
+ fortes:["Feedback rápido","Reduz mal-entendidos"],limites:["Pode faltar estrutura e documentação","Risco de protótipo virar produto sem qualidade"],
+ art:["Wireframes","Protótipo clicável","Notas de avaliação"],
+ ex:"Protótipo de aplicação móvel para validar fluxos com utilizadores.",
+ ctx:["sw","prod","edu"],cl:["evolui","descoberta"],es:["peq","med"],en:["incremental"],ri:["baixo","medio"],cx:1},
+{id:"hibrido",n:"Híbrido (preditivo + ágil)",cat:"ite",also:["agi","pre"],tag:"Planeamento global estável com execução ágil dentro das fases.",
+ res:"Combina estrutura de marcos, orçamento e governação (preditiva) com sprints ou fluxo na execução. É muito comum em projetos financiados com componente de desenvolvimento.",
+ fases:["Planeamento global e marcos","Execução ágil por incrementos","Revisões de marco e de financiador","Encerramento"],
+ usar:["Financiador exige plano e relatórios, mas o produto exige iteração","Equipas mistas (gestão e desenvolvimento)"],
+ evitar:["Quando a organização não consegue acordar regras claras entre os dois modos"],
+ fortes:["Responde a exigências formais e à incerteza","Realista na prática"],limites:["Risco de juntar o pior dos dois mundos se mal definido"],
+ art:["Roadmap de marcos","Backlog","Relatórios periódicos"],
+ ex:"Projeto de investigação financiado com entrega de plataforma digital por versões.",
+ ctx:["fin","sw","inv","prod"],cl:["clara","evolui"],es:["peq","med","grande"],en:["incremental","unica"],ri:["alto","medio"],cx:2},
+
+{id:"dmaic",n:"Six Sigma (DMAIC)",cat:"mel",tag:"Melhorar processos existentes com dados e redução de variação.",
+ res:"Abordagem originada na Motorola nos anos 1980. O ciclo DMAIC orienta a melhoria de um processo existente com base em medição e análise estatística.",
+ fases:["Definir","Medir","Analisar","Melhorar","Controlar"],
+ usar:["Processo estável com defeitos ou variação mensuráveis","Há dados para medir"],
+ evitar:["Criar algo novo sem processo de referência","Quando não há dados"],
+ fortes:["Decisões por dados","Resultados mensuráveis"],limites:["Exige competências estatísticas","Pesado para problemas simples"],
+ art:["Carta do projeto","Mapa do processo","Gráficos de controlo"],
+ ex:"Reduzir erros e tempos no processo de inscrição.",
+ ctx:["proc"],cl:["clara"],es:["med","grande"],en:["unica"],ri:["medio","alto"],cx:3},
+
+{id:"addie",n:"ADDIE",cat:"edu",also:["pre"],tag:"Modelo clássico de design instrucional em cinco fases.",
+ res:"Modelo genérico de desenho instrucional (Análise, Desenho, Desenvolvimento, Implementação, Avaliação), muito usado na criação de cursos e materiais de formação.",
+ fases:["Análise","Desenho","Desenvolvimento","Implementação","Avaliação"],
+ usar:["Criar um curso ou unidade curricular de raiz","Necessidade de documentar o desenho pedagógico"],
+ evitar:["Quando precisa de iterar muito depressa com pouca documentação (veja SAM)"],
+ fortes:["Estrutura clara","Cobre avaliação"],limites:["Linear se aplicado de forma rígida"],
+ art:["Análise de necessidades","Objetivos de aprendizagem","Storyboard","Instrumentos de avaliação"],
+ ex:"Desenho de uma unidade curricular de multimédia.",
+ ctx:["edu"],cl:["clara","evolui"],es:["peq","med"],en:["unica"],ri:["medio"],cx:1},
+{id:"sam",n:"SAM (Successive Approximation Model)",cat:"edu",also:["agi","ite"],tag:"Design instrucional iterativo com protótipos precoces.",
+ res:"Modelo de Michael Allen que substitui a sequência linear por ciclos curtos de desenho, prototipagem e revisão com os interessados.",
+ fases:["Preparação","Design iterativo","Desenvolvimento iterativo"],
+ usar:["Cursos digitais e materiais interativos com feedback frequente"],
+ evitar:["Quando os interessados não podem participar nas revisões"],
+ fortes:["Rapidez","Envolve interessados cedo"],limites:["Pode alargar o âmbito"],
+ art:["Protótipo de curso","Revisões por ciclo"],
+ ex:"Curso online desenvolvido em versões revistas por colegas e estudantes.",
+ ctx:["edu","sw"],cl:["evolui"],es:["peq","med"],en:["incremental"],ri:["baixo","medio"],cx:2},
+{id:"backward",n:"Design Retroativo (Backward Design)",cat:"edu",tag:"Planear a aula a partir do que os estudantes devem demonstrar.",
+ res:"Proposto por Wiggins e McTighe (Understanding by Design). Começa-se pelos resultados de aprendizagem, depois pela evidência de avaliação e só no fim pelas atividades.",
+ fases:["Resultados pretendidos","Evidências de aprendizagem","Atividades e materiais"],
+ usar:["Planear unidades curriculares e alinhar objetivos, avaliação e atividades"],
+ evitar:["Não substitui gestão de um projeto com equipa e prazos"],
+ fortes:["Alinhamento construtivo","Avaliação coerente"],limites:["Exige clareza de resultados"],
+ art:["Matriz de alinhamento","Rubricas","Plano de aulas"],
+ ex:"Planear uma UC com rubricas ligadas a cada objetivo.",
+ ctx:["edu"],cl:["clara"],es:["peq"],en:["unica"],ri:["baixo","medio"],cx:1},
+{id:"pbl",n:"Aprendizagem Baseada em Projetos (PBL)",cat:"edu",also:["des"],tag:"Estudantes aprendem ao desenvolver um projeto real.",
+ res:"Método de ensino em que os estudantes investigam e produzem um resultado autêntico ao longo de um período, com apresentação pública e reflexão.",
+ fases:["Questão motriz","Planeamento da equipa","Investigação e produção","Apresentação","Reflexão e avaliação"],
+ usar:["Disciplinas práticas e de projeto","Desenvolver competências transversais e trabalho em equipa"],
+ evitar:["Conteúdos que exigem exposição prévia e sequencial extensa sem espaço para projeto"],
+ fortes:["Motivação","Competências reais"],limites:["Avaliar individualmente exige cuidado","Exige tempo de acompanhamento"],
+ art:["Enunciado do projeto","Rubricas","Portefólio","Apresentação final"],
+ ex:"Estudantes constroem um protótipo multimédia para um cliente real.",
+ ctx:["edu"],cl:["evolui","clara"],es:["peq","med"],en:["incremental","unica"],ri:["baixo","medio"],cx:2},
+{id:"scamper",n:"SCAMPER",cat:"ide",tag:"Sete verbos para transformar uma ideia, produto, aula ou processo já existente.",
+ res:"Técnica de Bob Eberle (1971), derivada das perguntas de Alex Osborn. Cada letra é uma pergunta de transformação: Substituir, Combinar, Adaptar, Modificar, Pôr noutro uso, Eliminar e Reorganizar (inverter).",
+ fases:["Substituir","Combinar","Adaptar","Modificar, ampliar ou reduzir","Pôr noutro uso","Eliminar","Reorganizar ou inverter"],
+ usar:["Já existe algo para melhorar (produto, serviço, aula, processo)","Equipa bloqueada que precisa de ângulos novos de forma estruturada","Inovação incremental rápida, bom para usar em sala de aula"],
+ evitar:["Quando não há nada de partida e o problema nem está definido","Quando precisa de ideias radicalmente novas, sem ligação ao que existe"],
+ fortes:["Fácil de aprender e de ensinar","Estrutura a criatividade sem a limitar"],limites:["Tende a gerar melhorias incrementais","Depende de um problema bem colocado"],
+ art:["Quadro com as 7 perguntas","Lista de ideias priorizadas"],
+ ex:"Melhorar uma unidade curricular: substituir o exame por um projeto, combinar teoria e prática, eliminar conteúdos repetidos.",
+ ctx:["ide","prod","edu","sw","proc"],cl:["evolui","clara"],es:["peq","med"],en:["unica","incremental"],ri:["baixo","medio"],cx:1},
+{id:"brainstorming",n:"Brainstorming",cat:"ide",also:["des"],tag:"Gerar muitas ideias em grupo, sem criticar durante a sessão.",
+ res:"Proposto por Alex Osborn nos anos 1940 e descrito no livro Applied Imagination (1953). Separa a geração de ideias da sua avaliação: primeiro quantidade e liberdade, depois seleção.",
+ fases:["Definir o desafio","Gerar sem criticar","Construir sobre ideias dos outros","Agrupar por temas","Votar e selecionar"],
+ usar:["Problema aberto que beneficia de muitas ideias","Grupo diverso e com boa dinâmica","Fase inicial de qualquer projeto"],
+ evitar:["Grupos com forte hierarquia, em que poucos falam (prefira brainwriting)","Para decidir: serve para gerar, não para escolher"],
+ fortes:["Rápido e barato","Envolve a equipa e cria sentido de autoria"],limites:["Vozes dominantes","Fixação nas primeiras ideias"],
+ art:["Post-its ou quadro","Ideias agrupadas e votadas"],
+ ex:"Turma a propor temas de projeto final em 15 minutos.",
+ ctx:["ide","prod","edu","sw","inv","fin"],cl:["descoberta","evolui"],es:["peq","med"],en:["unica"],ri:["baixo"],cx:1},
+{id:"brainwriting",n:"Brainwriting 6-3-5",cat:"ide",tag:"Seis pessoas escrevem três ideias em cinco minutos e passam a folha.",
+ res:"Variante escrita do brainstorming, associada a Bernd Rohrbach (1968). Em cada ronda, cada pessoa acrescenta três ideias à folha recebida, construindo sobre as dos colegas. Seis rondas podem dar mais de cem ideias.",
+ fases:["Cada pessoa escreve 3 ideias","Passa a folha ao colega","Constrói sobre as ideias recebidas","Repetir por 6 rondas","Agrupar e votar"],
+ usar:["Turmas e equipas em que poucos falam","Quer volume de ideias em cerca de 30 minutos","Grupos com receio de se expor"],
+ evitar:["Grupos com menos de 4 pessoas","Problemas que pedem discussão oral aprofundada"],
+ fortes:["Todos participam em igualdade","Reduz a influência de vozes dominantes"],limites:["Pouca discussão em tempo real","Letra ilegível e ideias repetidas"],
+ art:["Folhas 6-3-5","Lista consolidada"],
+ ex:"Aula de seis estudantes por grupo a gerar funcionalidades para uma app.",
+ ctx:["ide","edu","prod","sw"],cl:["descoberta","evolui"],es:["peq","med"],en:["unica"],ri:["baixo"],cx:1},
+{id:"seis-chapeus",n:"Seis Chapéus do Pensamento",cat:"ide",tag:"Pensar em paralelo sob seis perspetivas, uma de cada vez.",
+ res:"Método de Edward de Bono (1985). Cada cor de chapéu representa um modo de pensar e o grupo usa o mesmo chapéu ao mesmo tempo, o que reduz o conflito e organiza a discussão.",
+ fases:["Branco: factos e dados","Vermelho: emoções e intuição","Preto: riscos e cuidados","Amarelo: benefícios","Verde: criatividade e alternativas","Azul: gestão do processo"],
+ usar:["Avaliar uma ideia de vários ângulos antes de decidir","Reuniões com discussões que se repetem ou se tornam conflituosas","Ensinar pensamento crítico e criativo"],
+ evitar:["Quando só precisa de gerar ideias em quantidade","Grupos sem facilitador que mantenha a disciplina dos chapéus"],
+ fortes:["Reduz conflito e discussões paralelas","Equilibra criatividade e crítica"],limites:["Pode parecer artificial","Exige facilitação"],
+ art:["Seis chapéus ou cartões","Síntese por chapéu"],
+ ex:"Avaliar a adoção de uma nova plataforma de ensino na faculdade.",
+ ctx:["ide","edu","fin","prod","proc"],cl:["evolui","clara"],es:["peq","med","grande"],en:["unica"],ri:["baixo","medio"],cx:1},
+{id:"mapa-mental",n:"Mapa mental",cat:"ide",tag:"Ideias organizadas em ramos a partir de um tema central.",
+ res:"Técnica popularizada por Tony Buzan. Parte de um conceito central e expande-o em ramos e sub-ramos, com palavras-chave, cores e imagens, mostrando ligações entre ideias.",
+ fases:["Tema central","Ramos principais","Sub-ramos","Cores, ícones e imagens","Ligações entre ramos"],
+ usar:["Explorar um tema novo (revisão de literatura, tese, plano de aula)","Organizar ideias soltas depois de um brainstorming"],
+ evitar:["Processos sequenciais com dependências e prazos (prefira fluxograma ou Gantt)"],
+ fortes:["Visual e flexível","Boa para estudar e planear"],limites:["Pode ficar confuso se crescer demais","Não prioriza por si só"],
+ art:["Mapa mental digital ou em papel"],
+ ex:"Mapear os temas e subtemas da revisão de literatura de uma tese.",
+ ctx:["ide","edu","inv","prod"],cl:["descoberta","evolui"],es:["peq"],en:["unica"],ri:["baixo"],cx:1},
+{id:"matriz-morfologica",n:"Matriz morfológica",cat:"ide",tag:"Combinar opções de várias dimensões para criar soluções novas.",
+ res:"Associada a Fritz Zwicky (anos 1940). Decompõe o problema em parâmetros independentes, lista opções para cada um e combina-as sistematicamente numa tabela.",
+ fases:["Listar parâmetros do problema","Listar opções de cada parâmetro","Combinar opções","Avaliar combinações viáveis"],
+ usar:["Produto ou serviço com várias dimensões independentes (formato, canal, público, preço)","Procura de combinações inesperadas de forma sistemática"],
+ evitar:["Problemas com poucas dimensões","Quando não há critérios para filtrar o grande número de combinações"],
+ fortes:["Sistemática","Revela combinações que não ocorreriam naturalmente"],limites:["Muitas combinações para avaliar","Exige boa decomposição do problema"],
+ art:["Tabela de parâmetros e opções","Combinações selecionadas"],
+ ex:"Desenhar um curso online: formato, duração, avaliação, plataforma e acompanhamento, cada um com 3 opções.",
+ ctx:["ide","prod","edu","sw"],cl:["descoberta","evolui"],es:["peq","med"],en:["unica"],ri:["baixo","medio"],cx:2},
+{id:"sinetica",n:"Sinética (analogias)",cat:"ide",tag:"Usar analogias para ver o problema de forma nova.",
+ res:"Desenvolvida por William J. J. Gordon (1961). Usa analogias (diretas, pessoais, simbólicas e de fantasia) para tornar o estranho familiar e o familiar estranho, forçando ligações entre domínios distantes.",
+ fases:["Definir o problema","Distanciar-se: tornar o familiar estranho","Gerar analogias","Forçar a ligação com o problema","Adaptar à solução"],
+ usar:["Bloqueio criativo e necessidade de ideias muito diferentes","Equipa com facilitador experiente e tempo para explorar"],
+ evitar:["Prazos curtos","Grupos sem experiência em facilitação criativa"],
+ fortes:["Gera ideias muito originais","Quebra a fixação no óbvio"],limites:["Menos intuitiva","Exige facilitação"],
+ art:["Lista de analogias","Ligações problema-analogia"],
+ ex:"Como organizar a receção a estudantes novos? Analogia: um aeroporto ou um hotel.",
+ ctx:["ide","prod","edu","inv"],cl:["descoberta"],es:["peq","med"],en:["unica"],ri:["baixo"],cx:3},
+{id:"crazy-8s",n:"Crazy 8s",cat:"ide",also:["des"],tag:"Oito esboços em oito minutos para explorar variações.",
+ res:"Exercício rápido de esboço usado em Design Sprints. Dobra-se uma folha em oito partes e esboça-se uma variação de ideia em cada uma, um minuto por quadrado.",
+ fases:["Dobrar a folha em 8","Esboçar 8 variações em 8 minutos","Partilhar os esboços","Votar nas melhores"],
+ usar:["Explorar variações de interface, fluxo ou solução","Aquecimento antes de prototipar"],
+ evitar:["Quando o problema ainda está mal definido","Quando a equipa não tem disposição para esboçar"],
+ fortes:["Muito rápido","Força a ir além da primeira ideia"],limites:["Resultados superficiais","Só serve para ideias visuais"],
+ art:["Folha dobrada com 8 esboços"],
+ ex:"Variações do ecrã inicial de uma plataforma para estudantes.",
+ ctx:["ide","sw","prod"],cl:["evolui","descoberta"],es:["peq"],en:["unica"],ri:["baixo"],cx:1},
+{id:"brainstorming-reverso",n:"Brainstorming reverso",cat:"ide",tag:"Em vez de resolver o problema, pergunte como o piorar, e inverta.",
+ res:"Inverte a pergunta («como podemos causar este problema?»), gera ideias para o agravar e depois transforma cada uma na sua solução oposta. Útil para identificar causas e riscos escondidos.",
+ fases:["Inverter a pergunta","Gerar ideias para piorar","Inverter cada ideia numa solução","Priorizar"],
+ usar:["Problemas aparentemente sem saída","Identificar riscos e falhas de um projeto","Equipas que já estão cansadas do brainstorming normal"],
+ evitar:["Equipas desmotivadas em que o tom negativo pode dominar a sessão"],
+ fortes:["Revela causas e riscos escondidos","Descontrai e gera humor"],limites:["Passo extra de inversão","Pode dispersar"],
+ art:["Lista de formas de piorar","Soluções invertidas"],
+ ex:"Como garantir que nenhum estudante participa na plataforma? Depois inverter cada resposta.",
+ ctx:["ide","prod","proc","edu"],cl:["descoberta","evolui"],es:["peq","med"],en:["unica"],ri:["baixo"],cx:1},
+{id:"triz",n:"TRIZ",cat:"ide",also:["mel"],tag:"Resolver contradições técnicas com princípios inventivos.",
+ res:"Teoria da Resolução de Problemas Inventivos, criada por Genrich Altshuller a partir de 1946 na antiga URSS, depois de analisar milhares de patentes. Propõe que muitos problemas contêm uma contradição e que há princípios inventivos recorrentes para a resolver.",
+ fases:["Definir o problema","Formular a contradição","Consultar princípios inventivos","Aplicar à solução","Avaliar"],
+ usar:["Problemas técnicos com contradição (melhorar X piora Y)","Engenharia, produto e inovação técnica"],
+ evitar:["Problemas pouco técnicos ou muito subjetivos","Quando não há tempo para aprender o método"],
+ fortes:["Baseada em padrões de milhares de invenções","Estruturada e repetível"],limites:["Curva de aprendizagem elevada","Terminologia técnica"],
+ art:["Matriz de contradições","Princípios inventivos"],
+ ex:"Tornar um equipamento mais resistente sem o tornar mais pesado.",
+ ctx:["ide","prod","sw","proc"],cl:["clara","evolui"],es:["peq","med"],en:["unica"],ri:["medio","alto"],cx:3},
+{id:"hmw",n:"Como poderíamos… (HMW)",cat:"ide",also:["des"],tag:"Transformar problemas em perguntas abertas que convidam a ideias.",
+ res:"Formato de pergunta («How might we…») popularizado pela IDEO e pela d.school de Stanford. Reformula problemas e observações de investigação como oportunidades de design, nem demasiado largas nem demasiado estreitas.",
+ fases:["Rever a síntese de investigação","Escrever os desafios como perguntas","Ajustar a amplitude","Escolher as melhores","Usar na ideação"],
+ usar:["Passar da investigação à geração de ideias","Alinhar uma equipa em torno de oportunidades"],
+ evitar:["Sem investigação prévia: as perguntas ficam vazias","Quando a pergunta já embute a solução"],
+ fortes:["Simples e eficaz","Dá foco e otimismo à ideação"],limites:["Depende da qualidade da síntese anterior"],
+ art:["Lista de perguntas HMW"],
+ ex:"Como poderíamos tornar mais fácil aos estudantes encontrarem apoio académico?",
+ ctx:["ide","prod","sw","edu"],cl:["descoberta"],es:["peq","med"],en:["unica"],ri:["baixo"],cx:1},
+{id:"quantitativa",n:"Abordagem quantitativa (geral)",cat:"cie",tag:"Medir variáveis e analisar números para descrever, comparar, relacionar e testar hipóteses.",
+ res:"Abordagem geral que usa dados numéricos e análise estatística para descrever fenómenos, comparar grupos, relacionar variáveis e testar hipóteses, com ênfase em medição, amostragem e generalização.",
+ fases:["Pergunta e hipóteses","Variáveis e instrumentos","Amostra","Recolha de dados","Análise estatística","Interpretação e limitações"],
+ usar:["Quer medir, comparar ou testar relações entre variáveis","Há amostra suficiente e instrumentos válidos","Precisa de generalizar para uma população"],
+ evitar:["Quer compreender significados e experiências em profundidade","Fenómeno novo, sem variáveis definidas"],
+ fortes:["Objetividade e replicabilidade","Permite generalizar e comparar"],limites:["Perde contexto e nuances","Depende da qualidade dos instrumentos e da amostra"],
+ art:["Instrumento validado","Base de dados","Plano de análise estatística","Tabelas e gráficos de resultados"],
+ ex:"Medir o nível de envolvimento estudantil em várias faculdades e relacioná-lo com o desempenho.",
+ ctx:["inv","edu"],cl:["clara"],es:["med","grande"],en:["unica"],ri:["medio","alto"],cx:2},
+{id:"qualitativa",n:"Abordagem qualitativa (geral)",cat:"cie",tag:"Compreender significados, experiências e contextos a partir de palavras, observações e documentos.",
+ res:"Abordagem geral que explora como as pessoas dão sentido ao mundo, a partir de entrevistas, observação, grupos focais e documentos, com análise interpretativa (por exemplo, análise temática) e atenção ao contexto.",
+ fases:["Questão aberta e posição do investigador","Seleção intencional dos participantes","Recolha (entrevistas, observação, documentos)","Codificação e análise temática","Interpretação e critérios de qualidade"],
+ usar:["Quer compreender o porquê e o como, e o sentido atribuído","Fenómeno pouco conhecido ou sensível ao contexto","Amostra pequena e dados ricos"],
+ evitar:["Precisa de medir ou generalizar estatisticamente","Quer testar uma hipótese causal"],
+ fortes:["Profundidade e riqueza de contexto","Flexível e aberta ao inesperado"],limites:["Generalização limitada","Exige reflexividade e rigor para evitar subjetividade"],
+ art:["Guião de entrevista","Transcrições","Livro de códigos","Quadro de temas"],
+ ex:"Entrevistar docentes para compreender como vivem a introdução de uma nova plataforma.",
+ ctx:["inv","edu"],cl:["descoberta","evolui"],es:["peq"],en:["unica"],ri:["baixo","medio"],cx:2},
+{id:"hip-ded",n:"Raciocínio hipotético-dedutivo",cat:"cie",tag:"Formular hipóteses a partir da teoria e testá-las com dados para as corroborar ou refutar.",
+ res:"Lógica clássica da ciência empírica: parte-se de uma teoria, deduzem-se hipóteses testáveis, recolhem-se dados e avalia-se se a hipótese resiste ao teste (falsificabilidade, em Popper). É uma lógica de raciocínio, e não um desenho de estudo: contrasta com a lógica indutiva (dos dados para a teoria) e com a abdutiva (vai e vem entre dados e teoria).",
+ fases:["Problema e revisão da teoria","Hipóteses testáveis","Desenho e recolha de dados","Análise e teste","Conclusão e limitações"],
+ usar:["Há teoria prévia e variáveis mensuráveis","Quer explicar, comparar ou prever","Dados quantitativos analisáveis (por exemplo, em SPSS)"],
+ evitar:["Fenómeno pouco conhecido, sem teoria de partida","Questões sobre significados e experiências vividas"],
+ fortes:["Rigor e replicabilidade","Resultados comparáveis entre estudos"],limites:["Pode simplificar contextos complexos","Exige amostra e instrumentos válidos"],
+ art:["Hipóteses","Instrumento de recolha","Plano de análise estatística","Relatório de resultados"],
+ ex:"Testar se o uso de uma plataforma aumenta o envolvimento dos estudantes, comparando medidas antes e depois.",
+ ctx:["inv","edu"],cl:["clara"],es:["peq","med"],en:["unica"],ri:["medio","alto"],cx:2},
+{id:"exp-quase",n:"Estudo experimental e quase-experimental",cat:"cie",tag:"Comparar grupos para estimar o efeito de uma intervenção.",
+ res:"Desenhos que manipulam uma intervenção e comparam resultados entre grupos (com ou sem distribuição aleatória) para sustentar inferências causais.",
+ fases:["Pergunta causal e hipótese","Escolha do desenho e dos grupos","Intervenção","Medição","Análise do efeito e ameaças à validade"],
+ usar:["Quer saber se uma intervenção funciona","Pode comparar grupos ou momentos","Precisa de evidência de efeito"],
+ evitar:["Não é possível ou ético comparar grupos","Contexto muito instável ou amostra mínima"],
+ fortes:["Evidência causal mais forte","Estrutura clara de análise"],limites:["Custo e logística","Ameaças à validade em contexto real (educação)"],
+ art:["Protocolo","Instrumentos validados","Base de dados","Relatório de efeito"],
+ ex:"Comparar duas turmas, uma com metodologia ativa e outra com aula tradicional, medindo a aprendizagem.",
+ ctx:["inv","edu"],cl:["clara"],es:["med","grande"],en:["unica"],ri:["alto"],cx:3},
+{id:"survey",n:"Inquérito por questionário (survey)",cat:"cie",tag:"Recolher dados padronizados de uma amostra para descrever e relacionar variáveis.",
+ res:"Método quantitativo em que se aplica o mesmo questionário a uma amostra para descrever opiniões, comportamentos e relações entre variáveis.",
+ fases:["Objetivos e variáveis","Construção e validação do questionário","Amostragem","Aplicação","Análise e relatório"],
+ usar:["Precisa de dados de muitas pessoas","Quer descrever perceções, usos ou necessidades","Estudo diagnóstico antes de uma intervenção"],
+ evitar:["Questões que exigem profundidade e contexto","Amostra inacessível ou de baixa resposta"],
+ fortes:["Alcance e custo reduzido","Dados comparáveis"],limites:["Respostas autodeclaradas","Taxa de resposta e enviesamento da amostra"],
+ art:["Questionário","Plano de amostragem","Pré-teste","Relatório descritivo"],
+ ex:"Inquérito a estudantes da UniCV sobre o uso de tecnologias na aprendizagem.",
+ ctx:["inv","edu"],cl:["clara"],es:["peq","med"],en:["unica"],ri:["medio"],cx:2},
+{id:"estudo-caso",n:"Estudo de caso",cat:"cie",also:["edu"],tag:"Investigar em profundidade um caso real, com várias fontes de evidência.",
+ res:"Investigação empírica de um fenómeno contemporâneo no seu contexto, usando várias fontes (entrevistas, documentos, observação), quando as fronteiras entre fenómeno e contexto não são nítidas.",
+ fases:["Definir o caso e as proposições","Desenho (caso único ou múltiplo)","Recolha com várias fontes","Análise e triangulação","Relatório"],
+ usar:["Quer perceber o como e o porquê de um fenómeno","Contexto é parte do fenómeno","Poucos casos, estudados em profundidade"],
+ evitar:["Quer generalizar estatisticamente","Precisa de medir efeito causal"],
+ fortes:["Riqueza e contexto","Flexível entre abordagens"],limites:["Generalização analítica, não estatística","Exige rigor para evitar subjetividade"],
+ art:["Protocolo do caso","Notas de campo","Base de evidências","Relatório do caso"],
+ ex:"Estudar como uma faculdade adotou uma plataforma digital, com entrevistas e documentos.",
+ ctx:["inv","edu"],cl:["evolui","descoberta"],es:["peq"],en:["unica"],ri:["medio"],cx:2},
+{id:"metodos-mistos",n:"Métodos mistos",cat:"cie",tag:"Combinar dados quantitativos e qualitativos no mesmo estudo.",
+ res:"Integra recolha e análise quantitativa e qualitativa num único projeto, em desenhos como o explanatório sequencial, o exploratório sequencial ou o convergente.",
+ fases:["Questão que justifica os dois tipos de dados","Escolha do desenho","Recolha e análise de cada parte","Integração dos resultados","Interpretação conjunta"],
+ usar:["Um só tipo de dado não responde à pergunta","Quer explicar números com experiências (ou o inverso)","Teses com várias fases e fontes"],
+ evitar:["Pouco tempo ou competências só numa abordagem","Pergunta simples que um só método responde"],
+ fortes:["Visão mais completa","Triangulação"],limites:["Exige mais tempo e competências","Integração é difícil de fazer bem"],
+ art:["Diagrama do desenho","Instrumentos quantitativos e qualitativos","Matriz de integração"],
+ ex:"Questionário a estudantes seguido de entrevistas para explicar os resultados.",
+ ctx:["inv","edu"],cl:["evolui","clara"],es:["peq","med"],en:["unica","incremental"],ri:["medio","alto"],cx:3},
+{id:"inv-acao",n:"Investigação-ação",cat:"cie",also:["edu","imp","mel"],tag:"Melhorar uma prática planeando, agindo, observando e refletindo em ciclos.",
+ res:"Abordagem em que quem pratica investiga a própria prática para a transformar, num ciclo de planear, agir, observar e refletir (Lewin; Kemmis e McTaggart).",
+ fases:["Planear","Agir","Observar","Refletir e replanear"],
+ usar:["Docente ou profissional quer melhorar a própria prática","Mudança local e participada","Problema concreto no seu contexto"],
+ evitar:["Quer resultados generalizáveis a outras populações","Sem acesso real ao contexto de prática"],
+ fortes:["Relevância imediata","Participação e melhoria contínua"],limites:["Subjetividade do investigador-praticante","Generalização limitada"],
+ art:["Diário de investigação","Plano de ação por ciclo","Evidências de cada ciclo"],
+ ex:"Um docente testa uma nova forma de avaliar nas suas aulas e ajusta-a ao longo do semestre.",
+ ctx:["inv","edu","proc"],cl:["evolui","descoberta"],es:["peq"],en:["incremental"],ri:["baixo","medio"],cx:2},
+{id:"dsr",n:"Design Science Research (DSR)",cat:"cie",also:["des","imp"],tag:"Criar e avaliar artefactos que resolvem problemas e acrescentam conhecimento.",
+ res:"Paradigma em que o artefacto (modelo, método, sistema) é construído e avaliado rigorosamente para resolver um problema relevante, ligando-o à base de conhecimento (Hevner; Peffers).",
+ fases:["Identificar o problema e a motivação","Definir os objetivos da solução","Desenhar e desenvolver o artefacto","Demonstrar","Avaliar","Comunicar"],
+ usar:["Tese ou projeto que produz um artefacto","Sistemas de informação, tecnologia, modelos","Precisa de rigor de avaliação do artefacto"],
+ evitar:["Quer só descrever ou explicar um fenómeno","Sem avaliação possível do artefacto"],
+ fortes:["Rigor e relevância","Contribuição prática e científica"],limites:["Evidenciar a contribuição teórica","Avaliação pode ser exigente"],
+ art:["Artefacto","Critérios de avaliação","Resultados da avaliação","Artigo de contribuição"],
+ ex:"Desenvolver e avaliar um modelo de gestão de projetos para incubadoras universitárias.",
+ ctx:["inv","sw","prod"],cl:["evolui","descoberta"],es:["peq","med"],en:["incremental","unica"],ri:["medio","alto"],cx:3},
+{id:"grounded",n:"Teoria fundamentada (Grounded Theory)",cat:"cie",tag:"Construir teoria a partir dos dados, por codificação e comparação constante.",
+ res:"Abordagem qualitativa que gera teoria a partir dos dados recolhidos, por codificação, comparação constante e amostragem teórica (Glaser e Strauss; Charmaz).",
+ fases:["Recolha inicial","Codificação aberta","Codificação focada e categorias","Amostragem teórica e comparação","Teoria e saturação"],
+ usar:["Fenómeno pouco teorizado","Quer gerar teoria e não testá-la","Dados qualitativos ricos (entrevistas)"],
+ evitar:["Já existe teoria sólida a testar","Pouco tempo para análise iterativa"],
+ fortes:["Teoria ancorada em dados","Flexível e iterativa"],limites:["Demorada","Exige experiência de codificação"],
+ art:["Memorandos analíticos","Livro de códigos","Categorias e modelo teórico"],
+ ex:"Entrevistas a docentes para construir um modelo sobre a adoção de tecnologia no ensino superior.",
+ ctx:["inv","edu"],cl:["descoberta"],es:["peq"],en:["unica"],ri:["medio"],cx:3},
+{id:"delphi",n:"Método Delphi",cat:"cie",tag:"Obter consenso de especialistas em várias rondas anónimas.",
+ res:"Técnica em que um painel de especialistas responde a rondas de questionários, com feedback do grupo entre rondas, até se chegar a consenso.",
+ fases:["Definir o problema e o painel","Ronda 1 (aberta)","Rondas seguintes com feedback","Critério de consenso","Relatório"],
+ usar:["Falta evidência e depende da opinião de especialistas","Validar um modelo, indicadores ou competências","Especialistas dispersos geograficamente"],
+ evitar:["Existe evidência empírica suficiente","Não há especialistas acessíveis"],
+ fortes:["Anonimato evita dominância","Útil para validar artefactos"],limites:["Depende da qualidade do painel","Perda de participantes entre rondas"],
+ art:["Lista de especialistas","Questionários por ronda","Relatório de consenso"],
+ ex:"Validar com especialistas um modelo de gestão de projetos para universidades.",
+ ctx:["inv","edu"],cl:["descoberta","evolui"],es:["peq"],en:["unica"],ri:["medio"],cx:2},
+{id:"rev-sist",n:"Revisão sistemática (PRISMA)",cat:"cie",also:["rev"],tag:"Procurar, selecionar e sintetizar a literatura com um protocolo transparente.",
+ res:"Revisão com questão definida, estratégia de pesquisa explícita, critérios de inclusão e exclusão e avaliação da qualidade, relatada segundo o PRISMA 2020.",
+ fases:["Questão e protocolo","Pesquisa em bases de dados","Seleção (fluxograma PRISMA)","Extração e avaliação de qualidade","Síntese"],
+ usar:["Quer o estado da arte de forma reprodutível","Capítulo de revisão de tese ou artigo de revisão","Responder a uma questão específica com a evidência existente"],
+ evitar:["Tema muito amplo ou muito recente, com pouca literatura","Precisa só de um enquadramento rápido"],
+ fortes:["Transparência e reprodutibilidade","Reduz o enviesamento"],limites:["Trabalhosa","Depende da qualidade das bases e da pesquisa"],
+ art:["Protocolo","Strings de pesquisa","Fluxograma PRISMA","Tabela de extração"],
+ ex:"Revisão sistemática sobre envolvimento estudantil e tecnologia no ensino superior em África.",
+ ctx:["inv"],cl:["clara"],es:["peq"],en:["unica"],ri:["medio","alto"],cx:2},
+{id:"scoping",n:"Revisão de âmbito (scoping review)",cat:"cie",also:["rev"],tag:"Mapear a extensão e os tipos de evidência sobre um tema amplo.",
+ res:"Revisão exploratória que mapeia conceitos, fontes e lacunas de um tema amplo, sem necessariamente avaliar a qualidade dos estudos (Arksey e O'Malley; PRISMA-ScR).",
+ fases:["Questão","Identificar estudos","Selecionar","Mapear os dados","Resumir e relatar"],
+ usar:["Tema amplo ou pouco definido","Quer identificar lacunas de investigação","Antes de uma revisão sistemática"],
+ evitar:["Precisa de estimar o efeito de uma intervenção","Questão estreita que pede síntese de evidência"],
+ fortes:["Flexível","Mostra lacunas e orienta o estudo"],limites:["Não avalia a qualidade da evidência","Pode ser demasiado descritiva"],
+ art:["Protocolo","Quadro de mapeamento","Fluxograma PRISMA-ScR"],
+ ex:"Mapear a literatura sobre design thinking na educação superior.",
+ ctx:["inv"],cl:["descoberta"],es:["peq"],en:["unica"],ri:["medio"],cx:2},{id:"rev-narrativa",n:"Revisão narrativa (bibliográfica)",cat:"rev",also:["cie"],tag:"Síntese interpretativa e crítica da literatura sobre um tema, sem protocolo rígido.",
+ res:"Revisão que discute e interpreta a literatura de um tema para contextualizar, criticar e identificar lacunas. É flexível e depende do juízo do autor, por isso a transparência dos critérios de seleção é essencial.",
+ fases:["Delimitar o tema e a pergunta","Pesquisar e selecionar fontes","Ler criticamente e organizar por temas","Sintetizar e discutir","Identificar lacunas"],
+ usar:["Enquadramento teórico de uma tese ou artigo","Tema amplo ou em formação","Quer uma visão crítica e contextualizada"],
+ evitar:["Precisa de uma síntese reprodutível e exaustiva","Quer estimar o efeito de uma intervenção"],
+ fortes:["Flexível e rápida de iniciar","Permite integrar várias perspetivas e teorias"],limites:["Risco de enviesamento na seleção","Menos reprodutível"],
+ art:["Mapa conceptual da literatura","Quadro de fontes por tema","Texto de enquadramento teórico"],
+ ex:"Capítulo de enquadramento teórico de uma tese sobre envolvimento estudantil.",
+ ctx:["inv"],cl:["descoberta","evolui"],es:["peq"],en:["unica"],ri:["baixo","medio"],cx:1},
+{id:"rev-integrativa",n:"Revisão integrativa",cat:"rev",also:["cie"],tag:"Integra estudos de métodos diferentes (quantitativos, qualitativos, teóricos) numa só síntese.",
+ res:"Revisão que combina estudos empíricos e teóricos de métodos diversos para compreender um fenómeno de forma ampla, com etapas definidas de pesquisa, avaliação, análise e síntese (Whittemore e Knafl).",
+ fases:["Identificar o problema","Pesquisa da literatura","Avaliar a qualidade dos dados","Análise dos dados","Apresentação da síntese"],
+ usar:["Os estudos usam métodos muito diferentes","Quer construir conceitos ou um quadro teórico","Temas de saúde, educação e ciências sociais aplicadas"],
+ evitar:["Quer só estimar um efeito estatístico","Pouca literatura disponível"],
+ fortes:["Visão abrangente","Combina evidência diversa"],limites:["Complexa de sintetizar","Exige critérios claros para não ser superficial"],
+ art:["Protocolo","Matriz de extração","Síntese integradora"],
+ ex:"Integrar estudos quantitativos e qualitativos sobre o uso de tecnologias na aprendizagem.",
+ ctx:["inv","edu"],cl:["descoberta","evolui"],es:["peq"],en:["unica"],ri:["medio"],cx:2},
+{id:"meta-analise",n:"Meta-análise",cat:"rev",also:["cie"],tag:"Combina estatisticamente os resultados de vários estudos para estimar um efeito global.",
+ res:"Técnica estatística que reúne os resultados quantitativos de estudos comparáveis, geralmente dentro de uma revisão sistemática, para estimar um efeito global e analisar a heterogeneidade.",
+ fases:["Revisão sistemática prévia","Extração de medidas de efeito","Modelo (efeitos fixos ou aleatórios)","Heterogeneidade e viés de publicação","Relatório"],
+ usar:["Há vários estudos quantitativos comparáveis","Quer um efeito global e a sua precisão","Pergunta sobre eficácia de uma intervenção"],
+ evitar:["Estudos muito heterogéneos ou poucos","Dados qualitativos"],
+ fortes:["Maior poder estatístico","Quantifica a consistência dos resultados"],limites:["Depende da qualidade dos estudos","Exige competências estatísticas"],
+ art:["Tabela de extração","Forest plot","Funnel plot","Análise de heterogeneidade"],
+ ex:"Estimar o efeito de metodologias ativas no desempenho dos estudantes a partir de vários estudos.",
+ ctx:["inv","edu"],cl:["clara"],es:["peq"],en:["unica"],ri:["alto"],cx:3},
+{id:"rev-rapida",n:"Revisão rápida (rapid review)",cat:"rev",also:["cie"],tag:"Versão acelerada da revisão sistemática, com simplificações assumidas.",
+ res:"Síntese de evidência feita em menos tempo, simplificando alguns passos (pesquisa mais limitada, um só revisor em algumas etapas) e declarando essas limitações, para apoiar decisões urgentes.",
+ fases:["Definir a questão com o decisor","Pesquisa focada","Seleção simplificada","Extração e síntese","Relatório com limitações"],
+ usar:["Prazo curto para apoiar uma decisão","Questão bem delimitada","Política ou prática que precisa de evidência rápida"],
+ evitar:["Tese ou artigo que exige o máximo de rigor e exaustividade"],
+ fortes:["Rapidez","Útil para decisores"],limites:["Maior risco de omissão e de enviesamento","Tem de declarar as simplificações"],
+ art:["Protocolo simplificado","Fluxograma de seleção","Síntese curta"],
+ ex:"Reunir em poucas semanas a evidência sobre avaliação online para orientar uma decisão institucional.",
+ ctx:["inv","edu","fin"],cl:["clara"],es:["peq"],en:["unica"],ri:["medio"],cx:2},
+{id:"rev-guarda-chuva",n:"Revisão guarda-chuva (umbrella review)",cat:"rev",also:["cie"],tag:"Revisão de revisões: sintetiza revisões sistemáticas já existentes.",
+ res:"Revisão que reúne e compara os resultados de várias revisões sistemáticas sobre o mesmo tema, para oferecer uma visão de alto nível quando já existe muita evidência sintetizada.",
+ fases:["Questão","Pesquisa de revisões sistemáticas","Avaliar a qualidade das revisões","Extração","Síntese e sobreposição de estudos"],
+ usar:["Já existem várias revisões sistemáticas sobre o tema","Quer comparar conclusões e lacunas entre elas"],
+ evitar:["Há poucas ou nenhuma revisão prévia","Precisa dos estudos primários"],
+ fortes:["Visão de topo","Evita repetir pesquisas"],limites:["Sobreposição de estudos entre revisões","Herda as limitações das revisões incluídas"],
+ art:["Tabela de revisões incluídas","Avaliação de qualidade","Matriz de sobreposição"],
+ ex:"Comparar revisões sistemáticas sobre aprendizagem baseada em projetos.",
+ ctx:["inv","edu"],cl:["clara"],es:["peq"],en:["unica"],ri:["medio","alto"],cx:3},
+{id:"rev-realista",n:"Revisão realista",cat:"rev",also:["cie","imp"],tag:"Explica como, porquê e para quem uma intervenção funciona em contextos diferentes.",
+ res:"Síntese teórica para intervenções complexas, que procura mecanismos e contextos (e não apenas se a intervenção funciona), para explicar variações de resultado (Pawson e colegas).",
+ fases:["Clarificar o âmbito e a teoria do programa","Pesquisa","Seleção e avaliação","Extração","Síntese de contexto-mecanismo-resultado"],
+ usar:["Intervenção ou política complexa e dependente do contexto","Quer perceber para quem e em que condições funciona"],
+ evitar:["Quer só estimar um efeito médio","Intervenção simples e padronizada"],
+ fortes:["Explica mecanismos","Útil para política e para desenhar intervenções"],limites:["Exige experiência teórica","Menos padronizada"],
+ art:["Teoria do programa","Configurações contexto-mecanismo-resultado","Síntese explicativa"],
+ ex:"Compreender em que condições um programa de mentoria resulta em instituições diferentes.",
+ ctx:["inv","edu","fin"],cl:["descoberta"],es:["peq"],en:["unica"],ri:["medio"],cx:3},
+{id:"meta-sintese",n:"Meta-síntese qualitativa",cat:"rev",also:["cie"],tag:"Sintetiza estudos qualitativos para gerar interpretações mais amplas.",
+ res:"Conjunto de abordagens (meta-etnografia, síntese temática) que integram resultados de estudos qualitativos, traduzindo conceitos entre estudos para gerar uma interpretação nova.",
+ fases:["Questão","Pesquisa e seleção","Ler e extrair temas","Traduzir conceitos entre estudos","Síntese interpretativa"],
+ usar:["Vários estudos qualitativos sobre o mesmo fenómeno","Quer ir além da soma de resultados"],
+ evitar:["Estudos sobretudo quantitativos","Pouca literatura qualitativa"],
+ fortes:["Aprofunda a compreensão","Valoriza a investigação qualitativa"],limites:["Interpretativa e trabalhosa","Depende da qualidade das descrições dos estudos"],
+ art:["Quadro de temas por estudo","Matriz de tradução de conceitos","Síntese interpretativa"],
+ ex:"Sintetizar estudos qualitativos sobre a experiência de docentes com o ensino online.",
+ ctx:["inv","edu"],cl:["descoberta"],es:["peq"],en:["unica"],ri:["medio"],cx:3},
+{id:"mapeamento-sist",n:"Mapeamento sistemático",cat:"rev",also:["cie"],tag:"Classifica e quantifica a literatura de uma área para mostrar tendências e lacunas.",
+ res:"Revisão que categoriza os estudos de um campo (por tema, método, ano) e apresenta mapas visuais da distribuição da investigação, sem síntese aprofundada dos resultados (Petersen e colegas; Kitchenham).",
+ fases:["Questões de investigação","Pesquisa","Triagem","Esquema de classificação","Mapa e análise"],
+ usar:["Área ampla e em crescimento","Quer ver tendências, lacunas e onde investigar","Primeiro passo antes de uma revisão sistemática"],
+ evitar:["Precisa de conclusões sobre eficácia","Área muito estreita"],
+ fortes:["Visão panorâmica","Revela lacunas"],limites:["Não sintetiza o efeito dos estudos","Depende do esquema de classificação"],
+ art:["Esquema de classificação","Gráficos de bolhas e mapas","Tabela de estudos"],
+ ex:"Mapear a investigação sobre tecnologia educativa em países africanos de língua portuguesa.",
+ ctx:["inv","sw","edu"],cl:["descoberta"],es:["peq"],en:["unica"],ri:["medio"],cx:2},
+{id:"rev-bibliometrica",n:"Análise bibliométrica",cat:"rev",also:["cie"],tag:"Analisa quantitativamente publicações, autores e redes de citação de um campo.",
+ res:"Método quantitativo que analisa grandes volumes de publicações (citações, coautoria, palavras-chave) para identificar a estrutura e a evolução de um campo, com ferramentas como o bibliometrix e o VOSviewer.",
+ fases:["Definir a pesquisa e a base de dados","Exportar e limpar os dados","Análise de desempenho","Mapeamento científico (redes)","Interpretação"],
+ usar:["Campo com muitas publicações","Quer ver quem investiga o quê e como evolui","Complementar uma revisão"],
+ evitar:["Poucos documentos","Precisa de ler e avaliar o conteúdo dos estudos"],
+ fortes:["Escala e objetividade","Visualizações claras"],limites:["Não avalia a qualidade nem o conteúdo","Depende da base de dados escolhida"],
+ art:["Ficheiro exportado da base","Mapas de redes","Indicadores de produção e citação"],
+ ex:"Analisar a evolução da investigação sobre design-based research nas últimas décadas.",
+ ctx:["inv"],cl:["clara"],es:["peq"],en:["unica"],ri:["medio"],cx:2},{id:"etnografia",n:"Etnografia",cat:"cie",also:["edu"],tag:"Observar e participar no contexto para compreender a cultura e as práticas de um grupo.",
+ res:"Abordagem qualitativa de imersão prolongada no terreno, com observação participante, notas de campo e conversas, para compreender práticas, significados e cultura de um grupo (Geertz; Hammersley e Atkinson).",
+ fases:["Escolha do terreno e acesso","Observação participante e notas de campo","Entrevistas e documentos","Análise e descrição densa","Escrita etnográfica"],
+ usar:["Quer compreender práticas reais e culturas organizacionais","Fenómeno só visível no dia a dia do grupo","Há acesso prolongado ao terreno"],
+ evitar:["Tempo curto ou sem acesso ao contexto","Quer medir ou generalizar estatisticamente"],
+ fortes:["Riqueza e proximidade com a prática","Revela o que as pessoas fazem e não apenas dizem"],limites:["Demorada","Exige reflexividade sobre o papel do investigador","Questões éticas de presença e consentimento"],
+ art:["Notas de campo","Diário reflexivo","Descrição densa","Relatório etnográfico"],
+ ex:"Observar durante um semestre como estudantes e docentes usam uma plataforma digital nas aulas.",
+ ctx:["inv","edu"],cl:["descoberta"],es:["peq"],en:["unica"],ri:["baixo","medio"],cx:3},
+{id:"analise-conteudo",n:"Análise de conteúdo",cat:"cie",also:["rev"],tag:"Classificar e interpretar sistematicamente textos, documentos ou comunicações.",
+ res:"Técnica que codifica e categoriza o conteúdo de textos, entrevistas, documentos ou meios de comunicação, de forma sistemática, podendo ser quantitativa (frequências) ou qualitativa (categorias e sentidos). Em língua portuguesa, a referência é Bardin.",
+ fases:["Pré-análise e corpus","Definir unidades e categorias","Codificar","Tratar e inferir","Validar (fiabilidade da codificação)"],
+ usar:["Tem um corpus de textos, entrevistas ou documentos","Quer identificar temas, frequências e padrões","Analisar legislação, currículos ou comunicação institucional"],
+ evitar:["Precisa de observar comportamentos em contexto","Corpus muito pequeno e sem estrutura"],
+ fortes:["Sistemática e transparente","Funciona com dados já existentes"],limites:["Depende da qualidade das categorias","Risco de subjetividade sem validação da codificação"],
+ art:["Grelha de categorias","Livro de códigos","Quadro de frequências ou temas","Relatório de fiabilidade"],
+ ex:"Analisar os planos curriculares de cursos de várias universidades para identificar competências digitais.",
+ ctx:["inv","edu"],cl:["clara","descoberta"],es:["peq"],en:["unica"],ri:["medio"],cx:2}
+];
+
+var EXTRA={
+"pmbok":{evitar:["Projetos muito pequenos, em que o esforço de documentação supera o benefício"]},
+"pm2":{evitar:["Equipas sem tempo para manter os artefactos de governação"],limites:["Pouco conhecida fora do contexto europeu"]},
+"cpm-pert":{evitar:["Trabalho exploratório em que as tarefas não se conseguem definir à partida"]},
+"critical-chain":{evitar:["Organizações sem disciplina para gerir buffers e evitar multitarefa"],limites:["Exige mudança de cultura na forma de estimar"]},
+"stage-gate":{evitar:["Projetos pequenos e urgentes, em que as portas de decisão atrasam o trabalho"]},
+"marco-logico":{evitar:["Contextos muito incertos, em que os resultados não se conseguem prever"],limites:["Pode tornar-se rígido e orientado para o financiador"]},
+"teoria-mudanca":{evitar:["Projetos simples e curtos, com resultado direto"],limites:["Pressupostos difíceis de testar sem dados de acompanhamento"]},
+"kanban":{evitar:["Projetos com prazo e âmbito fixos que exigem planeamento por fases"],limites:["Sem ritmo definido, pode faltar planeamento de médio prazo"]},
+"xp":{usar:["Equipa pequena, próxima do cliente e com forte disciplina técnica"]},
+"scrumban":{evitar:["Equipas que ainda não dominam nem Scrum nem Kanban"],limites:["Regras pouco definidas, depende da maturidade da equipa"]},
+"lean":{evitar:["Trabalho pontual e não repetitivo, sem fluxo para otimizar"],limites:["Os ganhos dependem do compromisso continuado da liderança"]},
+"safe":{usar:["Organização com muitas equipas a trabalhar no mesmo produto ou portefólio"],evitar:["Organização pequena ou com uma só equipa"]},
+"devops":{usar:["Serviço digital em produção, com atualizações frequentes"],evitar:["Produto entregue uma única vez, sem operação continuada"],limites:["Exige investimento em automação e mudança de cultura"]},
+"double-diamond":{evitar:["Problema e solução já bem definidos"],limites:["Modelo descritivo, não indica técnicas concretas"]},
+"design-sprint":{evitar:["Problema demasiado vasto ou sem decisor disponível durante a semana"],limites:["Valida uma ideia, não entrega um produto acabado"]},
+"lean-startup":{limites:["Um produto mínimo fraco pode levar a conclusões erradas"]},
+"hcd":{evitar:["Sem acesso a utilizadores reais"],limites:["Exige tempo de trabalho de campo"]},
+"dbr":{evitar:["Tempo insuficiente para pelo menos dois ciclos de iteração"]},
+"espiral":{usar:["Projeto grande, com riscos técnicos elevados que convém reduzir cedo"],evitar:["Projetos pequenos e de baixo risco"]},
+"prototipagem":{evitar:["Requisitos já validados e solução conhecida"]},
+"hibrido":{evitar:["Equipa sem experiência em nenhuma das abordagens que combina"],limites:["Fronteiras pouco claras entre a parte planeada e a parte ágil"]},
+"addie":{evitar:["Conteúdo que muda depressa e pede iterações rápidas"],limites:["Avaliação concentrada no fim, se for aplicado de forma linear"]},
+"sam":{usar:["Curso ou recurso digital que beneficia de protótipos testados com formandos"],evitar:["Formação regulamentada, com conteúdo fixo e validação formal por fases"],limites:["Exige disponibilidade de formandos e especialistas para rever protótipos"]},
+"backward":{usar:["Rever uma unidade curricular a partir dos resultados de aprendizagem"],evitar:["Atividades exploratórias sem resultados definidos à partida"],limites:["Exige resultados de aprendizagem bem formulados"]},
+"pbl":{evitar:["Conteúdos que exigem treino procedimental rápido e individual"]},
+"mapa-mental":{evitar:["Quando é preciso priorizar ou decidir, e não apenas organizar ideias"]},
+"brainstorming-reverso":{evitar:["Grupo desmotivado, em que o foco no negativo pode pesar"]},
+"hmw":{limites:["Só formula a pergunta, precisa de outra técnica para gerar as ideias"]},
+"rev-rapida":{evitar:["Tema controverso, em que omissões podem enviesar a decisão"]}
+};
+M.forEach(function(m){var e=EXTRA[m.id];if(e)Object.keys(e).forEach(function(k){m[k]=m[k].concat(e[k])})});
+var NIV_ID={"quantitativa":"Abordagem metodológica","qualitativa":"Abordagem metodológica","metodos-mistos":"Abordagem metodológica","hip-ded":"Lógica de raciocínio","survey":"Técnica de recolha de dados","delphi":"Técnica de recolha e consenso","analise-conteudo":"Técnica de análise de dados","cpm-pert":"Técnica de planeamento"};
+var NIV_CAT={pre:"Metodologia / framework de gestão",agi:"Metodologia / framework de gestão",ite:"Modelo de ciclo de vida",mel:"Metodologia de melhoria",des:"Processo de design e inovação",ide:"Técnica (usa-se dentro de outra metodologia)",edu:"Modelo de desenho pedagógico",cie:"Desenho / estratégia de investigação",rev:"Síntese de literatura",imp:"Ferramenta de planeamento e avaliação"};
+function nivel(m){return NIV_ID[m.id]||NIV_CAT[m.cat]}
+var REL={"quantitativa":"STROBE (estudos observacionais)","qualitativa":"SRQR; COREQ (entrevistas e grupos focais)","exp-quase":"CONSORT (ensaios aleatorizados); TREND (não aleatorizados)","survey":"CROSS; CHERRIES (inquéritos online)","estudo-caso":"SRQR (quando qualitativo)","metodos-mistos":"GRAMMS; MMAT (avaliação de qualidade)","grounded":"SRQR; COREQ","etnografia":"SRQR","analise-conteudo":"SRQR","delphi":"CREDES; ACCORD","dsr":"Diretrizes de Hevner et al. (2004)","rev-sist":"PRISMA 2020","scoping":"PRISMA-ScR; manual do JBI","meta-analise":"PRISMA 2020; MOOSE (estudos observacionais)","rev-guarda-chuva":"PRIOR","rev-realista":"RAMESES","meta-sintese":"ENTREQ; eMERGe (meta-etnografia)","rev-rapida":"Orientações do Cochrane Rapid Reviews Methods Group","rev-narrativa":"SANRA (escala de qualidade)"};
+var SOL={conhecida:"Conhecida: já fizemos algo semelhante",parcial:"Parcialmente conhecida: há partes novas",nova:"Nova: ainda não sabemos como resolver"};
+var SOL_CAT={pre:["conhecida"],agi:["parcial","nova"],des:["nova"],ide:["nova","parcial"],ite:["parcial","nova"],mel:["conhecida","parcial"],edu:["conhecida","parcial"],imp:["parcial","conhecida"],cie:["parcial","nova"],rev:["parcial"]};
+var SOL_ID={"stage-gate":["parcial","nova"],"kanban":["conhecida","parcial"],"devops":["conhecida","parcial"],"hibrido":["conhecida","parcial"],"sam":["parcial","nova"],"pbl":["parcial","nova"],"lean-startup":["nova"],"teoria-mudanca":["parcial","nova"],"dmaic":["conhecida","parcial"],"scrum":["parcial","nova"],"xp":["parcial","nova"],"safe":["parcial"],"scrumban":["conhecida","parcial"]};
+M.forEach(function(m){m.sol=SOL_ID[m.id]||SOL_CAT[m.cat]});
+
+var FD={};
+FD["cascata"]=[
+"Recolhem-se e documentam-se os requisitos com o cliente e os utilizadores. | Acesso aos interessados, tempo para entrevistas e um responsável que valide os requisitos. | Especificação de requisitos aprovada (linha de base).",
+"Traduzem-se os requisitos numa arquitetura e num desenho detalhado. | Requisitos aprovados e pessoas com competência técnica de desenho. | Documento de desenho e arquitetura revisto.",
+"Constrói-se o produto de acordo com o desenho. | Desenho aprovado, equipa, ferramentas e ambiente de trabalho. | Produto ou componentes construídos.",
+"Testa-se e verifica-se o produto contra os requisitos. | Plano e casos de teste, ambiente de teste e critérios de aceitação. | Relatório de testes e aceitação formal.",
+"Entrega-se, forma-se quem vai usar e corrige-se o que surgir depois. | Documentação, formação, canal de suporte e orçamento de manutenção. | Produto em operação com plano de manutenção."
+];
+FD["v-model"]=[
+"Levantam-se os requisitos e planeia-se já o teste de aceitação que os vai validar. | Cliente disponível e critérios de aceitação mensuráveis. | Requisitos e plano de teste de aceitação.",
+"Desenha-se o sistema e planeia-se o teste de sistema correspondente. | Requisitos aprovados e arquitetos do sistema. | Desenho do sistema e plano de teste de sistema.",
+"Detalha-se o desenho dos módulos e planeia-se o teste de integração. | Desenho do sistema aprovado e interfaces definidas. | Desenho detalhado e plano de integração.",
+"Programa-se e executam-se os testes unitários, subindo depois pelos níveis de teste. | Ambiente de desenvolvimento, casos de teste e rastreabilidade entre requisitos e testes. | Código testado e evidência de cada nível de verificação e validação."
+];
+FD["pmbok"]=[
+"Autoriza-se o projeto e identificam-se os interessados. | Caso de negócio, patrocinador e objetivos gerais. | Termo de abertura e registo de interessados.",
+"Definem-se âmbito, cronograma, custos, qualidade, riscos e comunicação. | Termo de abertura, requisitos e especialistas para estimar. | Plano de gestão do projeto e linha de base.",
+"Realiza-se o trabalho e gerem-se equipa, comunicação e fornecedores. | Plano aprovado, equipa, recursos e orçamento. | Entregas e dados de desempenho do trabalho.",
+"Acompanha-se o desempenho face ao plano e gerem-se alterações. | Indicadores, relatórios periódicos e processo de controlo de alterações. | Relatórios de progresso e alterações aprovadas.",
+"Fecha-se o projeto, obtém-se a aceitação e regista-se o que se aprendeu. | Entregas aceites, contratos a encerrar e disponibilidade da equipa. | Aceitação final e lições aprendidas."
+];
+FD["prince2"]=[
+"Verifica-se se o projeto vale a pena e escolhe-se a equipa de gestão. | Mandato do projeto e um executivo (patrocinador). | Ideia do projeto e equipa de gestão nomeada.",
+"A direção autoriza cada etapa e decide nos pontos de controlo. | Comissão de projeto com autoridade e relatórios de etapa. | Autorizações de etapa e decisões da direção.",
+"Prepara-se a justificação do projeto e o plano global. | Business case, análise de riscos e abordagem de qualidade. | Documento de iniciação do projeto.",
+"O gestor acompanha o trabalho, os riscos e as tolerâncias em cada etapa. | Plano da etapa e registos de riscos e questões. | Relatórios de ponto de situação e exceções comunicadas.",
+"Distribuem-se pacotes de trabalho às equipas e recebem-se as entregas. | Pacotes de trabalho com âmbito, prazos e critérios de qualidade. | Produtos entregues e aceites.",
+"Avalia-se a etapa e planeia-se a seguinte, confirmando o business case. | Resultados da etapa e plano atualizado. | Plano da etapa seguinte e decisão de continuar.",
+"Fecha-se o projeto de forma ordenada e entrega-se à operação. | Produtos aceites e lista de recomendações pós-projeto. | Relatório final e lições aprendidas."
+];
+FD["pm2"]=[
+"Define-se o problema, os objetivos e a justificação, e nomeia-se o patrocinador. | Necessidade clara e uma pessoa que decida. | Termo de abertura e equipa inicial.",
+"Detalham-se âmbito, atividades, recursos, riscos e comunicação. | Termo de abertura e especialistas para estimar. | Plano de projeto e cronograma.",
+"Executa-se o plano, coordenam-se as equipas e produzem-se as entregas. | Plano aprovado, recursos e canais de comunicação. | Entregas e relatórios de progresso.",
+"Valida-se a aceitação final, passa-se à operação e registam-se as lições. | Entregas concluídas e pessoas que as vão receber. | Aceitação, entrega formal e relatório final. A monitorização e o controlo decorrem ao longo de todas as fases."
+];
+FD["cpm-pert"]=[
+"Decompõe-se o trabalho em atividades concretas. | Estrutura de decomposição do trabalho e quem conhece as tarefas. | Lista de atividades.",
+"Identifica-se o que tem de acabar antes de cada atividade começar. | Conhecimento técnico da sequência do trabalho. | Diagrama de rede com dependências.",
+"Estimam-se as durações, com três valores no PERT (otimista, provável, pessimista). | Dados históricos e opinião de especialistas. | Durações por atividade.",
+"Calcula-se a sequência mais longa, que define a duração mínima do projeto. | Diagrama de rede e durações. | Caminho crítico e folgas das restantes atividades.",
+"Acompanha-se a folga e atua-se quando uma atividade crítica derrapa. | Registo do progresso real e reuniões de acompanhamento. | Cronograma atualizado e ações corretivas."
+];
+FD["critical-chain"]=[
+"Estimam-se as tarefas sem margens escondidas de segurança. | Equipa disposta a dar estimativas realistas. | Durações enxutas por tarefa.",
+"Resolvem-se conflitos de pessoas e recursos partilhados. | Mapa de disponibilidade de recursos. | Plano sem sobrecargas de recursos.",
+"Identifica-se a sequência mais longa, incluindo dependências de recursos. | Plano com recursos nivelados. | Corrente crítica.",
+"Acrescentam-se reservas de tempo (buffers) no fim da corrente e nas ligações. | Regra para dimensionar buffers. | Buffer de projeto e buffers de ligação.",
+"Acompanha-se o consumo dos buffers e intervém-se conforme a zona (verde, amarela, vermelha). | Registo semanal do consumo de buffer. | Decisões de ação baseadas no consumo de buffer."
+];
+FD["stage-gate"]=[
+"Fazem-se explorações rápidas e baratas para ver se a ideia tem potencial. | Conhecimento de mercado e uma equipa pequena. | Ideia avaliada e decisão para a porta seguinte.",
+"Estuda-se o mercado, a tecnologia e a viabilidade preliminar. | Dados de mercado e acesso a clientes. | Âmbito do produto e análise preliminar.",
+"Constrói-se o caso de negócio: produto, custos, receitas e riscos. | Estimativas financeiras e plano de projeto. | Business case e plano de desenvolvimento.",
+"Desenha-se e desenvolve-se o produto em ciclos, com revisão regular. | Equipa multifuncional e orçamento aprovado. | Produto ou protótipo avançado.",
+"Testa-se com clientes e em condições reais, e valida-se o negócio. | Utilizadores de teste e critérios de sucesso. | Resultados dos testes e decisão de lançar.",
+"Lança-se no mercado e acompanha-se o desempenho inicial. | Plano de produção, comercialização e suporte. | Produto lançado e revisão pós-lançamento."
+];
+FD["marco-logico"]=[
+"Identifica-se o problema central e as suas causas e efeitos, com os interessados. | Participação dos afetados e dados sobre a situação. | Árvore de problemas.",
+"Transforma-se a árvore de problemas em objetivos desejados e possíveis. | Árvore de problemas validada. | Árvore de objetivos.",
+"Escolhe-se o conjunto de ações que melhor responde, com critérios explícitos. | Critérios de seleção (custo, viabilidade, impacto). | Estratégia escolhida.",
+"Organiza-se a lógica da intervenção: objetivo geral, objetivo específico, resultados e atividades. | Estratégia clara e conhecimento do contexto. | Matriz do marco lógico (quadro de 4 por 4).",
+"Definem-se indicadores, meios de verificação e pressupostos de risco. | Fontes de dados e capacidade de monitorização. | Indicadores e plano de monitorização."
+];
+FD["teoria-mudanca"]=[
+"Define-se com precisão a mudança de longo prazo que se quer alcançar. | Conhecimento do problema e participação de quem é afetado. | Declaração do impacto desejado.",
+"Parte-se do impacto e descobrem-se, para trás, as condições necessárias. | Quadro de pensamento sobre causas e condições. | Mapa de resultados encadeados.",
+"Escrevem-se os pressupostos que ligam cada passo ao seguinte. | Evidência existente e conhecimento do contexto. | Lista de pressupostos a testar.",
+"Escolhem-se indicadores para cada resultado e para os pressupostos mais críticos. | Fontes de dados e meios de medição. | Quadro de indicadores.",
+"Revê-se a teoria com a evidência recolhida e ajusta-se. | Dados de monitorização e momentos de reflexão. | Teoria de mudança revista."
+];
+FD["scrum"]=[
+"O dono do produto mantém uma lista ordenada de tudo o que se quer construir. | Visão do produto e contacto com utilizadores. | Product Backlog priorizado.",
+"A equipa escolhe o que consegue concluir no sprint e define o objetivo. | Backlog refinado e capacidade da equipa conhecida. | Objetivo do sprint e Sprint Backlog.",
+"A equipa trabalha e sincroniza-se diariamente em reuniões curtas. | Equipa autónoma e impedimentos removidos. | Incremento utilizável em evolução.",
+"Mostra-se o incremento aos interessados e recolhe-se feedback. | Incremento concluído e interessados presentes. | Backlog atualizado com o feedback.",
+"A equipa analisa como trabalhou e escolhe melhorias. | Ambiente de confiança e dados do sprint. | Ações de melhoria para o sprint seguinte."
+];
+FD["kanban"]=[
+"Torna-se visível todo o trabalho num quadro com colunas de estado. | Lista do trabalho existente e fases do processo. | Quadro Kanban.",
+"Define-se o máximo de itens simultâneos por coluna. | Acordo da equipa sobre limites realistas. | Limites de trabalho em curso (WIP).",
+"Observa-se onde o trabalho fica parado e ajusta-se o fluxo. | Métricas de fluxo (tempo de ciclo, itens em curso). | Gargalos identificados e tratados.",
+"Escrevem-se as regras de como o trabalho passa de uma coluna para outra. | Consenso da equipa. | Políticas explícitas visíveis no quadro.",
+"Revê-se o sistema com regularidade e experimentam-se pequenas mudanças. | Reuniões de revisão e dados do fluxo. | Melhorias medidas e mantidas."
+];
+FD["xp"]=[
+"Escrevem-se histórias de utilizador e escolhem-se as que cabem na iteração. | Cliente presente e disponível para decidir. | Plano da iteração.",
+"Trabalha-se em ciclos de uma a duas semanas. | Equipa pequena e sala de trabalho partilhada, se possível. | Funcionalidades concluídas por iteração.",
+"Escreve-se o teste antes do código e programa-se em pares. | Ambiente de testes automáticos e disciplina técnica. | Código testado e partilhado.",
+"Entrega-se cedo e com frequência ao cliente. | Integração contínua e ambiente de entrega. | Versões pequenas em utilização.",
+"Melhora-se a estrutura do código sem alterar o comportamento. | Testes automáticos que protejam a alteração. | Código simples e fácil de mudar."
+];
+FD["scrumban"]=[
+"Mantém-se uma lista priorizada do trabalho a fazer. | Responsável pela prioridade. | Backlog priorizado.",
+"Visualiza-se o trabalho num quadro com limites de itens em curso. | Acordo sobre limites e estados. | Quadro com WIP.",
+"Planeia-se só quando há capacidade livre ou o backlog baixa de um nível. | Regra de gatilho acordada. | Itens selecionados a pedido.",
+"Revê-se periodicamente o fluxo e a qualidade das entregas. | Dados de fluxo e reuniões curtas de revisão. | Melhorias ao processo.",
+];
+FD["lean"]=[
+"Define-se o que é valor do ponto de vista do cliente. | Conhecimento das necessidades dos clientes. | Definição de valor.",
+"Desenha-se o fluxo do processo e identifica-se o desperdício. | Observação no local e quem executa o trabalho. | Mapa da cadeia de valor.",
+"Reorganiza-se o trabalho para fluir sem esperas. | Mapa da situação atual e abertura para mudar. | Fluxo contínuo desenhado.",
+"Produz-se só quando o cliente ou a etapa seguinte pede. | Sinais de procura e controlo de stock. | Sistema puxado (por exemplo, quadro Kanban).",
+"Repete-se o ciclo para continuar a eliminar desperdício. | Cultura de melhoria e tempo para reflexão. | Melhorias contínuas documentadas."
+];
+FD["safe"]=[
+"Várias equipas planeiam juntas um incremento de programa (cerca de 8 a 12 semanas). | Prioridades de negócio, equipas disponíveis e dependências conhecidas. | Objetivos do incremento e mapa de dependências.",
+"Cada equipa executa iterações curtas alinhadas com os objetivos. | Equipas ágeis e coordenação regular. | Funcionalidades integradas.",
+"Mostra-se o sistema integrado às partes interessadas. | Ambiente de integração e demonstração conjunta. | Feedback sobre o sistema completo.",
+"Revê-se o resultado do incremento e ajusta-se o processo. | Métricas e workshop de problemas. | Melhorias para o incremento seguinte."
+];
+FD["devops"]=[
+"Planeiam-se mudanças e prioridades com o negócio. | Backlog partilhado entre desenvolvimento e operação. | Plano de trabalho.",
+"Escreve-se o código com controlo de versões. | Repositório e boas práticas de equipa. | Código versionado.",
+"Constrói-se e testa-se automaticamente a cada alteração. | Pipeline de integração contínua. | Versões testadas.",
+"Entrega-se em ambiente de produção de forma automatizada e segura. | Pipeline de entrega e plano de reversão. | Releases frequentes e previsíveis.",
+"Monitoriza-se o sistema e traz-se o feedback para o planeamento. | Métricas, alertas e responsáveis claros. | Incidentes tratados e melhorias identificadas."
+];
+FD["design-thinking"]=[
+"Procura-se compreender profundamente os utilizadores com observação e entrevistas. | Acesso aos utilizadores e tempo de campo. | Notas de campo e insights.",
+"Sintetiza-se o que se aprendeu num problema claro. | Dados da fase anterior e a equipa reunida. | Declaração do problema ou ponto de vista.",
+"Geram-se muitas ideias sem as julgar e depois selecionam-se. | Técnicas de ideação e participantes diversos. | Ideias priorizadas.",
+"Constroem-se versões rápidas e baratas da ideia. | Materiais simples e pouco tempo. | Protótipos testáveis.",
+"Testa-se com utilizadores, observa-se e ajusta-se. | Utilizadores de teste e perguntas de aprendizagem. | Feedback e decisão de iterar ou avançar."
+];
+FD["double-diamond"]=[
+"Abre-se o espaço do problema com pesquisa ampla. | Pesquisa com utilizadores e contexto. | Dados e perspetivas diversas.",
+"Fecha-se numa definição clara do desafio. | Síntese e consenso da equipa. | Briefing de desafio.",
+"Abre-se o espaço das soluções com várias ideias e protótipos. | Cocriação e testes rápidos. | Opções de solução exploradas.",
+"Fecha-se na solução a entregar e prepara-se o lançamento. | Critérios de escolha e testes finais. | Solução entregue e avaliada."
+];
+FD["design-sprint"]=[
+"Define-se o desafio e escolhe-se o alvo do sprint. | Equipa multidisciplinar, decisor e especialistas. | Mapa do problema e alvo.",
+"Cada pessoa esboça soluções individualmente. | Papel, canetas e tempo para pensar sozinho. | Esboços de solução.",
+"A equipa vota e o decisor escolhe o que vai ser testado. | Esboços expostos e critérios de decisão. | Storyboard da solução.",
+"Constrói-se um protótipo realista só para ser testado. | Ferramentas de prototipagem e um dia de trabalho. | Protótipo.",
+"Testa-se com cinco utilizadores e observa-se em equipa. | Utilizadores recrutados e guião de teste. | Padrões de resposta e próximos passos."
+];
+FD["lean-startup"]=[
+"Escrevem-se as suposições críticas do negócio como hipóteses testáveis. | Visão do negócio e clientes alvo. | Lista de hipóteses.",
+"Constrói-se o mínimo necessário para testar a hipótese. | Recursos limitados e foco. | Produto mínimo viável (MVP).",
+"Recolhem-se dados reais de utilização com métricas acionáveis. | Clientes reais e instrumentos de medição. | Métricas de aprendizagem.",
+"Interpreta-se o que os dados dizem sobre as hipóteses. | Análise honesta de resultados. | Aprendizagem validada.",
+"Decide-se continuar, ajustar ou mudar de direção. | Critérios de decisão acordados antes. | Decisão: persistir ou pivotar."
+];
+FD["hcd"]=[
+"Estuda-se quem usa, para quê e em que condições. | Observação e entrevistas com utilizadores. | Descrição do contexto de uso.",
+"Traduzem-se as necessidades em requisitos mensuráveis. | Dados do contexto e partes interessadas. | Requisitos de utilizador e de utilização.",
+"Criam-se soluções de design em vários níveis de detalhe. | Equipa multidisciplinar e prototipagem. | Protótipos e versões do produto.",
+"Avaliam-se as soluções com utilizadores e repete-se o ciclo. | Testes de usabilidade e critérios definidos. | Resultados da avaliação e melhorias."
+];
+FD["espiral"]=[
+"Definem-se os objetivos, alternativas e restrições da volta. | Visão do produto e partes interessadas. | Objetivos da volta.",
+"Identificam-se e reduzem-se os maiores riscos, por exemplo com protótipos. | Peritos que reconheçam os riscos. | Análise de riscos e decisão de seguir.",
+"Desenvolve-se e testa-se o que foi planeado para a volta. | Equipa, ferramentas e ambiente de teste. | Versão ou protótipo da volta.",
+"Avalia-se o resultado e planeia-se a volta seguinte. | Revisão com o cliente. | Plano da próxima volta."
+];
+FD["prototipagem"]=[
+"Reúnem-se requisitos iniciais, mesmo que incompletos. | Utilizadores acessíveis. | Requisitos básicos.",
+"Constrói-se um protótipo rápido para explorar a ideia. | Ferramentas de prototipagem. | Protótipo.",
+"Utilizadores experimentam e comentam o protótipo. | Sessões de avaliação e perguntas guia. | Feedback documentado.",
+"Corrige-se e repete-se até haver acordo. | Prioridades claras. | Protótipo refinado.",
+"Constrói-se a versão final com base no protótipo validado. | Requisitos estáveis e equipa de desenvolvimento. | Produto final."
+];
+FD["hibrido"]=[
+"Define-se um plano global com marcos, orçamento e âmbito macro. | Requisitos de financiador ou de cliente e orçamento fixo. | Plano geral e marcos.",
+"Executa-se por incrementos curtos, usando práticas ágeis. | Equipa autónoma e backlog priorizado. | Incrementos entregues.",
+"Nos marcos, revêem-se resultados com o financiador e a direção. | Relatórios e demonstrações. | Aprovação do marco e ajustes ao plano.",
+"Fecha-se o projeto, prestam-se contas e registam-se lições. | Evidência de resultados. | Relatório final."
+];
+FD["dmaic"]=[
+"Define-se o problema, o objetivo e o que é crítico para o cliente. | Patrocinador e equipa de projeto. | Carta do projeto.",
+"Mede-se o desempenho atual com dados fiáveis. | Plano de recolha e sistema de medição validado. | Linha de base do processo.",
+"Analisam-se os dados para encontrar as causas raiz. | Ferramentas de análise (Pareto, Ishikawa, estatística). | Causas raiz confirmadas.",
+"Testam-se e implementam-se soluções para as causas. | Soluções escolhidas e projeto-piloto. | Processo melhorado.",
+"Garante-se que o ganho se mantém com controlo. | Plano de controlo e responsáveis. | Processo estável e documentado."
+];
+FD["addie"]=[
+"Analisa-se o público, as necessidades e o contexto. | Dados sobre os formandos e os objetivos institucionais. | Análise de necessidades.",
+"Definem-se objetivos, estrutura, atividades e avaliação. | Resultados da análise e conhecimento pedagógico. | Plano pedagógico e storyboard.",
+"Produzem-se os materiais e atividades. | Equipa de produção e ferramentas. | Materiais de aprendizagem.",
+"Põe-se em prática o curso com apoio a formandos e docentes. | Plataforma e formação do formador. | Curso em funcionamento.",
+"Avalia-se a eficácia e melhora-se o curso. | Dados e feedback dos formandos. | Relatório de avaliação e melhorias."
+];
+FD["sam"]=[
+"Reúne-se rapidamente informação sobre o público, os objetivos e as limitações. | Equipa e partes interessadas num workshop curto. | Resumo de preparação.",
+"Criam-se e avaliam-se protótipos em ciclos curtos. | Equipa multidisciplinar e feedback regular. | Design validado.",
+"Desenvolvem-se alfa, beta e final em ciclos, com revisão. | Materiais de produção e revisões. | Produto final aprovado."
+];
+FD["backward"]=[
+"Define-se o que os estudantes devem saber e fazer no fim. | Currículo e finalidade clara. | Resultados de aprendizagem.",
+"Decide-se que provas mostram que aprenderam. | Resultados definidos e tipos de avaliação. | Instrumentos e critérios de avaliação.",
+"Planeiam-se as atividades que preparam para a avaliação. | Avaliação definida e recursos. | Plano de atividades e materiais."
+];
+FD["pbl"]=[
+"Formula-se uma questão ou desafio real que motive o trabalho. | Contexto relevante para os estudantes. | Questão motriz.",
+"As equipas organizam papéis, tarefas e calendário. | Orientação do docente e ferramentas de gestão. | Plano de equipa.",
+"Investiga-se e constrói-se um produto, com pontos de controlo. | Recursos, tempo e acompanhamento. | Produto ou protótipo.",
+"Apresenta-se o trabalho a um público real. | Espaço e critérios de apresentação. | Apresentação pública.",
+"Reflete-se sobre o processo e avalia-se o produto e a aprendizagem. | Rubricas e momentos de reflexão. | Avaliação e reflexão final."
+];
+FD["scamper"]=[
+"Substituir: troca-se um material, pessoa, passo ou tecnologia por outro. | Descrição clara do produto ou processo atual. | Ideias de substituição.",
+"Combinar: junta-se duas funções, ideias ou serviços. | Lista dos elementos existentes. | Ideias de combinação.",
+"Adaptar: copia-se ou ajusta-se algo de outro contexto. | Exemplos de outros setores. | Ideias adaptadas.",
+"Modificar, ampliar ou reduzir: altera-se forma, escala, frequência ou intensidade. | Parâmetros do produto. | Variações de escala e forma.",
+"Pôr noutro uso: procuram-se novos utilizadores ou aplicações. | Compreensão das capacidades atuais. | Novos usos.",
+"Eliminar: retira-se o que não é essencial. | Análise do que é indispensável. | Versões simplificadas.",
+"Reorganizar ou inverter: muda-se a ordem, a lógica ou os papéis. | Sequência atual mapeada. | Alternativas estruturais."
+];
+FD["brainstorming"]=[
+"Define-se o desafio como uma pergunta aberta. | Facilitador e participantes diversos. | Pergunta de partida.",
+"Geram-se muitas ideias sem criticar. | Tempo curto, regras claras e um escriba. | Lista longa de ideias.",
+"Constroem-se ideias a partir das dos outros. | Clima seguro e respeito pelas contribuições. | Ideias combinadas e desenvolvidas.",
+"Agrupam-se as ideias por temas. | Notas visíveis para todos. | Grupos temáticos.",
+"Votam-se e escolhem-se as ideias a desenvolver. | Critérios claros e votação rápida. | Ideias selecionadas."
+];
+FD["brainwriting"]=[
+"Cada pessoa escreve três ideias sozinha em poucos minutos. | Folhas ou cartões e um cronómetro. | Primeiras ideias individuais.",
+"Passa-se a folha ao colega do lado. | Grupo sentado em círculo. | Folhas em circulação.",
+"Cada pessoa acrescenta ideias ou melhora as que recebeu. | Tempo curto por ronda. | Ideias desenvolvidas.",
+"Repetem-se as rondas até a folha voltar ao início. | Cerca de seis rondas. | Muitas ideias com camadas.",
+"Reúnem-se e agrupam-se as ideias e votam-se as melhores. | Espaço para afixar as folhas. | Ideias priorizadas."
+];
+FD["seis-chapeus"]=[
+"Chapéu branco: todos analisam os factos e os dados disponíveis. | Informação relevante recolhida. | Lista de factos e lacunas de informação.",
+"Chapéu vermelho: partilham-se emoções e intuições sem as justificar. | Clima de abertura. | Reações emocionais registadas.",
+"Chapéu preto: identificam-se riscos, problemas e cuidados. | Pensamento crítico construtivo. | Lista de riscos.",
+"Chapéu amarelo: procuram-se benefícios e oportunidades. | Atenção ao valor da proposta. | Lista de benefícios.",
+"Chapéu verde: geram-se alternativas e ideias novas. | Pensamento criativo e tempo. | Novas opções.",
+"Chapéu azul: gere-se o processo e tiram-se conclusões. | Facilitador atento ao tempo e à ordem. | Síntese e decisão."
+];
+FD["mapa-mental"]=[
+"Escreve-se o tema no centro da página. | Papel ou ferramenta digital e uma pergunta clara. | Tema central.",
+"Traçam-se ramos para as grandes categorias. | Conhecimento do tema. | Ramos principais.",
+"Acrescentam-se sub-ramos com detalhes e ideias. | Fluxo livre de associações. | Sub-ramos desenvolvidos.",
+"Usam-se cores, ícones e imagens para ajudar a memória. | Material de desenho. | Mapa visual.",
+"Ligam-se ramos que se relacionam entre si. | Revisão do mapa. | Ligações entre conceitos."
+];
+FD["matriz-morfologica"]=[
+"Listam-se os parâmetros essenciais do problema. | Conhecimento técnico do problema. | Lista de parâmetros.",
+"Para cada parâmetro, listam-se as opções possíveis. | Pesquisa e criatividade. | Quadro de opções.",
+"Combinam-se opções de cada coluna. | Quadro completo. | Combinações possíveis.",
+"Avaliam-se as combinações viáveis. | Critérios de avaliação. | Conceitos preferidos."
+];
+FD["sinetica"]=[
+"Define-se o problema tal como é visto. | Especialistas e facilitador. | Enunciado do problema.",
+"Afasta-se do problema, tornando o familiar estranho. | Exercícios de distanciamento. | Novas formas de ver.",
+"Geram-se analogias diretas, pessoais e simbólicas. | Grupo diverso e abertura. | Lista de analogias.",
+"Forçam-se ligações entre as analogias e o problema. | Persistência e tempo. | Conceitos inspirados nas analogias.",
+"Adaptam-se as ideias a uma solução viável. | Critérios práticos. | Solução desenvolvida."
+];
+FD["crazy-8s"]=[
+"Dobra-se uma folha em oito partes. | Papel e canetas. | Folha preparada.",
+"Esboçam-se oito variações da ideia em oito minutos. | Cronómetro e foco. | Oito esboços.",
+"Cada pessoa mostra os seus esboços ao grupo. | Tempo curto por pessoa. | Esboços partilhados.",
+"Votam-se as ideias mais promissoras. | Pontos de votação. | Ideias escolhidas."
+];
+FD["brainstorming-reverso"]=[
+"Inverte-se a pergunta: como poderíamos piorar a situação? | Desafio bem definido. | Pergunta invertida.",
+"Geram-se ideias para fazer tudo falhar. | Clima descontraído. | Lista de ideias negativas.",
+"Cada ideia negativa vira uma solução positiva. | Participantes com abertura. | Soluções invertidas.",
+"Priorizam-se as soluções mais úteis. | Critérios simples. | Ideias priorizadas."
+];
+FD["triz"]=[
+"Define-se o problema e o resultado ideal. | Descrição objetiva do sistema. | Problema e resultado ideal.",
+"Identifica-se a contradição: melhorar uma característica piora outra. | Análise técnica do sistema. | Contradição formulada.",
+"Consultam-se os princípios inventivos que a resolvem. | Matriz de contradições e princípios TRIZ. | Princípios candidatos.",
+"Aplicam-se os princípios ao caso concreto. | Equipa técnica. | Conceitos de solução.",
+"Avalia-se se a contradição foi resolvida. | Critérios de avaliação. | Solução escolhida."
+];
+FD["hmw"]=[
+"Revê-se a síntese da investigação com utilizadores. | Notas e insights já organizados. | Insights de partida.",
+"Escrevem-se desafios como perguntas começadas por \"Como poderíamos…\". | Facilitador e notas adesivas. | Lista de perguntas.",
+"Ajusta-se a amplitude: nem demasiado estreita nem demasiado ampla. | Revisão em grupo. | Perguntas bem calibradas.",
+"Escolhem-se as perguntas mais promissoras. | Votação. | Perguntas escolhidas.",
+"Usa-se cada pergunta como ponto de partida para a ideação. | Técnicas de ideação. | Ideias ligadas a cada pergunta."
+];
+FD["dbr"]=[
+"Analisa-se com os participantes o problema educativo ou prático e o contexto. | Parceria com professores, estudantes ou instituição e revisão da literatura. | Problema definido e princípios iniciais de design.",
+"Desenvolve-se uma intervenção ou artefacto a partir da teoria e do contexto. | Equipa de design e participantes que colaborem. | Protótipo ou intervenção inicial.",
+"Testa-se em ciclos, recolhem-se dados e refina-se a solução. | Acesso ao contexto real, instrumentos de recolha e tempo para vários ciclos. | Versões melhoradas e dados por ciclo.",
+"Reflete-se sobre o que funcionou e porquê, e formulam-se princípios de design. | Análise sistemática dos ciclos. | Princípios de design e contributo teórico."
+];
+FD["quantitativa"]=[
+"Formula-se a pergunta e as hipóteses. | Revisão da literatura. | Pergunta e hipóteses claras.",
+"Definem-se variáveis e instrumentos de medida. | Instrumentos validados ou plano de validação. | Variáveis operacionalizadas e instrumentos.",
+"Define-se a população e calcula-se a amostra. | Acesso à população e método de amostragem. | Plano de amostragem.",
+"Recolhem-se os dados de forma consistente. | Autorização ética e protocolo de recolha. | Base de dados.",
+"Analisa-se com estatística adequada ao desenho. | Software (por exemplo, SPSS ou R) e competência estatística. | Resultados estatísticos.",
+"Interpretam-se os resultados e as limitações. | Ligação à teoria e honestidade metodológica. | Conclusões e limitações."
+];
+FD["qualitativa"]=[
+"Formula-se uma questão aberta e explicita-se a posição do investigador. | Pergunta de investigação e reflexão sobre pressupostos. | Questão aberta e nota de reflexividade.",
+"Escolhem-se intencionalmente os participantes com experiência relevante. | Critérios de seleção e acesso. | Lista de participantes.",
+"Recolhem-se dados com entrevistas, observação ou documentos. | Guiões, gravação e consentimento informado. | Transcrições e notas de campo.",
+"Codifica-se e analisa-se tematicamente. | Software de análise ou matrizes manuais. | Códigos e temas.",
+"Interpretam-se os temas e garantem-se critérios de qualidade. | Triangulação, validação com participantes e registo das decisões. | Relatório com credibilidade demonstrada."
+];
+FD["hip-ded"]=[
+"Define-se o problema e revê-se a teoria existente. | Revisão da literatura. | Quadro teórico.",
+"Formulam-se hipóteses testáveis e falseáveis. | Quadro teórico claro. | Hipóteses.",
+"Desenha-se o estudo e recolhem-se os dados necessários. | Instrumentos e amostra. | Dados.",
+"Analisa-se e testa-se cada hipótese. | Testes estatísticos adequados. | Hipóteses confirmadas ou rejeitadas.",
+"Conclui-se e discutem-se as limitações. | Discussão com a teoria. | Conclusões."
+];
+FD["exp-quase"]=[
+"Formula-se a pergunta causal e a hipótese. | Teoria sobre o efeito esperado. | Hipótese causal.",
+"Escolhe-se o desenho (aleatorização ou comparação) e formam-se os grupos. | Possibilidade de atribuir ou comparar grupos. | Desenho e grupos definidos.",
+"Aplica-se a intervenção de forma padronizada. | Protocolo e treino de quem aplica. | Intervenção aplicada.",
+"Medem-se os resultados antes e depois, e entre grupos. | Instrumentos de medida fiáveis. | Dados de resultados.",
+"Analisa-se o efeito e discutem-se as ameaças à validade. | Análise estatística e reflexão crítica. | Estimativa do efeito e limitações."
+];
+FD["survey"]=[
+"Definem-se objetivos e variáveis do inquérito. | Pergunta de investigação. | Quadro de variáveis.",
+"Constrói-se o questionário e testa-se a sua validade. | Peritos e pré-teste. | Questionário validado.",
+"Define-se a amostragem e como chegar aos respondentes. | Lista da população e plano de amostragem. | Plano de amostragem.",
+"Aplica-se o questionário e acompanha-se a taxa de resposta. | Plataforma de aplicação e lembretes. | Respostas recolhidas.",
+"Analisam-se os dados e elabora-se o relatório. | Software estatístico. | Relatório com resultados e limitações."
+];
+FD["estudo-caso"]=[
+"Define-se o caso e as proposições de estudo. | Questão de investigação e teoria. | Caso e proposições.",
+"Escolhe-se o desenho: caso único ou casos múltiplos. | Critérios de seleção. | Protocolo do estudo.",
+"Recolhem-se dados de várias fontes. | Acesso ao caso e consentimentos. | Base de evidências.",
+"Analisa-se e triangulam-se as fontes. | Técnicas de análise e discussão com pares. | Padrões e explicações.",
+"Redige-se o relatório do caso. | Narrativa clara e evidência. | Relatório do estudo de caso."
+];
+FD["metodos-mistos"]=[
+"Justifica-se por que são necessários dados quantitativos e qualitativos. | Questão que exige os dois tipos de dados. | Justificação metodológica.",
+"Escolhe-se o desenho (sequencial ou convergente) e a prioridade de cada parte. | Conhecimento dos desenhos de métodos mistos. | Diagrama do desenho.",
+"Recolhe-se e analisa-se cada parte com o rigor do seu tipo. | Competências em ambas as abordagens. | Resultados quantitativos e qualitativos.",
+"Integram-se os resultados, por exemplo com um quadro conjunto. | Estratégia de integração definida desde o início. | Resultados integrados.",
+"Interpretam-se em conjunto as duas partes. | Visão integrada da questão. | Conclusões conjuntas."
+];
+FD["inv-acao"]=[
+"Planeia-se a mudança com quem vai ser envolvido. | Problema prático e grupo participante. | Plano de ação.",
+"Põe-se em prática o plano. | Condições para agir no contexto real. | Ação realizada.",
+"Observa-se e recolhem-se dados sobre o efeito. | Registos, notas e instrumentos simples. | Dados da ação.",
+"Reflete-se em grupo e replaneia-se o ciclo seguinte. | Espaço de reflexão e abertura para mudar. | Reflexão e plano revisto."
+];
+FD["dsr"]=[
+"Identifica-se o problema e a motivação para o resolver. | Revisão da literatura e do contexto. | Problema e relevância.",
+"Definem-se os objetivos da solução. | Problema bem delimitado. | Objetivos e requisitos.",
+"Desenha-se e constrói-se o artefacto. | Conhecimento técnico e teórico. | Artefacto.",
+"Demonstra-se que o artefacto resolve uma instância do problema. | Cenário ou caso de demonstração. | Demonstração.",
+"Avalia-se com métodos adequados (testes, utilizadores, comparação). | Critérios de avaliação. | Resultados da avaliação.",
+"Comunica-se o contributo à comunidade científica e prática. | Texto académico e profissional. | Publicação ou relatório."
+];
+FD["grounded"]=[
+"Recolhem-se os primeiros dados em campo. | Acesso a participantes e abertura ao inesperado. | Primeiros dados.",
+"Codifica-se linha a linha sem ideias prévias. | Disciplina de codificação e memos. | Códigos abertos.",
+"Agrupam-se códigos em categorias mais focadas. | Comparação constante. | Categorias.",
+"Comparam-se e recolhem-se mais dados guiados pelas categorias emergentes. | Amostragem teórica. | Categorias refinadas.",
+"Constrói-se a teoria e confirma-se a saturação. | Memos e integração das categorias. | Teoria fundamentada."
+];
+FD["delphi"]=[
+"Define-se o problema e escolhem-se os peritos. | Critérios de seleção e disponibilidade. | Painel de peritos.",
+"Na primeira ronda, os peritos respondem a perguntas abertas. | Questionário claro. | Ideias iniciais.",
+"Nas rondas seguintes, avaliam-se as respostas do grupo com feedback anónimo. | Resumo estatístico das respostas anteriores. | Revisão das opiniões.",
+"Aplica-se o critério de consenso definido à partida. | Regra de consenso. | Itens com consenso.",
+"Elabora-se o relatório final. | Transparência do processo. | Relatório do consenso."
+];
+FD["rev-sist"]=[
+"Formula-se a questão e escreve-se o protocolo (por exemplo, PICO). | Questão estruturada e registo do protocolo. | Protocolo registado.",
+"Pesquisa-se de forma sistemática em várias bases de dados. | Estratégia de pesquisa e apoio de bibliotecário. | Registos identificados.",
+"Selecionam-se os estudos com critérios, e elabora-se o fluxograma PRISMA. | Dois revisores independentes. | Lista de estudos incluídos.",
+"Extraem-se os dados e avalia-se a qualidade dos estudos. | Formulário de extração e ferramenta de qualidade. | Tabelas de extração e de qualidade.",
+"Sintetizam-se os resultados, de forma narrativa ou quantitativa. | Método de síntese definido. | Síntese e relatório."
+];
+FD["scoping"]=[
+"Formula-se a questão de âmbito e o protocolo. | Quadro PCC (população, conceito, contexto). | Protocolo.",
+"Identificam-se os estudos relevantes. | Estratégia de pesquisa em várias fontes. | Registos identificados.",
+"Selecionam-se os estudos segundo critérios. | Dois revisores. | Estudos incluídos.",
+"Mapeiam-se os dados em quadros. | Formulário de extração. | Quadro de dados.",
+"Resumem-se e relatam-se os resultados com lacunas. | Diretriz PRISMA-ScR. | Mapa do conhecimento e lacunas."
+];
+FD["etnografia"]=[
+"Escolhe-se o terreno e negocia-se o acesso. | Autorização e confiança. | Acesso ao terreno.",
+"Observa-se de forma participante e escrevem-se notas de campo. | Tempo prolongado no campo. | Notas de campo.",
+"Fazem-se entrevistas e recolhem-se documentos. | Informantes-chave. | Entrevistas e documentos.",
+"Analisa-se e produz-se uma descrição densa. | Análise interpretativa. | Descrição densa.",
+"Redige-se a narrativa etnográfica. | Reflexividade e ética. | Texto etnográfico."
+];
+FD["analise-conteudo"]=[
+"Define-se o corpus e faz-se a leitura inicial (pré-análise). | Seleção de documentos. | Corpus definido.",
+"Definem-se unidades de registo e categorias. | Quadro teórico e regras. | Livro de códigos.",
+"Codificam-se os materiais. | Codificadores treinados. | Dados codificados.",
+"Tratam-se os resultados e fazem-se inferências. | Quadros de frequência e interpretação. | Resultados interpretados.",
+"Valida-se a fiabilidade da codificação. | Segundo codificador e medida de concordância. | Fiabilidade demonstrada."
+];
+FD["rev-narrativa"]=[
+"Delimita-se o tema e a pergunta da revisão. | Interesse claro e conhecimento inicial. | Tema e pergunta.",
+"Pesquisa-se e selecionam-se fontes relevantes. | Bases de dados e critérios simples de seleção. | Corpus de leitura.",
+"Lê-se criticamente e organiza-se por temas. | Fichas de leitura. | Quadro temático.",
+"Sintetiza-se e discute-se. | Pensamento crítico. | Texto de síntese.",
+"Identificam-se lacunas e propostas para investigação. | Comparação entre autores. | Lacunas e direções futuras."
+];
+FD["rev-integrativa"]=[
+"Identifica-se o problema e a finalidade da revisão. | Questão clara. | Problema definido.",
+"Pesquisa-se literatura empírica e teórica de forma ampla. | Estratégia de pesquisa. | Estudos recolhidos.",
+"Avalia-se a qualidade dos dados de cada estudo. | Instrumento de avaliação adequado a vários desenhos. | Estudos avaliados.",
+"Analisa-se e integra-se a evidência. | Quadro de categorização. | Dados integrados.",
+"Apresenta-se a síntese. | Quadros e narrativa. | Revisão integrativa."
+];
+FD["meta-analise"]=[
+"Parte-se de uma revisão sistemática prévia. | Estudos incluídos com dados comparáveis. | Conjunto de estudos.",
+"Extraem-se as medidas de efeito de cada estudo. | Dados numéricos e dois extratores. | Tabela de efeitos.",
+"Escolhe-se o modelo (efeitos fixos ou aleatórios) e combinam-se os resultados. | Software estatístico. | Efeito global.",
+"Avalia-se a heterogeneidade e o viés de publicação. | Testes e gráficos (funnel plot). | Avaliação de robustez.",
+"Elabora-se o relatório. | Diretriz PRISMA. | Relatório com forest plot."
+];
+FD["rev-rapida"]=[
+"Define-se a questão com o decisor e o prazo. | Contacto com quem vai usar a revisão. | Questão e prazo.",
+"Faz-se uma pesquisa focada e limitada. | Poucas bases de dados com filtros claros. | Registos identificados.",
+"Seleciona-se de forma simplificada, com um revisor e verificação parcial por outro. | Critérios claros. | Estudos incluídos.",
+"Extrai-se e sintetiza-se o essencial. | Quadro simples. | Síntese.",
+"Redige-se o relatório indicando as limitações. | Transparência sobre atalhos. | Relatório breve."
+];
+FD["rev-guarda-chuva"]=[
+"Define-se a questão ampla. | Tema com várias revisões publicadas. | Questão.",
+"Pesquisam-se revisões sistemáticas sobre o tema. | Bases de dados de revisões. | Revisões identificadas.",
+"Avalia-se a qualidade das revisões. | Ferramenta como AMSTAR. | Revisões avaliadas.",
+"Extraem-se os dados principais. | Formulário de extração. | Quadro de revisões.",
+"Sintetiza-se e analisa-se a sobreposição de estudos entre revisões. | Matriz de sobreposição. | Síntese de alto nível."
+];
+FD["rev-realista"]=[
+"Clarificam-se o âmbito e a teoria do programa. | Teoria inicial do funcionamento do programa. | Teoria inicial.",
+"Pesquisa-se de forma iterativa para testar a teoria. | Várias fontes, incluindo literatura cinzenta. | Fontes relevantes.",
+"Seleciona-se e avalia-se pela relevância e rigor. | Critérios de relevância. | Fontes selecionadas.",
+"Extraem-se dados sobre contextos, mecanismos e resultados. | Quadro CMO. | Dados organizados.",
+"Sintetiza-se em configurações contexto-mecanismo-resultado. | Raciocínio explicativo. | Teoria refinada."
+];
+FD["meta-sintese"]=[
+"Formula-se a questão qualitativa. | Foco em experiências ou significados. | Questão.",
+"Pesquisa-se e selecionam-se estudos qualitativos. | Estratégia de pesquisa. | Estudos incluídos.",
+"Lê-se e extraem-se os temas de cada estudo. | Leitura repetida. | Quadro de temas.",
+"Traduzem-se conceitos entre estudos. | Comparação de conceitos. | Conceitos comparados.",
+"Constrói-se uma síntese interpretativa. | Interpretação sustentada. | Nova interpretação."
+];
+FD["mapeamento-sist"]=[
+"Formulam-se questões de investigação sobre o panorama do campo. | Domínio com muitos estudos. | Questões.",
+"Pesquisa-se de forma sistemática. | Estratégia de pesquisa. | Registos.",
+"Triam-se os estudos. | Critérios de inclusão. | Estudos selecionados.",
+"Define-se um esquema de classificação. | Categorias acordadas. | Esquema de classificação.",
+"Elabora-se o mapa e analisa-se a distribuição. | Tabelas e gráficos. | Mapa sistemático."
+];
+FD["rev-bibliometrica"]=[
+"Define-se a pesquisa e a base de dados. | Scopus ou Web of Science e termos de pesquisa. | Pesquisa definida.",
+"Exportam-se e limpam-se os dados. | Software de limpeza. | Base de dados limpa.",
+"Analisa-se o desempenho (autores, revistas, citações). | Indicadores bibliométricos. | Indicadores.",
+"Mapeia-se a estrutura científica com redes. | Software como VOSviewer. | Mapas de redes.",
+"Interpreta-se e discute-se o campo. | Leitura qualitativa dos mapas. | Panorama do campo."
+];
+function fdet(m){var f=FD[m.id]||[];return m.fases.map(function(n,i){var p=(f[i]||"").split(" | ");return {n:n,faz:p[0]||"",prec:p[1]||"",res:p[2]||""}})}
+var REFS={
+"etnografia":["Hammersley, M., & Atkinson, P. (2019). <i>Ethnography: Principles in practice</i> (4th ed.). Routledge.","Geertz, C. (1973). <i>The interpretation of cultures</i>. Basic Books."],
+"analise-conteudo":["Bardin, L. (2016). <i>Análise de conteúdo</i> (L. A. Reto & A. Pinheiro, Trads.). Edições 70.","Krippendorff, K. (2019). <i>Content analysis: An introduction to its methodology</i> (4th ed.). Sage.","Elo, S., & Kyngäs, H. (2008). The qualitative content analysis process. <i>Journal of Advanced Nursing, 62</i>(1), 107–115. https://doi.org/10.1111/j.1365-2648.2007.04569.x"],
+
+"rev-narrativa":["Green, B. N., Johnson, C. D., & Adams, A. (2006). Writing narrative literature reviews for peer-reviewed journals: Secrets of the trade. <i>Journal of Chiropractic Medicine, 5</i>(3), 101–117. https://doi.org/10.1016/S0899-3467(07)60142-6","Snyder, H. (2019). Literature review as a research methodology: An overview and guidelines. <i>Journal of Business Research, 104</i>, 333–339. https://doi.org/10.1016/j.jbusres.2019.07.039","Webster, J., & Watson, R. T. (2002). Analyzing the past to prepare for the future: Writing a literature review. <i>MIS Quarterly, 26</i>(2), xiii–xxiii."],
+"rev-integrativa":["Whittemore, R., & Knafl, K. (2005). The integrative review: Updated methodology. <i>Journal of Advanced Nursing, 52</i>(5), 546–553. https://doi.org/10.1111/j.1365-2648.2005.03621.x"],
+"meta-analise":["Borenstein, M., Hedges, L. V., Higgins, J. P. T., & Rothstein, H. R. (2009). <i>Introduction to meta-analysis</i>. Wiley.","Higgins, J. P. T., Thomas, J., Chandler, J., Cumpston, M., Li, T., Page, M. J., & Welch, V. A. (Eds.). (2019). <i>Cochrane handbook for systematic reviews of interventions</i> (2nd ed.). Wiley."],
+"rev-rapida":["Khangura, S., Konnyu, K., Cushman, R., Grimshaw, J., & Moher, D. (2012). Evidence summaries: The evolution of a rapid review approach. <i>Systematic Reviews, 1</i>, Article 10. https://doi.org/10.1186/2046-4053-1-10"],
+"rev-guarda-chuva":["Aromataris, E., Fernandez, R., Godfrey, C. M., Holly, C., Khalil, H., & Tungpunkom, P. (2015). Summarizing systematic reviews: Methodological development, conduct and reporting of an umbrella review approach. <i>International Journal of Evidence-Based Healthcare, 13</i>(3), 132–140. https://doi.org/10.1097/XEB.0000000000000055"],
+"rev-realista":["Pawson, R., Greenhalgh, T., Harvey, G., & Walshe, K. (2005). Realist review: A new method of systematic review designed for complex policy interventions. <i>Journal of Health Services Research & Policy, 10</i>(Suppl. 1), 21–34. https://doi.org/10.1258/1355819054308530"],
+"meta-sintese":["Thomas, J., & Harden, A. (2008). Methods for the thematic synthesis of qualitative research in systematic reviews. <i>BMC Medical Research Methodology, 8</i>, Article 45. https://doi.org/10.1186/1471-2288-8-45","Noblit, G. W., & Hare, R. D. (1988). <i>Meta-ethnography: Synthesizing qualitative studies</i>. Sage."],
+"mapeamento-sist":["Petersen, K., Feldt, R., Mujtaba, S., & Mattsson, M. (2008). Systematic mapping studies in software engineering. In <i>Proceedings of the 12th International Conference on Evaluation and Assessment in Software Engineering (EASE)</i> (pp. 68–77). BCS Learning & Development.","Kitchenham, B., & Charters, S. (2007). <i>Guidelines for performing systematic literature reviews in software engineering</i> (EBSE Technical Report EBSE-2007-01). Keele University and Durham University."],
+"rev-bibliometrica":["Donthu, N., Kumar, S., Mukherjee, D., Pandey, N., & Lim, W. M. (2021). How to conduct a bibliometric analysis: An overview and guidelines. <i>Journal of Business Research, 133</i>, 285–296. https://doi.org/10.1016/j.jbusres.2021.04.070","Aria, M., & Cuccurullo, C. (2017). bibliometrix: An R-tool for comprehensive science mapping analysis. <i>Journal of Informetrics, 11</i>(4), 959–975. https://doi.org/10.1016/j.joi.2017.08.007"],
+
+"quantitativa":["Creswell, J. W., & Creswell, J. D. (2018). <i>Research design: Qualitative, quantitative, and mixed methods approaches</i> (5th ed.). Sage.","Bryman, A. (2016). <i>Social research methods</i> (5th ed.). Oxford University Press."],
+"qualitativa":["Denzin, N. K., & Lincoln, Y. S. (Eds.). (2018). <i>The SAGE handbook of qualitative research</i> (5th ed.). Sage.","Braun, V., & Clarke, V. (2006). Using thematic analysis in psychology. <i>Qualitative Research in Psychology, 3</i>(2), 77–101. https://doi.org/10.1191/1478088706qp063oa","Creswell, J. W., & Creswell, J. D. (2018). <i>Research design: Qualitative, quantitative, and mixed methods approaches</i> (5th ed.). Sage."],
+
+"hip-ded":["Popper, K. R. (1959). <i>The logic of scientific discovery</i>. Hutchinson."],
+"exp-quase":["Shadish, W. R., Cook, T. D., & Campbell, D. T. (2002). <i>Experimental and quasi-experimental designs for generalized causal inference</i>. Houghton Mifflin."],
+"survey":["Dillman, D. A., Smyth, J. D., & Christian, L. M. (2014). <i>Internet, phone, mail, and mixed-mode surveys: The tailored design method</i> (4th ed.). Wiley."],
+"estudo-caso":["Yin, R. K. (2018). <i>Case study research and applications: Design and methods</i> (6th ed.). Sage."],
+"metodos-mistos":["Creswell, J. W., & Plano Clark, V. L. (2018). <i>Designing and conducting mixed methods research</i> (3rd ed.). Sage."],
+"inv-acao":["Lewin, K. (1946). Action research and minority problems. <i>Journal of Social Issues, 2</i>(4), 34–46. https://doi.org/10.1111/j.1540-4560.1946.tb02295.x","Kemmis, S., McTaggart, R., & Nixon, R. (2014). <i>The action research planner: Doing critical participatory action research</i>. Springer."],
+"dsr":["Hevner, A. R., March, S. T., Park, J., & Ram, S. (2004). Design science in information systems research. <i>MIS Quarterly, 28</i>(1), 75–105.","Peffers, K., Tuunanen, T., Rothenberger, M. A., & Chatterjee, S. (2007). A design science research methodology for information systems research. <i>Journal of Management Information Systems, 24</i>(3), 45–77. https://doi.org/10.2753/MIS0742-1222240302"],
+"grounded":["Glaser, B. G., & Strauss, A. L. (1967). <i>The discovery of grounded theory: Strategies for qualitative research</i>. Aldine.","Charmaz, K. (2014). <i>Constructing grounded theory</i> (2nd ed.). Sage."],
+"delphi":["Linstone, H. A., & Turoff, M. (Eds.). (1975). <i>The Delphi method: Techniques and applications</i>. Addison-Wesley.","Hsu, C.-C., & Sandford, B. A. (2007). The Delphi technique: Making sense of consensus. <i>Practical Assessment, Research, and Evaluation, 12</i>(10), Article 10."],
+"rev-sist":["Grant, M. J., & Booth, A. (2009). A typology of reviews: An analysis of 14 review types and associated methodologies. <i>Health Information & Libraries Journal, 26</i>(2), 91–108. https://doi.org/10.1111/j.1471-1842.2009.00848.x","Page, M. J., McKenzie, J. E., Bossuyt, P. M., et al. (2021). The PRISMA 2020 statement: An updated guideline for reporting systematic reviews. <i>BMJ, 372</i>, Article n71. https://doi.org/10.1136/bmj.n71"],
+"scoping":["Grant, M. J., & Booth, A. (2009). A typology of reviews: An analysis of 14 review types and associated methodologies. <i>Health Information & Libraries Journal, 26</i>(2), 91–108. https://doi.org/10.1111/j.1471-1842.2009.00848.x","Arksey, H., & O'Malley, L. (2005). Scoping studies: Towards a methodological framework. <i>International Journal of Social Research Methodology, 8</i>(1), 19–32. https://doi.org/10.1080/1364557032000119616","Tricco, A. C., Lillie, E., Zarin, W., et al. (2018). PRISMA extension for scoping reviews (PRISMA-ScR): Checklist and explanation. <i>Annals of Internal Medicine, 169</i>(7), 467–473. https://doi.org/10.7326/M18-0850"],
+
+"cascata":["Royce, W. W. (1987). Managing the development of large software systems: Concepts and techniques. In <i>Proceedings of the 9th International Conference on Software Engineering</i> (pp. 328–338). IEEE Computer Society Press. (Original de 1970, Proc. IEEE WESCON.)"],
+"v-model":["Forsberg, K., & Mooz, H. (1991). The relationship of system engineering to the project cycle. In <i>Proceedings of the First Annual Symposium of the National Council on Systems Engineering</i> (pp. 57–65). NCOSE.","Walden, D. D., Roedler, G. J., & Forsberg, K. J. (Eds.). (2023). <i>INCOSE systems engineering handbook</i> (5th ed.). Wiley."],
+"pmbok":["Project Management Institute. (2021). <i>A guide to the project management body of knowledge (PMBOK® guide) and the standard for project management</i> (7th ed.). Project Management Institute."],
+"prince2":["AXELOS. (2017). <i>Managing successful projects with PRINCE2</i> (6th ed.). TSO."],
+"pm2":["European Commission. (2023). <i>PM² project management methodology guide</i> (v3.1). Publications Office of the European Union. https://doi.org/10.2799/970188"],
+"cpm-pert":["Malcolm, D. G., Roseboom, J. H., Clark, C. E., & Fazar, W. (1959). Application of a technique for research and development program evaluation. <i>Operations Research, 7</i>(5), 646–669. https://doi.org/10.1287/opre.7.5.646","Kelley, J. E., Jr., & Walker, M. R. (1959). Critical-path planning and scheduling. In <i>Proceedings of the Eastern Joint Computer Conference</i> (pp. 160–173). ACM."],
+"critical-chain":["Goldratt, E. M. (1997). <i>Critical chain</i>. North River Press."],
+"stage-gate":["Cooper, R. G. (1990). Stage-gate systems: A new tool for managing new products. <i>Business Horizons, 33</i>(3), 44–54. https://doi.org/10.1016/0007-6813(90)90040-I"],
+"scrum":["Schwaber, K., & Sutherland, J. (2020). <i>The Scrum guide: The definitive guide to Scrum: The rules of the game</i>. https://scrumguides.org","Beck, K., et al. (2001). <i>Manifesto for agile software development</i>. https://agilemanifesto.org"],
+"kanban":["Anderson, D. J. (2010). <i>Kanban: Successful evolutionary change for your technology business</i>. Blue Hole Press."],
+"xp":["Beck, K., & Andres, C. (2004). <i>Extreme programming explained: Embrace change</i> (2nd ed.). Addison-Wesley."],
+"scrumban":["Ladas, C. (2009). <i>Scrumban: Essays on Kanban systems for lean software development</i>. Modus Cooperandi Press."],
+"safe":["Leffingwell, D. (2018). <i>SAFe 4.5 reference guide: Scaled agile framework for lean enterprises</i> (2nd ed.). Addison-Wesley.","Scaled Agile, Inc. (n.d.). <i>Scaled Agile Framework (SAFe)</i>. https://scaledagileframework.com"],
+"devops":["Kim, G., Humble, J., Debois, P., & Willis, J. (2016). <i>The DevOps handbook: How to create world-class agility, reliability, and security in technology organizations</i>. IT Revolution Press."],
+"design-thinking":["Brown, T. (2008). Design thinking. <i>Harvard Business Review, 86</i>(6), 84–92.","Plattner, H., Meinel, C., & Leifer, L. (Eds.). (2011). <i>Design thinking: Understand – improve – apply</i>. Springer."],
+"double-diamond":["Design Council. (2005). <i>A study of the design process – Eleven lessons: Managing design in eleven global brands</i>. Design Council."],
+"design-sprint":["Knapp, J., Zeratsky, J., & Kowitz, B. (2016). <i>Sprint: How to solve big problems and test new ideas in just five days</i>. Simon & Schuster."],
+"lean-startup":["Ries, E. (2011). <i>The lean startup: How today's entrepreneurs use continuous innovation to create radically successful businesses</i>. Crown Business."],
+"hcd":["IDEO.org. (2015). <i>The field guide to human-centered design</i>. IDEO.org.","International Organization for Standardization. (2019). <i>Ergonomics of human-system interaction — Part 210: Human-centred design for interactive systems</i> (ISO 9241-210:2019)."],
+"scamper":["Eberle, B. (1971). <i>SCAMPER: Games for imagination development</i>. D.O.K. Publishers."],
+"brainstorming":["Osborn, A. F. (1953). <i>Applied imagination: Principles and procedures of creative thinking</i>. Scribner's."],
+"brainwriting":["Paulus, P. B., & Yang, H.-C. (2000). Idea generation in groups: A basis for creativity in organizations. <i>Organizational Behavior and Human Decision Processes, 82</i>(1), 76–87. https://doi.org/10.1006/obhd.2000.2888"],
+"seis-chapeus":["de Bono, E. (1985). <i>Six thinking hats</i>. Little, Brown."],
+"mapa-mental":["Buzan, T., & Buzan, B. (1993). <i>The mind map book: How to use radiant thinking to maximize your brain's untapped potential</i>. Plume."],
+"matriz-morfologica":["Zwicky, F. (1969). <i>Discovery, invention, research through the morphological approach</i>. Macmillan."],
+"sinetica":["Gordon, W. J. J. (1961). <i>Synectics: The development of creative capacity</i>. Harper & Row."],
+"crazy-8s":["Knapp, J., Zeratsky, J., & Kowitz, B. (2016). <i>Sprint: How to solve big problems and test new ideas in just five days</i>. Simon & Schuster."],
+"brainstorming-reverso":["Michalko, M. (2006). <i>Thinkertoys: A handbook of creative-thinking techniques</i> (2nd ed.). Ten Speed Press."],
+"triz":["Altshuller, G. (1999). <i>The innovation algorithm: TRIZ, systematic innovation and technical creativity</i>. Technical Innovation Center."],
+"hmw":["IDEO.org. (2015). <i>The field guide to human-centered design</i>. IDEO.org.","Hasso Plattner Institute of Design at Stanford. (2010). <i>An introduction to design thinking: Process guide</i>. Stanford d.school."],
+"espiral":["Boehm, B. W. (1988). A spiral model of software development and enhancement. <i>Computer, 21</i>(5), 61–72. https://doi.org/10.1109/2.59"],
+"prototipagem":["Floyd, C. (1984). A systematic look at prototyping. In R. Budde, K. Kuhlenkamp, L. Mathiassen, & H. Züllighoven (Eds.), <i>Approaches to prototyping</i> (pp. 1–18). Springer. https://doi.org/10.1007/978-3-642-69796-8_1"],
+"hibrido":["Boehm, B., & Turner, R. (2003). <i>Balancing agility and discipline: A guide for the perplexed</i>. Addison-Wesley."],
+"lean":["Womack, J. P., & Jones, D. T. (1996). <i>Lean thinking: Banish waste and create wealth in your corporation</i>. Simon & Schuster.","Ohno, T. (1988). <i>Toyota production system: Beyond large-scale production</i>. Productivity Press."],
+"dmaic":["Pyzdek, T., & Keller, P. (2014). <i>The Six Sigma handbook</i> (4th ed.). McGraw-Hill."],
+"addie":["Branch, R. M. (2009). <i>Instructional design: The ADDIE approach</i>. Springer. https://doi.org/10.1007/978-0-387-09506-6"],
+"sam":["Allen, M. W., & Sites, R. (2012). <i>Leaving ADDIE for SAM: An agile model for developing the best learning experiences</i>. ASTD Press."],
+"backward":["Wiggins, G., & McTighe, J. (2005). <i>Understanding by design</i> (2nd ed.). ASCD."],
+"pbl":["Blumenfeld, P. C., Soloway, E., Marx, R. W., Krajcik, J. S., Guzdial, M., & Palincsar, A. (1991). Motivating project-based learning: Sustaining the doing, supporting the learning. <i>Educational Psychologist, 26</i>(3–4), 369–398. https://doi.org/10.1080/00461520.1991.9653139","Thomas, J. W. (2000). <i>A review of research on project-based learning</i>. The Autodesk Foundation."],
+"marco-logico":["European Commission. (2004). <i>Aid delivery methods: Volume 1 – Project cycle management guidelines</i>. EuropeAid Co-operation Office."],
+"teoria-mudanca":["Weiss, C. H. (1995). Nothing as practical as good theory: Exploring theory-based evaluation for comprehensive community initiatives for children and families. In J. P. Connell, A. C. Kubisch, L. B. Schorr, & C. H. Weiss (Eds.), <i>New approaches to evaluating community initiatives: Concepts, methods, and contexts</i> (pp. 65–92). Aspen Institute."],
+"dbr":["Design-Based Research Collective. (2003). Design-based research: An emerging paradigm for educational inquiry. <i>Educational Researcher, 32</i>(1), 5–8. https://doi.org/10.3102/0013189X032001005","Brown, A. L. (1992). Design experiments: Theoretical and methodological challenges in creating complex interventions in classroom settings. <i>Journal of the Learning Sciences, 2</i>(2), 141–178. https://doi.org/10.1207/s15327809jls0202_2","Barab, S., & Squire, K. (2004). Design-based research: Putting a stake in the ground. <i>Journal of the Learning Sciences, 13</i>(1), 1–14. https://doi.org/10.1207/s15327809jls1301_1"]
+};
+function plain(s){return s.replace(/<[^>]+>/g,"")}
+function refLinks(r){
+  var p=plain(r),d=p.match(/https?:\/\/\S+/);
+  var q=encodeURIComponent(p.replace(/https?:\/\/\S+/,"").slice(0,160));
+  return '<li>'+r.replace(/(https?:\/\/[^\s<]+)/,function(u){return '<a href="'+u+'" target="_blank" rel="noopener">'+u+'</a>'})+
+   ' <a class="sch" href="https://scholar.google.com/scholar?q='+q+'" target="_blank" rel="noopener">[Scholar]</a></li>';
+}
+
+var state={cat:"all",q:"",sel:[]};
+var $=function(i){return document.getElementById(i)};
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function dots(n){var s="";for(var i=1;i<=3;i++)s+=i<=n?"●":"○";return s}
+function byId(id){for(var i=0;i<M.length;i++)if(M[i].id===id)return M[i];return null}
+
+function cats(m){return [m.cat].concat(m.also||[])}
+function catNames(m){return cats(m).map(function(c){return CATS[c]}).join(" · ")}
+function renderCats(){
+  var h='<button class="chip" aria-pressed="'+(state.cat==="all")+'" data-c="all">Todas ('+M.length+')</button>';
+  Object.keys(CATS).forEach(function(k){var n=M.filter(function(m){return cats(m).indexOf(k)>-1}).length;
+    h+='<button class="chip" aria-pressed="'+(state.cat===k)+'" data-c="'+k+'">'+CATS[k]+' ('+n+')</button>'});
+  $("cats").innerHTML=h;
+}
+function renderGrid(){
+  var q=state.q.toLowerCase();
+  var list=M.filter(function(m){
+    if(state.cat!=="all"&&cats(m).indexOf(state.cat)<0)return false;
+    if(!q)return true;
+    var hay=(m.n+" "+m.tag+" "+m.res+" "+m.usar.join(" ")+" "+m.art.join(" ")+" "+m.ex+" "+catNames(m)+" "+(FD[m.id]||[]).join(" ")+" "+m.fases.join(" ")+" "+plain((REFS[m.id]||[]).join(" "))).toLowerCase();
+    return hay.indexOf(q)>-1;
+  });
+  if(!list.length){$("grid").innerHTML='<div class="empty">Nenhuma metodologia encontrada. Experimente outro termo.</div>';return}
+  $("grid").innerHTML=list.map(function(m){
+    var on=state.sel.indexOf(m.id)>-1;
+    return '<article class="card"><span class="cat">'+catNames(m)+'</span><h3>'+esc(m.n)+'</h3><p>'+esc(m.tag)+'</p><p style="font-size:.78rem;color:var(--mut);margin:0">'+nivel(m)+'</p>'+
+    '<div class="row"><span class="cmp" title="Complexidade de adoção">Complexidade <span class="dots" aria-label="'+m.cx+' de 3">'+dots(m.cx)+'</span></span>'+
+    '<label class="cmp"><input type="checkbox" data-cmp="'+m.id+'"'+(on?" checked":"")+'> comparar</label></div>'+
+    '<button class="link" data-open="'+m.id+'">Ver ficha e quando usar →</button></article>';
+  }).join("");
+}
+function li(a){return a.map(function(x){return "<li>"+esc(x)+"</li>"}).join("")}
+function openM(id,silent){
+  var m=byId(id);if(!m)return;
+  $("dT").textContent=m.n;
+  $("dB").innerHTML='<div class="cat" style="color:var(--mut);font-size:.8rem;margin-top:8px">'+catNames(m)+'</div><div style="font-size:.8rem;margin-top:4px"><strong>Nível:</strong> '+nivel(m)+(REL[m.id]?' · <strong>Diretriz de relato:</strong> '+esc(REL[m.id])+' <a class="sch" href="https://www.equator-network.org" target="_blank" rel="noopener">[EQUATOR]</a>':'')+'</div><p>'+esc(m.res)+'</p>'+
+  '<h4>Fases / ciclo: clique em cada fase para ver o que se faz e o que é necessário</h4><div class="phbar"><button class="link" id="phAll">Abrir todas</button> · <button class="link" id="phNone">Fechar todas</button></div>'+fdet(m).map(function(f,i){return '<details class="ph"><summary><span class="no">'+(i+1)+'</span>'+esc(f.n)+'</summary><div class="pb">'+(f.faz?'<div><b>O que se faz</b>'+esc(f.faz)+'</div>':'')+(f.prec?'<div><b>O que é necessário</b>'+esc(f.prec)+'</div>':'')+(f.res?'<div><b>Resultado a obter</b>'+esc(f.res)+'</div>':'')+'</div></details>'}).join('')+
+  '<div class="two"><div class="use"><h4>Quando usar</h4><ul>'+li(m.usar)+'</ul></div><div class="avoid"><h4>Quando evitar</h4><ul>'+li(m.evitar)+'</ul></div></div>'+
+  '<div class="two"><div><h4>Pontos fortes</h4><ul>'+li(m.fortes)+'</ul></div><div><h4>Limitações</h4><ul>'+li(m.limites)+'</ul></div></div>'+
+  '<h4>Artefactos típicos</h4><ul>'+li(m.art)+'</ul>'+
+  '<h4>Exemplo de aplicação</h4><p>'+esc(m.ex)+'</p>'+
+  '<h4>Contextos em que mais se aplica</h4><p>'+m.ctx.map(function(c){return CTX[c]}).join("; ")+'.</p>'+
+  '<h4>Referências (APA 7) para aprofundar</h4><ul class="refs">'+(REFS[m.id]||[]).map(refLinks).join("")+'</ul><p style="font-size:.8rem;color:var(--mut)">Obras fundadoras e guias oficiais. Confirme edição, páginas e DOI na fonte antes de citar em trabalho formal.</p>'+
+  '<div style="margin-top:16px"><button class="btn ghost" id="cp">Copiar resumo</button> <button class="btn ghost" id="cf">Copiar fases detalhadas</button> <button class="btn ghost" id="cr">Copiar referências</button> <span id="cpm" style="color:var(--mut);font-size:.85rem"></span><textarea id="cpt" hidden readonly></textarea></div>';
+  var txt=m.n+" ("+catNames(m)+")\n"+m.res+"\nFases: "+m.fases.join(" > ")+"\nUsar quando: "+m.usar.join("; ")+"\nEvitar quando: "+m.evitar.join("; ")+"\nReferências:\n"+(REFS[m.id]||[]).map(plain).join("\n");
+  var rtxt=(REFS[m.id]||[]).map(plain).join("\n");
+  var ftxt=m.n+": fases detalhadas\n"+fdet(m).map(function(f,i){return (i+1)+". "+f.n+"\n   O que se faz: "+f.faz+"\n   O que é necessário: "+f.prec+"\n   Resultado a obter: "+f.res}).join("\n");
+  $("cf").onclick=function(){
+    try{navigator.clipboard.writeText(ftxt).then(function(){$("cpm").textContent="Fases copiadas."},function(){fb3()})}catch(e){fb3()}
+    function fb3(){var t=$("cpt");t.hidden=false;t.value=ftxt;t.select();$("cpm").textContent="Selecione e copie o texto abaixo."}
+  };
+  $("phAll").onclick=function(){document.querySelectorAll("#dB details.ph").forEach(function(d){d.open=true})};
+  $("phNone").onclick=function(){document.querySelectorAll("#dB details.ph").forEach(function(d){d.open=false})};
+  $("cr").onclick=function(){
+    try{navigator.clipboard.writeText(rtxt).then(function(){$("cpm").textContent="Referências copiadas."},function(){fb2()})}catch(e){fb2()}
+    function fb2(){var t=$("cpt");t.hidden=false;t.value=rtxt;t.select();$("cpm").textContent="Selecione e copie o texto abaixo."}
+  };
+  $("cp").onclick=function(){
+    try{navigator.clipboard.writeText(txt).then(function(){$("cpm").textContent="Copiado."},function(){fb()})}catch(e){fb()}
+    function fb(){var t=$("cpt");t.hidden=false;t.value=txt;t.select();$("cpm").textContent="Selecione e copie o texto abaixo."}
+  };
+  if(!$("dlg").open)$("dlg").showModal();
+  if(!silent)try{location.hash=id}catch(e){}
+}
+function cwf(){var x=$("cwt");x.hidden=false;x.value=wizTxt;x.select();$("cwm").textContent="Selecione e copie o texto abaixo."}
+function closeD(){if($("dlg").open)$("dlg").close();try{history.replaceState(null,"",location.pathname+location.search)}catch(e){}}
+
+function renderTray(){
+  var n=state.sel.length;$("tray").classList.toggle("show",n>0);
+  $("trayTxt").textContent=n+" selecionada(s) para comparar"+(n<2?" (escolha pelo menos 2)":"");
+  $("goCmp").disabled=n<2;
+}
+function compare(){
+  var ms=state.sel.map(byId);
+  var rows=[["Família",function(m){return catNames(m)}],["Nível",function(m){return nivel(m)}],["Em resumo",function(m){return m.tag}],["Fases",function(m){return m.fases.join(" > ")}],
+   ["Quando usar",function(m){return "<ul>"+li(m.usar)+"</ul>"}],["Quando evitar",function(m){return "<ul>"+li(m.evitar)+"</ul>"}],
+   ["Entrega",function(m){return m.en.map(function(e){return EN[e]}).join("; ")}],["Escala",function(m){return m.es.map(function(e){return ES[e]}).join("; ")}],
+   ["Complexidade",function(m){return dots(m.cx)}]];
+  $("dT").textContent="Comparação";
+  var h='<div style="overflow:auto"><table><thead><tr><th></th>'+ms.map(function(m){return "<th>"+esc(m.n)+"</th>"}).join("")+"</tr></thead><tbody>";
+  rows.forEach(function(r){h+="<tr><th>"+r[0]+"</th>"+ms.map(function(m){var v=r[1](m);return "<td>"+(v.indexOf("<ul>")===0?v:esc(v))+"</td>"}).join("")+"</tr>"});
+  $("dB").innerHTML=h+"</tbody></table></div>";
+  if(!$("dlg").open)$("dlg").showModal();
+}
+
+
+var SQ_OBJ={des:"Descrever uma situação ou população",tes:"Explicar, comparar ou testar hipóteses e efeitos",com:"Compreender experiências e significados",cul:"Compreender a cultura e as práticas de um grupo ou caso no seu contexto",ger:"Gerar teoria nova a partir dos dados",cri:"Criar e avaliar um artefacto ou intervenção",mel:"Melhorar uma prática em que estou envolvido",sin:"Sintetizar o que já se sabe (revisão de literatura)",con:"Obter consenso de especialistas"};
+var SQ_TEO={forte:"Há teoria sólida: quero testá-la (dedutivo)",parcial:"Há teoria parcial: quero refiná-la (abdutivo)",pouca:"Há pouca teoria: quero construí-la a partir dos dados (indutivo)"};
+var SQ_DAD={num:"Sobretudo números",txt:"Sobretudo textos, palavras ou observações",mix:"Os dois tipos",lit:"Documentos e textos já existentes"};
+var SQ_ACE={amplo:"Muitos participantes (dezenas a centenas)",poucos:"Poucos participantes ou um caso",esp:"Especialistas",nenhum:"Não envolvo participantes"};
+var SQ_INT={sim:"Sim, vou aplicar ou testar algo",nao:"Não, só observo ou analiso"};
+var SQ_TMP={trans:"Um só momento de recolha (transversal)",long:"Ao longo do tempo ou em vários ciclos (longitudinal)"};
+var SQ_RV={efeito:"Saber se uma intervenção funciona (efeito)",mapa:"Mapear a extensão e as lacunas de um tema amplo",enq:"Enquadrar e discutir criticamente a teoria",quali:"Sintetizar estudos qualitativos (experiências)",mec:"Explicar como, porquê e para quem algo funciona",revs:"Resumir revisões sistemáticas que já existem",tend:"Ver a estrutura e as tendências do campo (autores, citações)"};
+var SQ_RT={curto:"Semanas, e trabalho sozinho",normal:"Meses, com um segundo revisor disponível"};
+var SCI={
+"quantitativa":{obj:["des","tes"],dad:["num"],teo:["forte","parcial"],ace:["amplo"],int:["nao"],tmp:["trans","long"]},
+"qualitativa":{obj:["com","cul","ger"],dad:["txt"],teo:["pouca","parcial"],ace:["poucos"],int:["nao"],tmp:["trans","long"]},
+"hip-ded":{obj:["tes"],dad:["num"],teo:["forte"],ace:["amplo"],int:["nao","sim"],tmp:["trans"]},
+"exp-quase":{obj:["tes"],dad:["num"],teo:["forte","parcial"],ace:["amplo","poucos"],int:["sim"],tmp:["long","trans"]},
+"survey":{obj:["des"],dad:["num"],teo:["forte","parcial"],ace:["amplo"],int:["nao"],tmp:["trans"]},
+"estudo-caso":{obj:["cul","com","des"],dad:["mix","txt"],teo:["parcial","pouca"],ace:["poucos"],int:["nao"],tmp:["trans","long"]},
+"metodos-mistos":{obj:["com","tes","des"],dad:["mix"],teo:["parcial"],ace:["amplo","poucos"],int:["nao","sim"],tmp:["long","trans"]},
+"inv-acao":{obj:["mel"],dad:["txt","mix"],teo:["parcial","pouca"],ace:["poucos"],int:["sim"],tmp:["long"]},
+"dsr":{obj:["cri"],dad:["mix","num","txt"],teo:["parcial","forte"],ace:["poucos","esp"],int:["sim"],tmp:["trans","long"]},
+"dbr":{obj:["cri","mel"],dad:["mix"],teo:["parcial","pouca"],ace:["poucos","amplo"],int:["sim"],tmp:["long"]},
+"grounded":{obj:["ger"],dad:["txt"],teo:["pouca"],ace:["poucos"],int:["nao"],tmp:["trans","long"]},
+"etnografia":{obj:["cul"],dad:["txt"],teo:["pouca","parcial"],ace:["poucos"],int:["nao"],tmp:["long"]},
+"delphi":{obj:["con"],dad:["mix","txt"],teo:["pouca","parcial"],ace:["esp"],int:["nao"],tmp:["long"]},
+"analise-conteudo":{obj:["com","des"],dad:["lit","txt"],teo:["parcial","forte"],ace:["nenhum","poucos"],int:["nao"],tmp:["trans"]},
+"teoria-mudanca":{obj:["cri","mel"],dad:["mix"],teo:["parcial"],ace:["poucos"],int:["sim"],tmp:["long"]},
+"rev-sist":{obj:["sin"],rv:["efeito"],rt:["normal"]},
+"meta-analise":{obj:["sin"],rv:["efeito"],rt:["normal"]},
+"rev-rapida":{obj:["sin"],rv:["efeito","mapa"],rt:["curto"]},
+"scoping":{obj:["sin"],rv:["mapa"],rt:["normal","curto"]},
+"mapeamento-sist":{obj:["sin"],rv:["mapa","tend"],rt:["normal"]},
+"rev-bibliometrica":{obj:["sin"],rv:["tend"],rt:["curto","normal"]},
+"rev-narrativa":{obj:["sin"],rv:["enq"],rt:["curto"]},
+"rev-integrativa":{obj:["sin"],rv:["enq","quali"],rt:["normal"]},
+"meta-sintese":{obj:["sin"],rv:["quali"],rt:["normal"]},
+"rev-realista":{obj:["sin"],rv:["mec"],rt:["normal"]},
+"rev-guarda-chuva":{obj:["sin"],rv:["revs"],rt:["normal"]}
+};
+var wizMode="proj";
+var ANS={proj:{},sci:{},ide:{}};
+var QS_BASE=[["obj","Qual é o objetivo principal da investigação?",SQ_OBJ],["teo","Como se relaciona com a teoria existente?",SQ_TEO],["dad","Que tipo de dados vai usar?",SQ_DAD],["ace","Com quem trabalha?",SQ_ACE],["int","Vai intervir no contexto?",SQ_INT],["tmp","Qual é o horizonte temporal?",SQ_TMP]];
+var QS_REV=[["obj","Qual é o objetivo principal da investigação?",SQ_OBJ],["rv","O que pretende com a revisão?",SQ_RV],["rt","Que tempo e equipa tem?",SQ_RT]];
+var LBL={ctx:"tipo de projeto",cl:"clareza dos requisitos",sol:"incerteza da solução",es:"equipa",en:"entrega",ri:"formalidade",obj:"objetivo",teo:"teoria",dad:"dados",ace:"participantes",int:"intervenção",tmp:"horizonte temporal",rv:"finalidade da revisão",rt:"tempo e equipa"};
+var CLI={cont:"Contínua: posso mostrar e ajustar com frequência",pont:"Pontual: só em marcos ou no fim"};
+var CUL={plano:"Prefere planos, papéis e documentos definidos",auto:"Prefere autonomia e adaptação constante"};
+var CLI_CAT={pre:["pont"],agi:["cont"],des:["cont"],ide:["cont","pont"],ite:["cont","pont"],mel:["pont","cont"],edu:["pont"],imp:["pont"]};
+var CLI_ID={"sam":["cont"],"pbl":["cont"],"teoria-mudanca":["pont","cont"],"stage-gate":["pont"],"prototipagem":["cont"],"hibrido":["pont","cont"]};
+var CUL_CAT={pre:["plano"],agi:["auto"],des:["auto"],ide:["auto","plano"],ite:["auto","plano"],mel:["plano","auto"],edu:["plano"],imp:["plano"]};
+var CUL_ID={"kanban":["auto","plano"],"scrumban":["auto","plano"],"safe":["auto","plano"],"sam":["auto"],"pbl":["auto"],"teoria-mudanca":["plano","auto"],"espiral":["plano"],"devops":["auto"]};
+M.forEach(function(m){m.cli=CLI_ID[m.id]||CLI_CAT[m.cat]||[];m.cul=CUL_ID[m.id]||CUL_CAT[m.cat]||[]});
+var I_FASE={form:"Formular bem o problema",gerar:"Gerar muitas ideias novas",melh:"Melhorar algo que já existe",tecn:"Resolver um problema técnico difícil",aval:"Avaliar ideias e decidir"};
+var I_GRP={solo:"Sozinho",peq:"Grupo pequeno (3 a 8)",grande:"Grupo grande ou turma"};
+var I_DUR={curto:"Até 30 minutos",medio:"1 a 2 horas",longo:"Meio dia ou mais"};
+var I_DIN={equil:"Todos participam à vontade",desig:"Há vozes dominantes ou pessoas mais reservadas"};
+var IDE={
+"hmw":{fase:["form"],grp:["solo","peq","grande"],dur:["curto"],din:["equil","desig"]},
+"brainstorming-reverso":{fase:["form","gerar"],grp:["peq"],dur:["curto"],din:["equil"]},
+"mapa-mental":{fase:["form","gerar"],grp:["solo","peq"],dur:["curto","medio"],din:["equil","desig"]},
+"brainstorming":{fase:["gerar"],grp:["peq"],dur:["curto"],din:["equil"]},
+"brainwriting":{fase:["gerar"],grp:["peq","grande"],dur:["curto"],din:["desig"]},
+"crazy-8s":{fase:["gerar"],grp:["solo","peq","grande"],dur:["curto"],din:["desig","equil"]},
+"scamper":{fase:["melh"],grp:["solo","peq"],dur:["curto","medio"],din:["equil","desig"]},
+"matriz-morfologica":{fase:["melh","gerar"],grp:["solo","peq"],dur:["medio","longo"],din:["equil","desig"]},
+"sinetica":{fase:["gerar","tecn"],grp:["peq"],dur:["longo"],din:["equil"]},
+"triz":{fase:["tecn"],grp:["solo","peq"],dur:["longo"],din:["equil","desig"]},
+"seis-chapeus":{fase:["aval"],grp:["peq","grande"],dur:["medio"],din:["desig","equil"]}
+};
+var Q=[["ctx","Que tipo de projeto é?",CTX],["cl","Quão claros estão os requisitos e objetivos?",CL],["sol","Quão conhecida é a solução ou a tecnologia?",SOL],["cli","Que disponibilidade tem o cliente ou utilizador para dar feedback?",CLI],["cul","Como trabalha melhor a equipa?",CUL],["es","Qual o tamanho da equipa?",ES],["en","Como vai entregar?",EN],["ri","Que nível de formalidade e de criticidade é exigido?",RI]];
+var QI=[["fase","O que precisa neste momento?",I_FASE],["grp","Com quem vai trabalhar?",I_GRP],["dur","Quanto tempo tem?",I_DUR],["din","Como é a dinâmica do grupo?",I_DIN]];
+LBL.cli="feedback do cliente";LBL.cul="cultura da equipa";LBL.fase="necessidade";LBL.grp="grupo";LBL.dur="tempo";LBL.din="dinâmica";
+var HELP={ctx:"O contexto define a família de metodologias mais usada.",cl:"Requisitos estáveis favorecem planos; requisitos em mudança favorecem ciclos curtos.",sol:"Quanto menos conhecida a solução, mais convém experimentar e aprender cedo.",cli:"Sem feedback frequente, as abordagens ágeis perdem a principal vantagem.",cul:"A metodologia tem de caber na forma de trabalhar da equipa e da organização.",es:"Equipas grandes precisam de mais coordenação.",en:"Entregas parciais reduzem o risco, mas exigem um produto divisível.",ri:"Financiadores, auditorias e riscos elevados pedem mais documentação e controlo.",
+obj:"É a pergunta mais importante: o método segue o objetivo e a pergunta de investigação.",teo:"Define a lógica do estudo: testar teoria, refiná-la ou construí-la.",dad:"Números pedem análise estatística; textos pedem análise interpretativa.",ace:"O acesso a participantes limita os desenhos possíveis.",int:"Intervir no contexto distingue estudos de desenvolvimento de estudos de observação.",tmp:"Estudos em ciclos ou ao longo do tempo exigem mais prazo.",rv:"Cada tipo de revisão responde a uma finalidade diferente.",rt:"Revisões sistemáticas pedem meses e um segundo revisor.",
+fase:"Divergir (gerar) e convergir (decidir) pedem técnicas diferentes.",grp:"Algumas técnicas funcionam sozinho; outras precisam de grupo.",dur:"O tempo disponível limita as técnicas mais estruturadas.",din:"Técnicas escritas e individuais dão voz a quem fala menos."};
+function wizCfg(){
+  if(wizMode==="sci"){var rev=ANS.sci.obj==="sin";return {A:ANS.sci,QL:rev?QS_REV:QS_BASE,rev:rev,W:{obj:4,teo:2,dad:3,ace:2,int:2,tmp:1,rv:4,rt:2},tag:function(m){return SCI[m.id]},
+    pool:M.filter(function(m){var t=SCI[m.id];if(!t)return false;if(!ANS.sci.obj)return true;return rev?!!t.rv:!t.rv}),
+    intro:"Escreva primeiro a pergunta de investigação. O método segue a pergunta, e não o contrário."}}
+  if(wizMode==="ide")return {A:ANS.ide,QL:QI,W:{fase:4,grp:2,dur:2,din:1},tag:function(m){return IDE[m.id]},pool:M.filter(function(m){return IDE[m.id]}),
+    intro:"As técnicas de ideação usam-se dentro de uma metodologia (por exemplo, no Design Thinking ou num Design Sprint)."};
+  return {A:ANS.proj,QL:Q,W:{ctx:3,cl:3,sol:2,cli:2,cul:1,es:1,en:2,ri:2},tag:function(m){return m},
+    pool:M.filter(function(m){return m.cat!=="cie"&&m.cat!=="rev"&&(m.cat!=="ide"||ANS.proj.ctx==="ide")}),
+    intro:"As perguntas seguem os fatores usados nos filtros internacionais de adequação: incerteza, feedback do cliente, cultura e dimensão da equipa, entrega e criticidade."};
+}
+function wizScore(c){
+  var act=c.QL.map(function(q){return q[0]}).filter(function(k){return c.A[k]}),max=0;act.forEach(function(k){max+=c.W[k]});
+  var sc=c.pool.map(function(m){var t=c.tag(m),v=0,hit=[],miss=[];act.forEach(function(k){if((t[k]||[]).indexOf(c.A[k])>-1){v+=c.W[k];hit.push(LBL[k])}else miss.push(LBL[k])});return {m:m,p:max?Math.round(v/max*100):0,hit:hit,miss:miss}})
+   .sort(function(a,b){return b.p-a.p||a.m.cx-b.m.cx});
+  return {act:act,sc:sc};
+}
+function best(sc,test){for(var i=0;i<sc.length;i++)if(test(sc[i].m))return sc[i];return null}
+function percurso(c,r){
+  var st=[],A=c.A;
+  if(wizMode==="proj"){
+    var S=[["Descobrir o problema",["des"]],["Planear e governar",["pre","imp"]],["Executar e entregar",["agi","ite"]],["Melhorar",["mel"]]];
+    if(A.ctx==="edu")S.splice(1,0,["Desenhar a formação",["edu"]]);
+    S.forEach(function(x){var b=best(r.sc,function(m){return x[1].indexOf(m.cat)>-1&&(!A.ctx||m.ctx.indexOf(A.ctx)>-1)});if(b&&b.p>=70)st.push([x[0],b.m])});
+  }else if(wizMode==="sci"&&!c.rev){
+    st.push(["Enquadrar (revisão)",byId(A.teo==="forte"?"rev-sist":A.teo==="parcial"?"rev-narrativa":"scoping")]);
+    if(A.dad)st.push(["Abordagem",byId(A.dad==="num"?"quantitativa":A.dad==="mix"?"metodos-mistos":"qualitativa")]);
+    var d=best(r.sc,function(m){return nivel(m).indexOf("Desenho")===0});if(d&&d.p>=70)st.push(["Desenho do estudo",d.m]);
+    if(A.ace==="esp")st.push(["Recolha",byId("delphi")]);else if((A.dad==="num"||A.dad==="mix")&&A.ace==="amplo")st.push(["Recolha",byId("survey")]);
+    if(A.dad==="txt"||A.dad==="mix"||A.dad==="lit")st.push(["Análise",byId("analise-conteudo")]);
+  }else if(wizMode==="sci"&&c.rev){
+    var t=r.sc[0];if(t&&t.p>=50){st.push(["Revisão principal",t.m]);
+      if(A.rv==="efeito"&&t.m.id!=="meta-analise")st.push(["Síntese estatística, se os estudos forem comparáveis",byId("meta-analise")]);
+      if((A.rv==="mapa"||A.rv==="tend")&&t.m.id!=="rev-bibliometrica")st.push(["Complemento visual do campo",byId("rev-bibliometrica")])}
+  }else if(wizMode==="ide"){
+    var g=best(r.sc,function(m){return IDE[m.id].fase.indexOf("gerar")>-1||IDE[m.id].fase.indexOf("melh")>-1});
+    st.push(["Formular",byId("hmw")]);if(g)st.push(["Divergir",g.m]);st.push(["Convergir",byId("seis-chapeus")]);
+  }
+  var seen={};return st.filter(function(x){if(!x[1]||seen[x[0]])return false;seen[x[0]]=1;return true});
+}
+var wizTxt="";
+function renderWiz(){
+  var c=wizCfg(),A=c.A;
+  var h='<div class="chips" role="group" aria-label="Tipo de guia" style="margin-top:10px">'+[["proj","Gestão de projeto"],["sci","Método científico"],["ide","Gerar ideias"]].map(function(x){return '<button class="chip" data-mode="'+x[0]+'" aria-pressed="'+(wizMode===x[0])+'">'+x[1]+'</button>'}).join("")+'</div>';
+  h+='<div style="color:var(--mut);font-size:.85rem">'+c.intro+' Pode deixar perguntas em branco se não souber.</div>';
+  c.QL.forEach(function(q,i){h+='<div class="q">'+(i+1)+'. '+q[1]+'</div><div style="color:var(--mut);font-size:.8rem;margin-bottom:4px">'+HELP[q[0]]+'</div><div class="chips" role="group">';
+    Object.keys(q[2]).forEach(function(k){h+='<button class="chip" data-q="'+q[0]+'" data-v="'+k+'" aria-pressed="'+(A[q[0]]===k)+'">'+q[2][k]+'</button>'});
+    h+="</div>"});
+  h+='<button class="btn ghost" id="rst" style="margin-top:8px">Limpar respostas</button>';
+  $("wizQs").innerHTML=h;
+  var r=wizScore(c);
+  if(!r.act.length){$("wizRes").innerHTML="";return}
+  var top=r.sc.slice(0,5),pc=percurso(c,r);
+  var tip=wizMode==="sci"?(c.rev?"Formule a pergunta da revisão com uma estrutura reconhecida: PICO para efeito de intervenções, PCC (população, conceito, contexto) para revisões de âmbito e SPIDER para estudos qualitativos. Registe o protocolo antes de começar.":"Preveja desde o início o parecer ético, o plano de gestão de dados e a diretriz de relato indicada em cada ficha."):wizMode==="ide"?"Separe sempre o momento de gerar ideias do momento de as avaliar.":"Adapte a metodologia ao projeto: use só os artefactos que acrescentam valor."+(A.ctx==="inv"?" Para escolher o método de investigação, use o separador Método científico.":"");
+  var hp=pc.length?'<div style="margin:12px 0;padding:10px 12px;border:1px solid var(--line);border-radius:10px"><strong>Percurso sugerido (combinação por fases)</strong><ol style="margin:6px 0 0;padding-left:20px">'+pc.map(function(x){return '<li>'+x[0]+': <button class="link" data-open="'+x[1].id+'">'+esc(x[1].n)+'</button>'+(REL[x[1].id]?' <span style="color:var(--mut);font-size:.8rem">(relato: '+esc(REL[x[1].id])+')</span>':'')+'</li>'}).join("")+'</ol></div>':"";
+  $("wizRes").innerHTML="<strong>Melhores correspondências"+(r.act.length<c.QL.length?" (responda a mais perguntas para refinar)":"")+":</strong>"+top.map(function(x){
+    return '<div class="hit"><div><strong>'+esc(x.m.n)+'</strong><div style="color:var(--mut);font-size:.88rem">'+esc(x.m.tag)+'</div><div style="font-size:.8rem;margin-top:2px">'+nivel(x.m)+(x.hit.length?' · Coincide em: '+x.hit.join(", "):'')+(x.miss.length?' · Não coincide em: '+x.miss.join(", "):'')+'</div><div style="font-size:.8rem;color:var(--warn)">Atenção, evitar quando: '+esc(x.m.evitar[0].charAt(0).toLowerCase()+x.m.evitar[0].slice(1))+'.</div></div><div style="text-align:right"><div class="pct">'+x.p+'%</div><button class="link" data-open="'+x.m.id+'">Ficha</button></div></div>'}).join("")+hp+
+   '<div style="color:var(--mut);font-size:.85rem">Dica: '+tip+' Métodos com a mesma pontuação são alternativas para estas respostas: compare as fichas.</div>'+
+   '<div style="margin-top:10px"><button class="btn ghost" id="cw">Copiar recomendação</button> <span id="cwm" style="color:var(--mut);font-size:.85rem"></span><textarea id="cwt" hidden readonly></textarea></div>';
+  wizTxt="Respostas:\n"+r.act.map(function(k){var q=c.QL.filter(function(q){return q[0]===k})[0];return "- "+q[1]+" "+q[2][A[k]]}).join("\n")+"\n\nRecomendações:\n"+top.map(function(x){return "- "+x.m.n+" ("+x.p+"%): "+x.m.tag}).join("\n")+(pc.length?"\n\nPercurso sugerido:\n"+pc.map(function(x,i){return (i+1)+". "+x[0]+": "+x[1].n}).join("\n"):"");
+}
+
+document.addEventListener("click",function(e){
+  var t=e.target;
+  if(t.dataset.c){state.cat=t.dataset.c;renderCats();renderGrid()}
+  else if(t.dataset.open){openM(t.dataset.open)}
+  else if(t.dataset.mode){wizMode=t.dataset.mode;renderWiz()}
+  else if(t.dataset.q){var A=ANS[wizMode];A[t.dataset.q]=A[t.dataset.q]===t.dataset.v?null:t.dataset.v;renderWiz()}
+  else if(t.id==="rst"){ANS[wizMode]={};renderWiz()}
+  else if(t.id==="cw"){try{navigator.clipboard.writeText(wizTxt).then(function(){$("cwm").textContent="Copiado."},function(){cwf()})}catch(e){cwf()}}
+});
+document.addEventListener("change",function(e){
+  var id=e.target.dataset&&e.target.dataset.cmp;if(!id)return;
+  var i=state.sel.indexOf(id);
+  if(e.target.checked){if(state.sel.length>=3){e.target.checked=false;return}state.sel.push(id)}else if(i>-1)state.sel.splice(i,1);
+  renderTray();
+});
+$("q").addEventListener("input",function(e){state.q=e.target.value;renderGrid()});
+$("openWiz").onclick=function(){$("wiz").hidden=false;renderWiz();$("wiz").scrollIntoView({behavior:"smooth"})};
+$("closeWiz").onclick=function(){$("wiz").hidden=true};
+$("dX").onclick=closeD;
+$("dlg").addEventListener("click",function(e){if(e.target===$("dlg"))closeD()});
+$("dlg").addEventListener("cancel",function(){try{history.replaceState(null,"",location.pathname+location.search)}catch(e){}});
+$("goCmp").onclick=compare;
+$("clrCmp").onclick=function(){state.sel=[];renderTray();renderGrid()};
+function route(){var h=(location.hash||"").replace("#","");if(h&&byId(h))openM(h,true)}
+window.addEventListener("hashchange",route);
+renderCats();renderGrid();renderTray();route();
+
+function openBib(){
+  var seen={},all=[];
+  Object.keys(REFS).forEach(function(k){REFS[k].forEach(function(r){var p=plain(r);if(!seen[p]){seen[p]=1;all.push(r)}})});
+  all.sort(function(a,b){return plain(a).localeCompare(plain(b),"pt")});
+  var txt=all.map(plain).join("\n\n");
+  $("dT").textContent="Bibliografia completa ("+all.length+" referências)";
+  $("dB").innerHTML='<p style="color:var(--mut)">Ordem alfabética. Use a ligação [Scholar] para procurar cada obra e expandir o estudo.</p><ul class="refs">'+all.map(refLinks).join("")+'</ul><div style="margin-top:16px"><button class="btn ghost" id="cb">Copiar bibliografia</button> <span id="cbm" style="color:var(--mut);font-size:.85rem"></span><textarea id="cbt" hidden readonly></textarea></div>';
+  $("cb").onclick=function(){
+    try{navigator.clipboard.writeText(txt).then(function(){$("cbm").textContent="Copiado."},function(){fb()})}catch(e){fb()}
+    function fb(){var t=$("cbt");t.hidden=false;t.value=txt;t.select();$("cbm").textContent="Selecione e copie o texto abaixo."}
+  };
+  if(!$("dlg").open)$("dlg").showModal();
+}
+$("bib").onclick=openBib;
+</script>
+</body>
+</html>
